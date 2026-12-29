@@ -12,25 +12,25 @@
  */
 typedef enum
 {
-  MOUSE_STATE_SYNC_DROP = 0, /**< 刚初始化或链路重建后丢弃首帧传感器积压位移，防止重连跳标。 */
-  MOUSE_STATE_IDLE = 1,      /**< 静止维护态，保持 100 ms 低频心跳并在电池模式下计时进入深睡。 */
-  MOUSE_STATE_ACTIVE = 2,    /**< 连续流式上报态，保持 1 tick 最小间隔排空位移与按键。 */
-  MOUSE_STATE_BACKPRESSURE = 3, /**< 无线或 USB 发送队列满时的背压重试态，保留未发位移等待下周期重发。 */
-  MOUSE_STATE_COUNT = 4
-} MouseState_t;
+  MouseStateSyncDrop = 0,     /**< 刚初始化或链路重建后丢弃首帧传感器积压位移，防止重连跳标。 */
+  MouseStateIdle = 1,         /**< 静止维护态，保持 100 ms 低频心跳并在电池模式下计时进入深睡。 */
+  MouseStateActive = 2,       /**< 连续流式上报态，保持 1 tick 最小间隔排空位移与按键。 */
+  MouseStateBackpressure = 3, /**< 无线或 USB 发送队列满时的背压重试态，保留未发位移等待下周期重发。 */
+  MouseStateCount = 4
+} MouseState;
 
 /**
  * @brief 单次 MouseEvent() 执行后驱动状态转移矩阵的离散事件。
  */
 typedef enum
 {
-  MOUSE_EV_QUIET = 0,      /**< 按键无变化且位移为零。 */
-  MOUSE_EV_TX_DONE = 1,    /**< 本帧已由传输层接收，无剩余位移且 MOT 已释放。 */
-  MOUSE_EV_TX_MORE = 2,    /**< 本帧已由传输层接收，但仍有待排空位移或 MOT 保持拉低。 */
-  MOUSE_EV_TX_BUSY = 3,    /**< 传输层队列暂满，本帧未发完，需在背压周期后重试。 */
-  MOUSE_EV_LINK_RESET = 4, /**< 蓝牙链路断开或未就绪，须清空待发位移并丢弃重连首帧。 */
-  MOUSE_EV_COUNT = 5
-} MouseTransitionEvent_t;
+  MouseEventQuiet = 0,     /**< 按键无变化且位移为零。 */
+  MouseEventTxDone = 1,    /**< 本帧已由传输层接收，无剩余位移且 MOT 已释放。 */
+  MouseEventTxMore = 2,    /**< 本帧已由传输层接收，但仍有待排空位移或 MOT 保持拉低。 */
+  MouseEventTxBusy = 3,    /**< 传输层队列暂满，本帧未发完，需在背压周期后重试。 */
+  MouseEventLinkReset = 4, /**< 蓝牙链路断开或未就绪，须清空待发位移并丢弃重连首帧。 */
+  MouseEventCount = 5
+} MouseTransitionEvent;
 
 /**
  * @brief 组装当前按键与位移并通过 USB 或 BLE 发送一帧 4 字节 HID 报告。
@@ -42,7 +42,7 @@ extern void MouseEvent(void);
 /**
  * @brief 加载 EEPROM 运行配置并初始化按键、传感器与 LED 外设。
  * @pre 系统时钟、GPIO 与 TMOS 调度器已就绪。
- * @post 状态机置为 MOUSE_STATE_SYNC_DROP，光学传感器初始化任务已排入 TMOS，按键中断已使能。
+ * @post 状态机置为 MouseStateSyncDrop，光学传感器初始化任务已排入 TMOS，按键中断已使能。
  */
 extern void MouseInit(void);
 
@@ -54,22 +54,22 @@ extern void MouseInit(void);
 extern void GoSleep(void);
 
 /**
- * @brief 清空链路切换前积压的位移并将状态机切入 MOUSE_STATE_SYNC_DROP。
+ * @brief 清空链路切换前积压的位移并将状态机切入 MouseStateSyncDrop。
  * @post 下次读取传感器时只清硬件位移不移动光标；LastClick 置哨兵值以强制同步一次按键状态。
  */
 extern void MouseResetMotion(void);
 
 /**
  * @brief 返回当前状态对应的下一次 TMOS 调度周期（tick）。
- * @return ACTIVE 返回 1 tick；BACKPRESSURE 返回配置上报间隔 + 7；IDLE/SYNC_DROP 返回 160 ticks。
+ * @return Active 返回 1 tick；Backpressure 返回配置上报间隔 + 7；Idle/SyncDrop 返回 160 ticks。
  */
 extern unsigned short MouseReportInterval(void);
 
 /**
  * @brief 读取当前鼠标状态机所处状态。
- * @return 当前 MouseState_t 枚举值。
+ * @return 当前 MouseState 枚举值。
  */
-extern MouseState_t MouseGetState(void);
+extern MouseState MouseGetState(void);
 
 #ifndef __WINYUNQMOUSE_C
 #define Extern extern

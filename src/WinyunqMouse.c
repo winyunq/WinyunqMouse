@@ -14,7 +14,7 @@
 #include "PAW3805EKConfig.h"
 #include "hidmouse.h"
 #if PAW3805EK_CONFIGURED
-#define OPTICAL_MOT_MASK (1UL << PAW3805EK_MOT_PIN)
+#define OpticalMotMask (1UL << PAW3805EK_MOT_PIN)
 #endif
 #else
 #include "WinyunqMouseHallDriver.h"
@@ -41,18 +41,18 @@ static signed long OpticalPendingX, OpticalPendingY;
 /** @brief 本次已装入 MouseData 的单帧 8 位位移，传输确认后再从待发余量中扣除。 */
 static signed short OpticalReportX, OpticalReportY;
 /** @brief 当前鼠标运行状态，由 MouseTransitionTable 严格推进。 */
-static MouseState_t MouseState = MOUSE_STATE_SYNC_DROP;
+static MouseState CurrentMouseState = MouseStateSyncDrop;
 
 /**
  * @brief 鼠标状态转移矩阵：行表示当前状态，列表示本周期发生的离散事件。
  * @details 将所有可能发生的运行态切换收敛为 O(1) 查表，消除多标志位组合产生非法状态的可能。
  */
-static const MouseState_t MouseTransitionTable[MOUSE_STATE_COUNT][MOUSE_EV_COUNT] = {
-  /*                    QUIET              TX_DONE           TX_MORE            TX_BUSY                   LINK_RESET            */
-  /* SYNC_DROP    */ {  MOUSE_STATE_IDLE,  MOUSE_STATE_IDLE, MOUSE_STATE_ACTIVE, MOUSE_STATE_BACKPRESSURE, MOUSE_STATE_SYNC_DROP },
-  /* IDLE         */ {  MOUSE_STATE_IDLE,  MOUSE_STATE_IDLE, MOUSE_STATE_ACTIVE, MOUSE_STATE_BACKPRESSURE, MOUSE_STATE_SYNC_DROP },
-  /* ACTIVE       */ {  MOUSE_STATE_IDLE,  MOUSE_STATE_IDLE, MOUSE_STATE_ACTIVE, MOUSE_STATE_BACKPRESSURE, MOUSE_STATE_SYNC_DROP },
-  /* BACKPRESSURE */ {  MOUSE_STATE_IDLE,  MOUSE_STATE_IDLE, MOUSE_STATE_ACTIVE, MOUSE_STATE_BACKPRESSURE, MOUSE_STATE_SYNC_DROP },
+static const MouseState MouseTransitionTable[MouseStateCount][MouseEventCount] = {
+  /*                    Quiet           TxDone          TxMore            TxBusy                  LinkReset          */
+  /* SyncDrop     */ {  MouseStateIdle, MouseStateIdle, MouseStateActive, MouseStateBackpressure, MouseStateSyncDrop },
+  /* Idle         */ {  MouseStateIdle, MouseStateIdle, MouseStateActive, MouseStateBackpressure, MouseStateSyncDrop },
+  /* Active       */ {  MouseStateIdle, MouseStateIdle, MouseStateActive, MouseStateBackpressure, MouseStateSyncDrop },
+  /* Backpressure */ {  MouseStateIdle, MouseStateIdle, MouseStateActive, MouseStateBackpressure, MouseStateSyncDrop },
 };
 
 #ifdef BOARD_CH591D
@@ -63,7 +63,7 @@ static uint32_t OpticalLastActivityTick;
  * @pre 当前处于电池供电模式（USBMouseReady() == 0）且空闲时长已达 CH591D_DEEP_SLEEP_TICKS。
  * @post 传感器供电轨 PB4 归零且 SPI 线钳位下拉（0 uA），PB7 下降沿唤醒已使能，MCU 停机等待唤醒。
  */
-static void CH591D_EnterDeepSleep(void)
+static void EnterDeepSleepCH591D(void)
 {
   OpticalSensor_HardPowerOff();
   while (!GPIOB_ReadPortPin(LeftTouch))
@@ -87,9 +87,9 @@ static unsigned char OpticalMotionAsserted(void)
 {
 #if PAW3805EK_CONFIGURED
 #if PAW3805EK_MOT_PORT == 0
-  return !GPIOA_ReadPortPin(OPTICAL_MOT_MASK);
+  return !GPIOA_ReadPortPin(OpticalMotMask);
 #else
-  return !GPIOB_ReadPortPin(OPTICAL_MOT_MASK);
+  return !GPIOB_ReadPortPin(OpticalMotMask);
 #endif
 #else
   return 0;
@@ -98,58 +98,58 @@ static unsigned char OpticalMotionAsserted(void)
 
 /**
  * @brief 按 8 位有符号 HID 描述符上限（-127..127）切分单帧位移。
- * @param pending 当前轴尚未被传输层确认的总位移。
+ * @param Pending 当前轴尚未被传输层确认的总位移。
  * @return 本帧装入 HID 报告的位移分量，余量留待下一 tick 排空。
  */
-static signed short OpticalSliceFrame(signed long pending)
+static signed short OpticalSliceFrame(signed long Pending)
 {
-  if (pending > 127) return 127;
-  if (pending < -127) return -127;
-  return (signed short)pending;
+  if (Pending > 127) return 127;
+  if (Pending < -127) return -127;
+  return (signed short)Pending;
 }
 
 /**
  * @brief 读取光学位移、应用安装方向映射并填充 MouseData 的 X/Y/Z 字节。
- * @details 在 MOUSE_STATE_SYNC_DROP 态下执行一次读清以丢弃休眠/断连期间的旧硬件位移；
+ * @details 在 MouseStateSyncDrop 态下执行一次读清以丢弃休眠/断连期间的旧硬件位移；
  * help 模式下直接归零位移通道，保证退出 help 时不爆发积压跳标。
  * @post MouseData.details.x/y/z 与 OpticalReportX/Y 已同步为本帧待发值。
  */
 static void MoveByOptical(void)
 {
-  signed short sampleX = 0, sampleY = 0;
-  signed long x, y, temporary;
-  unsigned char dropThisRead = (MouseState == MOUSE_STATE_SYNC_DROP);
-  unsigned char valid = 0;
+  signed short SampleX = 0, SampleY = 0;
+  signed long AxisX, AxisY, SwapTemp;
+  unsigned char DropThisRead = (CurrentMouseState == MouseStateSyncDrop);
+  unsigned char MotionValid = 0;
 
-  if (dropThisRead || OpticalMotionAsserted())
+  if (DropThisRead || OpticalMotionAsserted())
   {
-    valid = OpticalSensor_ReadMotion(&sampleX, &sampleY);
+    MotionValid = OpticalSensor_ReadMotion(&SampleX, &SampleY);
   }
 
-  if (dropThisRead || MouseConfigure.details.help)
+  if (DropThisRead || MouseConfigure.details.help)
   {
     OpticalPendingX = 0;
     OpticalPendingY = 0;
   }
-  else if (valid)
+  else if (MotionValid)
   {
-    x = sampleX;
-    y = sampleY;
+    AxisX = SampleX;
+    AxisY = SampleY;
 #if PAW3805EK_SWAP_XY
-    temporary = x; x = y; y = temporary;
+    SwapTemp = AxisX; AxisX = AxisY; AxisY = SwapTemp;
 #endif
 #if PAW3805EK_INVERT_X
-    x = -x;
+    AxisX = -AxisX;
 #endif
 #if PAW3805EK_INVERT_Y
-    y = -y;
+    AxisY = -AxisY;
 #endif
     if (MouseConfigure.details.trackball)
     {
-      temporary = x; x = y; y = -temporary;
+      SwapTemp = AxisX; AxisX = AxisY; AxisY = -SwapTemp;
     }
-    OpticalPendingX += x;
-    OpticalPendingY += y;
+    OpticalPendingX += AxisX;
+    OpticalPendingY += AxisY;
   }
 
   OpticalReportX = OpticalSliceFrame(OpticalPendingX);
@@ -185,7 +185,7 @@ int32 UPTime, DownTime, LeftTime, RightTime;
 /**
  * @brief 加载 EEPROM 运行配置并初始化按键、传感器与 LED 外设。
  * @details EEPROM 末字节不为 17 时写入出厂默认配置，确保首次烧录即可使用；
- * 光学模式下将状态机初始化为 MOUSE_STATE_SYNC_DROP，避免上电瞬态位移触发误移动。
+ * 光学模式下将状态机初始化为 MouseStateSyncDrop，避免上电瞬态位移触发误移动。
  */
 void MouseInit(void)
 {
@@ -193,7 +193,7 @@ void MouseInit(void)
 #if UsingPAW3805EK
   OpticalPendingX = OpticalPendingY = 0;
   OpticalReportX = OpticalReportY = 0;
-  MouseState = MOUSE_STATE_SYNC_DROP;
+  CurrentMouseState = MouseStateSyncDrop;
   LastClick = 0xff;
 #else
   UPTime = DownTime = LeftTime = RightTime = 0;
@@ -216,15 +216,14 @@ void MouseInit(void)
   OpticalSensor_Init();
 #if PAW3805EK_CONFIGURED
 #if PAW3805EK_MOT_PORT == 0
-  GPIOA_ModeCfg(OPTICAL_MOT_MASK, GPIO_ModeIN_PU);
-  GPIOA_ITModeCfg(OPTICAL_MOT_MASK, GPIO_ITMode_FallEdge);
+  GPIOA_ModeCfg(OpticalMotMask, GPIO_ModeIN_PU);
+  GPIOA_ITModeCfg(OpticalMotMask, GPIO_ITMode_FallEdge);
   PFIC_EnableIRQ(GPIO_A_IRQn);
 #else
-  GPIOB_ModeCfg(OPTICAL_MOT_MASK, GPIO_ModeIN_PU);
-  GPIOB_ITModeCfg(OPTICAL_MOT_MASK, GPIO_ITMode_FallEdge);
+  GPIOB_ModeCfg(OpticalMotMask, GPIO_ModeIN_PU);
+  GPIOB_ITModeCfg(OpticalMotMask, GPIO_ITMode_FallEdge);
 #endif
 #endif
-  /* 按下与松开双边沿翻转触发，保证低频空闲态下点击零延迟唤醒 TMOS。 */
   GPIOB_ITModeCfg(LeftTouch, GPIOB_ReadPortPin(LeftTouch) ? GPIO_ITMode_FallEdge : GPIO_ITMode_RiseEdge);
   PFIC_EnableIRQ(GPIO_B_IRQn);
 #if defined(HAL_SLEEP) && (HAL_SLEEP == TRUE)
@@ -264,9 +263,9 @@ void MouseInit(void)
 __attribute__((interrupt("WCH-Interrupt-fast")))
 __attribute__((section(".highcode"))) void GPIOA_IRQHandler(void)
 {
-  if (GPIOA_ReadITFlagBit(OPTICAL_MOT_MASK))
+  if (GPIOA_ReadITFlagBit(OpticalMotMask))
   {
-    GPIOA_ClearITFlagBit(OPTICAL_MOT_MASK);
+    GPIOA_ClearITFlagBit(OpticalMotMask);
     HidEmu_MotionInterrupt();
   }
 }
@@ -278,21 +277,21 @@ __attribute__((section(".highcode"))) void GPIOA_IRQHandler(void)
 __attribute__((interrupt("WCH-Interrupt-fast")))
 __attribute__((section(".highcode"))) void GPIOB_IRQHandler(void)
 {
-  unsigned char update = 0;
+  unsigned char HasUpdate = 0;
 #if PAW3805EK_CONFIGURED && PAW3805EK_MOT_PORT == 1
-  if (GPIOB_ReadITFlagBit(OPTICAL_MOT_MASK))
+  if (GPIOB_ReadITFlagBit(OpticalMotMask))
   {
-    GPIOB_ClearITFlagBit(OPTICAL_MOT_MASK);
-    update = 1;
+    GPIOB_ClearITFlagBit(OpticalMotMask);
+    HasUpdate = 1;
   }
 #endif
   if (GPIOB_ReadITFlagBit(LeftTouch))
   {
     GPIOB_ClearITFlagBit(LeftTouch);
     GPIOB_ITModeCfg(LeftTouch, GPIOB_ReadPortPin(LeftTouch) ? GPIO_ITMode_FallEdge : GPIO_ITMode_RiseEdge);
-    update = 1;
+    HasUpdate = 1;
   }
-  if (update) HidEmu_MotionInterrupt();
+  if (HasUpdate) HidEmu_MotionInterrupt();
 }
 #endif
 
@@ -380,27 +379,27 @@ void GetTouchSituation(void)
 void MoveBySpeed(void)
 {
   int32 SpeedTime;
-  int x = RightTime - LeftTime;
-  int y = DownTime - UPTime;
+  int DeltaX = RightTime - LeftTime;
+  int DeltaY = DownTime - UPTime;
   LeftTime = RightTime = 0;
   UPTime = DownTime = 0;
 
   SpeedTime = NowMoveLeftRightTime - LastMoveLeftRightTime;
-  if (SpeedTime < WinyunqMouseMoveSpeedListTime) x *= MouseConfigure.details.speed;
+  if (SpeedTime < WinyunqMouseMoveSpeedListTime) DeltaX *= MouseConfigure.details.speed;
   SpeedTime = NowMoveUPDownTime - LastMoveUPDownTime;
-  if (SpeedTime < WinyunqMouseMoveSpeedListTime) y *= MouseConfigure.details.speed;
+  if (SpeedTime < WinyunqMouseMoveSpeedListTime) DeltaY *= MouseConfigure.details.speed;
 
   if (!MouseConfigure.details.help)
   {
     if (MouseConfigure.details.trackball)
     {
-      MouseData.details.x = y;
-      MouseData.details.y = -x;
+      MouseData.details.x = DeltaY;
+      MouseData.details.y = -DeltaX;
     }
     else
     {
-      MouseData.details.x = x;
-      MouseData.details.y = -y;
+      MouseData.details.x = DeltaX;
+      MouseData.details.y = -DeltaY;
     }
     if (MouseData.details.x < 0) MouseData.details.situation.fleft = 1;
     if (MouseData.details.y < 0) MouseData.details.situation.fdown = 1;
@@ -419,7 +418,7 @@ uint8 MoveDataPoint = 0;
  */
 __attribute__((always_inline)) inline void MoveBySpeedUPAndDown(uint8 Forward)
 {
-  for (int i = 0; i < MoveDelayBufferSize; i++) MoveDataBufferUPDOwn[i] += Forward;
+  for (int Index = 0; Index < MoveDelayBufferSize; Index++) MoveDataBufferUPDOwn[Index] += Forward;
 }
 
 /**
@@ -428,7 +427,7 @@ __attribute__((always_inline)) inline void MoveBySpeedUPAndDown(uint8 Forward)
  */
 __attribute__((always_inline)) inline void MoveBySpeedLeftAndRight(uint8 Forward)
 {
-  for (int i = 0; i < MoveDelayBufferSize; i++) MoveDataBufferLeftRight[i] += Forward;
+  for (int Index = 0; Index < MoveDelayBufferSize; Index++) MoveDataBufferLeftRight[Index] += Forward;
 }
 
 /**
@@ -436,21 +435,21 @@ __attribute__((always_inline)) inline void MoveBySpeedLeftAndRight(uint8 Forward
  */
 void MoveBySpeedDelay(void)
 {
-  int x = RightTime - LeftTime;
-  int y = DownTime - UPTime;
+  int DeltaX = RightTime - LeftTime;
+  int DeltaY = DownTime - UPTime;
   LeftTime = RightTime = 0;
   UPTime = DownTime = 0;
-  MoveBySpeedUPAndDown(x);
-  MoveBySpeedLeftAndRight(y);
-  x = y = 0;
-  for (int i = 0; i < MoveDelayBufferSize; i++) y += MoveDataBufferUPDOwn[i];
+  MoveBySpeedUPAndDown(DeltaX);
+  MoveBySpeedLeftAndRight(DeltaY);
+  DeltaX = DeltaY = 0;
+  for (int Index = 0; Index < MoveDelayBufferSize; Index++) DeltaY += MoveDataBufferUPDOwn[Index];
   MoveDataBufferUPDOwn[MoveDataPoint] = 0;
-  y /= MoveDelayBufferSize;
-  for (int i = 0; i < MoveDelayBufferSize; i++) x += MoveDataBufferLeftRight[i];
+  DeltaY /= MoveDelayBufferSize;
+  for (int Index = 0; Index < MoveDelayBufferSize; Index++) DeltaX += MoveDataBufferLeftRight[Index];
   MoveDataBufferLeftRight[MoveDataPoint] = 0;
-  x /= MoveDelayBufferSize;
-  MouseData.details.x = x;
-  MouseData.details.y = y;
+  DeltaX /= MoveDelayBufferSize;
+  MouseData.details.x = DeltaX;
+  MouseData.details.y = DeltaY;
   MoveDataPoint++;
   if (MoveDataPoint == MoveDelayBufferSize) MoveDataPoint = 0;
 }
@@ -461,21 +460,21 @@ void MoveBySpeedDelay(void)
  */
 void MoveByLocation(void)
 {
-  int x = RightTime - LeftTime;
-  int y = DownTime - UPTime;
+  int DeltaX = RightTime - LeftTime;
+  int DeltaY = DownTime - UPTime;
   LeftTime = RightTime = 0;
   UPTime = DownTime = 0;
   if (!MouseConfigure.details.help)
   {
     if (MouseConfigure.details.trackball)
     {
-      MouseData.details.x = y;
-      MouseData.details.y = -x;
+      MouseData.details.x = DeltaY;
+      MouseData.details.y = -DeltaX;
     }
     else
     {
-      MouseData.details.x = -x;
-      MouseData.details.y = -y;
+      MouseData.details.x = -DeltaX;
+      MouseData.details.y = -DeltaY;
     }
     if (MouseData.details.x < 0) MouseData.details.situation.fleft = 1;
     if (MouseData.details.y < 0) MouseData.details.situation.fdown = 1;
@@ -488,33 +487,33 @@ void MoveByLocation(void)
 #endif
 
 /**
- * @brief 清空链路切换前的待发位移，并通过状态转移矩阵切入 MOUSE_STATE_SYNC_DROP。
+ * @brief 清空链路切换前的待发位移，并通过状态转移矩阵切入 MouseStateSyncDrop。
  */
 void MouseResetMotion(void)
 {
 #if UsingPAW3805EK
   OpticalPendingX = OpticalPendingY = 0;
   OpticalReportX = OpticalReportY = 0;
-  MouseState = MouseTransitionTable[MouseState][MOUSE_EV_LINK_RESET];
+  CurrentMouseState = MouseTransitionTable[CurrentMouseState][MouseEventLinkReset];
 #endif
   LastClick = 0xff;
 }
 
 /**
  * @brief 按当前状态直接返回下一次 TMOS 上报调度周期。
- * @return ACTIVE=1 tick；BACKPRESSURE=report+7；IDLE/SYNC_DROP=160 ticks。
+ * @return Active=1 tick；Backpressure=report+7；Idle/SyncDrop=160 ticks。
  */
 unsigned short MouseReportInterval(void)
 {
 #if UsingPAW3805EK
-  switch (MouseState)
+  switch (CurrentMouseState)
   {
-    case MOUSE_STATE_ACTIVE:
+    case MouseStateActive:
       return 1;
-    case MOUSE_STATE_BACKPRESSURE:
+    case MouseStateBackpressure:
       return MouseConfigure.details.report + 7;
-    case MOUSE_STATE_SYNC_DROP:
-    case MOUSE_STATE_IDLE:
+    case MouseStateSyncDrop:
+    case MouseStateIdle:
     default:
       return 160;
   }
@@ -526,19 +525,19 @@ unsigned short MouseReportInterval(void)
 /**
  * @brief 返回当前光学鼠标状态机状态。
  */
-MouseState_t MouseGetState(void)
+MouseState MouseGetState(void)
 {
 #if UsingPAW3805EK
-  return MouseState;
+  return CurrentMouseState;
 #else
-  return MOUSE_STATE_IDLE;
+  return MouseStateIdle;
 #endif
 }
 
 /**
  * @brief 鼠标主上报周期：采样按键与位移，发送 HID 帧并按状态转移矩阵推进下一状态。
- * @details 传输成功时扣除已发位移并根据余量/MOT 进入 ACTIVE 或 IDLE；
- * 传输队列暂满时进入 BACKPRESSURE 保留余量重试；BLE 返回 bleNotReady 时触发 LINK_RESET。
+ * @details 传输成功时扣除已发位移并根据余量/MOT 进入 Active 或 Idle；
+ * 传输队列暂满时进入 Backpressure 保留余量重试；BLE 返回 bleNotReady 时触发 LinkReset。
  */
 void MouseEvent(void)
 {
@@ -547,52 +546,52 @@ void MouseEvent(void)
   MoveByOptical();
   if ((MouseData.buffer[0] == LastClick) && (MouseData.buffer[1] == 0) && (MouseData.buffer[2] == 0))
   {
-    MouseState = MouseTransitionTable[MouseState][MOUSE_EV_QUIET];
+    CurrentMouseState = MouseTransitionTable[CurrentMouseState][MouseEventQuiet];
 #if defined(BOARD_CH591D) && defined(UsingBLE)
     if (OpticalLastActivityTick == 0) OpticalLastActivityTick = TMOS_GetSystemClock();
     if (!USBMouseReady() && (uint32_t)(TMOS_GetSystemClock() - OpticalLastActivityTick) >= CH591D_DEEP_SLEEP_TICKS)
     {
-      CH591D_EnterDeepSleep();
+      EnterDeepSleepCH591D();
     }
 #endif
   }
   else
   {
-    unsigned char txStatus = 1;
-    MouseTransitionEvent_t ev = MOUSE_EV_TX_BUSY;
+    unsigned char TxStatus = 1;
+    MouseTransitionEvent TransitionEvent = MouseEventTxBusy;
 #ifdef BOARD_CH591D
     OpticalLastActivityTick = TMOS_GetSystemClock();
 #endif
 #ifdef UsingUSB
     if (USBMouseReady())
     {
-      txStatus = USBHIDReport(MouseData.buffer, 4);
+      TxStatus = USBHIDReport(MouseData.buffer, 4);
     }
     else
 #endif
     {
 #ifdef UsingBLE
-      txStatus = BLEHIDReport(0, 1, 4, MouseData.buffer);
+      TxStatus = BLEHIDReport(0, 1, 4, MouseData.buffer);
 #endif
     }
 
-    if (txStatus == 0)
+    if (TxStatus == 0)
     {
       OpticalCommitAccepted();
-      ev = (OpticalPendingX != 0 || OpticalPendingY != 0 || OpticalMotionAsserted())
-               ? MOUSE_EV_TX_MORE
-               : MOUSE_EV_TX_DONE;
+      TransitionEvent = (OpticalPendingX != 0 || OpticalPendingY != 0 || OpticalMotionAsserted())
+                            ? MouseEventTxMore
+                            : MouseEventTxDone;
     }
 #ifdef UsingBLE
-    else if (txStatus == bleNotReady)
+    else if (TxStatus == bleNotReady)
     {
       OpticalPendingX = OpticalPendingY = 0;
       OpticalReportX = OpticalReportY = 0;
       LastClick = 0xff;
-      ev = MOUSE_EV_LINK_RESET;
+      TransitionEvent = MouseEventLinkReset;
     }
 #endif
-    MouseState = MouseTransitionTable[MouseState][ev];
+    CurrentMouseState = MouseTransitionTable[CurrentMouseState][TransitionEvent];
     UsingSleepTime = 0;
   }
 #else
