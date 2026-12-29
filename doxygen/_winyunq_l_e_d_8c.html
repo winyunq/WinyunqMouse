@@ -73,6 +73,9 @@ $(function() {
   <div class="headertitle"><div class="title">WinyunqLED.c 文件参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>鼠标状态指示 LED 控制与无灯硬件（WINYUNQ_NO_LED）空实现。  
+<a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="_winyunq_l_e_d_8h_source.html">WinyunqLED.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_winyunq_mouse_8h_source.html">WinyunqMouse.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_winyunq_configure_8h_source.html">WinyunqConfigure.h</a>&quot;</code><br />
@@ -91,36 +94,34 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
 <tr class="memitem:a7c4a745688eaefb1fd02721fb8b31235"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#a7c4a745688eaefb1fd02721fb8b31235">DefaultLED</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> task_id, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> events)</td></tr>
-<tr class="memdesc:a7c4a745688eaefb1fd02721fb8b31235"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED恢复默认状态 <br  />
-  <a href="_winyunq_l_e_d_8c.html#a7c4a745688eaefb1fd02721fb8b31235">更多...</a><br /></td></tr>
+<tr class="memdesc:a7c4a745688eaefb1fd02721fb8b31235"><td class="mdescLeft">&#160;</td><td class="mdescRight">解除 LED 锁定并恢复为 MouseConfigure.details.LEDOn 指定的常亮或熄灭状态。  <a href="_winyunq_l_e_d_8c.html#a7c4a745688eaefb1fd02721fb8b31235">更多...</a><br /></td></tr>
 <tr class="separator:a7c4a745688eaefb1fd02721fb8b31235"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac37bfff96d63ebd64828e4319af037d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#ac37bfff96d63ebd64828e4319af037d0">WaitConnect</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> task_id, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> events)</td></tr>
-<tr class="memdesc:ac37bfff96d63ebd64828e4319af037d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED 等待连接指示 <br  />
-  <a href="_winyunq_l_e_d_8c.html#ac37bfff96d63ebd64828e4319af037d0">更多...</a><br /></td></tr>
+<tr class="memdesc:ac37bfff96d63ebd64828e4319af037d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">未连接蓝牙期间周期性翻转 LED 电平；连接恢复后自动回到默认状态。  <a href="_winyunq_l_e_d_8c.html#ac37bfff96d63ebd64828e4319af037d0">更多...</a><br /></td></tr>
 <tr class="separator:ac37bfff96d63ebd64828e4319af037d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2f2c2bbc7c042d1346376bf5c9be8393"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#a2f2c2bbc7c042d1346376bf5c9be8393">FindConnectPower</a> ()</td></tr>
-<tr class="memdesc:a2f2c2bbc7c042d1346376bf5c9be8393"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED指示-正在查找设备 <br  />
-  <a href="_winyunq_l_e_d_8c.html#a2f2c2bbc7c042d1346376bf5c9be8393">更多...</a><br /></td></tr>
-<tr class="separator:a2f2c2bbc7c042d1346376bf5c9be8393"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b1e20284df3230bf2cd59e6591b0599"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#a9b1e20284df3230bf2cd59e6591b0599">FindConnectPower</a> (void)</td></tr>
+<tr class="memdesc:a9b1e20284df3230bf2cd59e6591b0599"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动等待蓝牙连接的周期性 LED 闪烁，直至 noConnect 清零。  <a href="_winyunq_l_e_d_8c.html#a9b1e20284df3230bf2cd59e6591b0599">更多...</a><br /></td></tr>
+<tr class="separator:a9b1e20284df3230bf2cd59e6591b0599"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a21e01c053596306e1c53abdd348efaac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#a21e01c053596306e1c53abdd348efaac">LockLED</a> (<a class="el" href="_configure_8h.html#a4b435a49c74bb91f284f075e63416cb6">uint32</a> time)</td></tr>
-<tr class="memdesc:a21e01c053596306e1c53abdd348efaac"><td class="mdescLeft">&#160;</td><td class="mdescRight">锁定LED <br  />
-  <a href="_winyunq_l_e_d_8c.html#a21e01c053596306e1c53abdd348efaac">更多...</a><br /></td></tr>
+<tr class="memdesc:a21e01c053596306e1c53abdd348efaac"><td class="mdescLeft">&#160;</td><td class="mdescRight">锁定当前 LED 状态并在指定时间后自动恢复默认显示。  <a href="_winyunq_l_e_d_8c.html#a21e01c053596306e1c53abdd348efaac">更多...</a><br /></td></tr>
 <tr class="separator:a21e01c053596306e1c53abdd348efaac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ba5171676f65f5ac413372c213a6714"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#a4ba5171676f65f5ac413372c213a6714">PowerTask</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> task_id, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> events)</td></tr>
 <tr class="separator:a4ba5171676f65f5ac413372c213a6714"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb6e2c74e76352a7ff06beb60f5d4458"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#adb6e2c74e76352a7ff06beb60f5d4458">InitLED</a> ()</td></tr>
-<tr class="memdesc:adb6e2c74e76352a7ff06beb60f5d4458"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED初始化系统 <br  />
-  <a href="_winyunq_l_e_d_8c.html#adb6e2c74e76352a7ff06beb60f5d4458">更多...</a><br /></td></tr>
-<tr class="separator:adb6e2c74e76352a7ff06beb60f5d4458"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a340536f7832f608361869049f329b350"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#a340536f7832f608361869049f329b350">InitLED</a> (void)</td></tr>
+<tr class="memdesc:a340536f7832f608361869049f329b350"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化 LED 引脚（或 PWM 通道），上电常亮 3 秒并注册等待连接任务。  <a href="_winyunq_l_e_d_8c.html#a340536f7832f608361869049f329b350">更多...</a><br /></td></tr>
+<tr class="separator:a340536f7832f608361869049f329b350"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
-<tr class="memitem:aff5ba90d938d110ded17e7496c4eb1a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#aff5ba90d938d110ded17e7496c4eb1a2">LEDLevel</a> =25</td></tr>
+<tr class="memitem:aff5ba90d938d110ded17e7496c4eb1a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#aff5ba90d938d110ded17e7496c4eb1a2">LEDLevel</a> = 25</td></tr>
 <tr class="separator:aff5ba90d938d110ded17e7496c4eb1a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae8f0738369454c82d3ea1ccf2845fdef"><td class="memItemLeft" align="right" valign="top">tmosTaskID&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_l_e_d_8c.html#ae8f0738369454c82d3ea1ccf2845fdef">ConnectPower</a></td></tr>
 <tr class="separator:ae8f0738369454c82d3ea1ccf2845fdef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">宏定义说明</h2>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p >鼠标状态指示 LED 控制与无灯硬件（WINYUNQ_NO_LED）空实现。 </p>
+<p >CH591D Rev 2.4 硬件无状态 LED，编译期通过 WINYUNQ_NO_LED 宏将接口折叠为空操作， 避免无灯板卡继续启动 TMOS 闪烁定时器浪费唤醒功耗。 </p>
+</div><h2 class="groupheader">宏定义说明</h2>
 <a id="ae317d9f780eccc9846da73f95f9c99dc" name="ae317d9f780eccc9846da73f95f9c99dc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae317d9f780eccc9846da73f95f9c99dc">&#9670;&nbsp;</a></span>__WINYUNQLED_C</h2>
 
@@ -204,29 +205,20 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>LED恢复默认状态 <br  />
- </p>
-<p >LED恢复到由鼠标配置的亮灭状态</p>
+<p>解除 LED 锁定并恢复为 MouseConfigure.details.LEDOn 指定的常亮或熄灭状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">参数名称:【task_id】</td><td>数据类型:uint8 TMOS的task_id </td></tr>
-    <tr><td class="paramname">参数名称:【events】</td><td>数据类型:uint16 TMOS的events</td></tr>
+    <tr><td class="paramname">task_id</td><td>TMOS 任务 ID。 </td></tr>
+    <tr><td class="paramname">events</td><td>TMOS 事件位图。 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>uint16类型 返回值介绍 <br  />
- </dd></dl>
-<dl class="retval"><dt>返回值</dt><dd>
-  <table class="retval">
-    <tr><td class="paramname">【返回值分段则必选】值或范围</td><td>说明 </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section return"><dt>返回</dt><dd>恒返回 0。 </dd></dl>
 
 </div>
 </div>
-<a id="a2f2c2bbc7c042d1346376bf5c9be8393" name="a2f2c2bbc7c042d1346376bf5c9be8393"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2f2c2bbc7c042d1346376bf5c9be8393">&#9670;&nbsp;</a></span>FindConnectPower()</h2>
+<a id="a9b1e20284df3230bf2cd59e6591b0599" name="a9b1e20284df3230bf2cd59e6591b0599"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b1e20284df3230bf2cd59e6591b0599">&#9670;&nbsp;</a></span>FindConnectPower()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -234,20 +226,19 @@ $(function() {
         <tr>
           <td class="memname">void FindConnectPower </td>
           <td>(</td>
+          <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>LED指示-正在查找设备 <br  />
- </p>
-<p >将令LED进入闪烁状态，直到noConnect归0 </p>
+<p>启动等待蓝牙连接的周期性 LED 闪烁，直至 noConnect 清零。 </p>
 
 </div>
 </div>
-<a id="adb6e2c74e76352a7ff06beb60f5d4458" name="adb6e2c74e76352a7ff06beb60f5d4458"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb6e2c74e76352a7ff06beb60f5d4458">&#9670;&nbsp;</a></span>InitLED()</h2>
+<a id="a340536f7832f608361869049f329b350" name="a340536f7832f608361869049f329b350"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a340536f7832f608361869049f329b350">&#9670;&nbsp;</a></span>InitLED()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -255,15 +246,14 @@ $(function() {
         <tr>
           <td class="memname">void InitLED </td>
           <td>(</td>
+          <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>LED初始化系统 <br  />
- </p>
-<p >初始化LED相关进程，并且立刻点亮LED一段时间 </p>
+<p>初始化 LED 引脚（或 PWM 通道），上电常亮 3 秒并注册等待连接任务。 </p>
 
 </div>
 </div>
@@ -283,12 +273,10 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>锁定LED <br  />
- </p>
-<p >立刻锁定当前LED状态，当LED解锁时，将恢复为默认状态</p>
+<p>锁定当前 LED 状态并在指定时间后自动恢复默认显示。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">参数名称:【time】</td><td>数据类型:uint32 锁定LED的时间。在到达该时间后将还原LED为默认LED状态 </td></tr>
+    <tr><td class="paramname">time</td><td>锁定时长（TMOS tick）。 </td></tr>
   </table>
   </dd>
 </dl>
@@ -349,24 +337,15 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>LED 等待连接指示 <br  />
- </p>
-<p >LED将进入指示灯形式，进行里亮-灭-亮的闪烁。该函数不能被主动调用，要调用FindConnectPower函数来启动</p>
+<p>未连接蓝牙期间周期性翻转 LED 电平；连接恢复后自动回到默认状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">参数名称:【task_id】</td><td>数据类型:uint8 TMOS的task_id </td></tr>
-    <tr><td class="paramname">参数名称:【events】</td><td>数据类型:uint16 TMOS的events</td></tr>
+    <tr><td class="paramname">task_id</td><td>TMOS 任务 ID。 </td></tr>
+    <tr><td class="paramname">events</td><td>TMOS 事件位图。 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>uint16类型 返回值介绍 <br  />
- </dd></dl>
-<dl class="retval"><dt>返回值</dt><dd>
-  <table class="retval">
-    <tr><td class="paramname">【返回值分段则必选】值或范围</td><td>说明 </td></tr>
-  </table>
-  </dd>
-</dl>
+<dl class="section return"><dt>返回</dt><dd>恒返回 0。 </dd></dl>
 
 </div>
 </div>
@@ -392,7 +371,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> LEDLevel =25</td>
+          <td class="memname"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> LEDLevel = 25</td>
         </tr>
       </table>
 </div><div class="memdoc">

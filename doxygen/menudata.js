@@ -110,6 +110,7 @@ var menudata={children:[
 {text:"枚举",url:"globals_enum.html"},
 {text:"枚举值",url:"globals_eval.html",children:[
 {text:"h",url:"globals_eval.html#index_h"},
+{text:"m",url:"globals_eval.html#index_m"},
 {text:"p",url:"globals_eval.html#index_p"},
 {text:"s",url:"globals_eval.html#index_s"}]},
 {text:"宏定义",url:"globals_defs.html",children:[

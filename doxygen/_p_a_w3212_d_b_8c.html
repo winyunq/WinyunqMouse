@@ -73,24 +73,24 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>PixArt PAW3212DB-TJDT / PAW3220DB-TJDS hardware SPI0 driver for CH591D.  
+<p>PixArt PAW3212DB-TJDT / PAW3220DB-TJDS 硬件 SPI0 驱动（CH591D）。  
 <a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="_p_a_w3212_d_b_8h_source.html">PAW3212DB.h</a>&quot;</code><br />
 <code>#include &quot;CH59x_common.h&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 宏定义</h2></td></tr>
-<tr class="memitem:a87876315a8cea1c2d7fd91f17394882c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#a87876315a8cea1c2d7fd91f17394882c">PAW3212_PIN_NCS</a>&#160;&#160;&#160;GPIO_Pin_11  /* PA11 (Pin 1)  */</td></tr>
+<tr class="memitem:a87876315a8cea1c2d7fd91f17394882c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#a87876315a8cea1c2d7fd91f17394882c">PAW3212_PIN_NCS</a>&#160;&#160;&#160;GPIO_Pin_11</td></tr>
 <tr class="separator:a87876315a8cea1c2d7fd91f17394882c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afe689db298913910489fa826f6d77031"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#afe689db298913910489fa826f6d77031">PAW3212_PIN_SCLK</a>&#160;&#160;&#160;GPIO_Pin_13  /* PA13 (Pin 19) */</td></tr>
+<tr class="memitem:afe689db298913910489fa826f6d77031"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#afe689db298913910489fa826f6d77031">PAW3212_PIN_SCLK</a>&#160;&#160;&#160;GPIO_Pin_13</td></tr>
 <tr class="separator:afe689db298913910489fa826f6d77031"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae607034bd132591afa90804b7fb9bd7b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#ae607034bd132591afa90804b7fb9bd7b">PAW3212_PIN_MOSI</a>&#160;&#160;&#160;GPIO_Pin_14  /* PA14 (Pin 18) -&gt; 3.3kOhm -&gt; SDIO */</td></tr>
+<tr class="memitem:ae607034bd132591afa90804b7fb9bd7b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#ae607034bd132591afa90804b7fb9bd7b">PAW3212_PIN_MOSI</a>&#160;&#160;&#160;GPIO_Pin_14</td></tr>
 <tr class="separator:ae607034bd132591afa90804b7fb9bd7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a376c91fdc42ec75772c8f0ecc3f24a0b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#a376c91fdc42ec75772c8f0ecc3f24a0b">PAW3212_PIN_MISO</a>&#160;&#160;&#160;GPIO_Pin_15  /* PA15 (Pin 17) -&gt; SDIO direct */</td></tr>
+<tr class="memitem:a376c91fdc42ec75772c8f0ecc3f24a0b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#a376c91fdc42ec75772c8f0ecc3f24a0b">PAW3212_PIN_MISO</a>&#160;&#160;&#160;GPIO_Pin_15</td></tr>
 <tr class="separator:a376c91fdc42ec75772c8f0ecc3f24a0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6d37832dc9cefef371b47117fb851dae"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#a6d37832dc9cefef371b47117fb851dae">PAW3212_PIN_MOT</a>&#160;&#160;&#160;GPIO_Pin_8   /* PA8  (Pin 6)  -&gt; MOTION active-low */</td></tr>
+<tr class="memitem:a6d37832dc9cefef371b47117fb851dae"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#a6d37832dc9cefef371b47117fb851dae">PAW3212_PIN_MOT</a>&#160;&#160;&#160;GPIO_Pin_8</td></tr>
 <tr class="separator:a6d37832dc9cefef371b47117fb851dae"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab41c80eeb21e73a1ac330d5d1d8e2a7c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#ab41c80eeb21e73a1ac330d5d1d8e2a7c">PAW3212_PIN_PWR</a>&#160;&#160;&#160;GPIO_Pin_4   /* PB4  (Pin 11) -&gt; 20mA SENSOR_PWR rail */</td></tr>
+<tr class="memitem:ab41c80eeb21e73a1ac330d5d1d8e2a7c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#ab41c80eeb21e73a1ac330d5d1d8e2a7c">PAW3212_PIN_PWR</a>&#160;&#160;&#160;GPIO_Pin_4</td></tr>
 <tr class="separator:ab41c80eeb21e73a1ac330d5d1d8e2a7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac9f8a1da9678851d74069fe9500e65c8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3212_d_b_8c.html#ac9f8a1da9678851d74069fe9500e65c8">PAW3212_SPI0_CLK_DIV</a>&#160;&#160;&#160;32u</td></tr>
 <tr class="separator:ac9f8a1da9678851d74069fe9500e65c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -115,12 +115,8 @@ $(function() {
 <tr class="separator:a5e9880319131308df7b5ddd6d6916d36"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p >PixArt PAW3212DB-TJDT / PAW3220DB-TJDS hardware SPI0 driver for CH591D. </p>
-<p >Implemented under Offensive Programming:</p><ul>
-<li>Domain-first hardware SPI0 transactions at 1.875 MHz (Fsys 60MHz / 32 &lt; 2MHz max).</li>
-<li>Zero defensive guards, null checks, or fallback rollbacks; preconditions live in <a class="el" href="_p_a_w3212_d_b_8h.html" title="PixArt PAW3212DB-TJDT / PAW3220DB-TJDS 3-wire SPI0 driver contract.">PAW3212DB.h</a>.</li>
-<li>Native PB4 (20mA push-pull) power-rail gating with anti-backpower SPI pull-down. </li>
-</ul>
+<div class="textblock"><p >PixArt PAW3212DB-TJDT / PAW3220DB-TJDS 硬件 SPI0 驱动（CH591D）。 </p>
+<p >严格遵循进攻性编程：SPI0 时钟分频固定为 1.875 MHz（低于 2 MHz 器件上限）， 所有调用契约写在 PAW3212DB.h，函数体不含防御性空指针检查或参数钳位。 </p>
 </div><h2 class="groupheader">宏定义说明</h2>
 <a id="a376c91fdc42ec75772c8f0ecc3f24a0b" name="a376c91fdc42ec75772c8f0ecc3f24a0b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a376c91fdc42ec75772c8f0ecc3f24a0b">&#9670;&nbsp;</a></span>PAW3212_PIN_MISO</h2>
@@ -129,10 +125,11 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PAW3212_PIN_MISO&#160;&#160;&#160;GPIO_Pin_15  /* PA15 (Pin 17) -&gt; SDIO direct */</td>
+          <td class="memname">#define PAW3212_PIN_MISO&#160;&#160;&#160;GPIO_Pin_15</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p >PA15 (Pin 17) 直连 SDIO 读回 </p>
 
 </div>
 </div>
@@ -143,10 +140,11 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PAW3212_PIN_MOSI&#160;&#160;&#160;GPIO_Pin_14  /* PA14 (Pin 18) -&gt; 3.3kOhm -&gt; SDIO */</td>
+          <td class="memname">#define PAW3212_PIN_MOSI&#160;&#160;&#160;GPIO_Pin_14</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p >PA14 (Pin 18) 经 3.3 kOhm 限流电阻接 SDIO </p>
 
 </div>
 </div>
@@ -157,10 +155,11 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PAW3212_PIN_MOT&#160;&#160;&#160;GPIO_Pin_8   /* PA8  (Pin 6)  -&gt; MOTION active-low */</td>
+          <td class="memname">#define PAW3212_PIN_MOT&#160;&#160;&#160;GPIO_Pin_8</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p >PA8 (Pin 6) MOTION 低有效中断 </p>
 
 </div>
 </div>
@@ -171,10 +170,11 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PAW3212_PIN_NCS&#160;&#160;&#160;GPIO_Pin_11  /* PA11 (Pin 1)  */</td>
+          <td class="memname">#define PAW3212_PIN_NCS&#160;&#160;&#160;GPIO_Pin_11</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p >PA11 (Pin 1) 片选，低有效 </p>
 
 </div>
 </div>
@@ -185,10 +185,11 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PAW3212_PIN_PWR&#160;&#160;&#160;GPIO_Pin_4   /* PB4  (Pin 11) -&gt; 20mA SENSOR_PWR rail */</td>
+          <td class="memname">#define PAW3212_PIN_PWR&#160;&#160;&#160;GPIO_Pin_4</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p >PB4 (Pin 11) 20 mA 传感器供电轨 </p>
 
 </div>
 </div>
@@ -199,10 +200,11 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PAW3212_PIN_SCLK&#160;&#160;&#160;GPIO_Pin_13  /* PA13 (Pin 19) */</td>
+          <td class="memname">#define PAW3212_PIN_SCLK&#160;&#160;&#160;GPIO_Pin_13</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p >PA13 (Pin 19) SPI0 时钟 </p>
 
 </div>
 </div>
@@ -217,6 +219,7 @@ $(function() {
         </tr>
       </table>
 </div><div class="memdoc">
+<p >60 MHz / 32 = 1.875 MHz，严格低于 2 MHz FSCLK 上限 </p>
 
 </div>
 </div>

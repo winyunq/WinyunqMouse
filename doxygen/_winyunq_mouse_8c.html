@@ -74,7 +74,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>按键、传感器位移、运行配置与 HID 上报之间的连接层。  
+<p>按键采集、光学位移分帧与基于显式状态转移矩阵的 HID 上报调度。  
 <a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="_winyunq_mouse_8h_source.html">WinyunqMouse.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_winyunq_configure_8h_source.html">WinyunqConfigure.h</a>&quot;</code><br />
@@ -87,7 +87,7 @@ $(function() {
 <tr class="memitem:add3fd071245fe3dde98791354e39a602"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#add3fd071245fe3dde98791354e39a602">__WINYUNQMOUSE_C</a></td></tr>
 <tr class="separator:add3fd071245fe3dde98791354e39a602"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2817bfd2b26cf62f1b18dcd5346564e5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a2817bfd2b26cf62f1b18dcd5346564e5">Edge_ShortDelay</a>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:a2817bfd2b26cf62f1b18dcd5346564e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">该代码理应使用CH573枚举的Edge_ShortDelay，但由于CH579平台下没有该定义，只有short与long，故此重新定义  <a href="_winyunq_mouse_8c.html#a2817bfd2b26cf62f1b18dcd5346564e5">更多...</a><br /></td></tr>
+<tr class="memdesc:a2817bfd2b26cf62f1b18dcd5346564e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">兼容 CH579 缺失 Edge_ShortDelay 定义的唤醒延时常量。  <a href="_winyunq_mouse_8c.html#a2817bfd2b26cf62f1b18dcd5346564e5">更多...</a><br /></td></tr>
 <tr class="separator:a2817bfd2b26cf62f1b18dcd5346564e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acaab1078095dc6582ccd923c34aaad98"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#acaab1078095dc6582ccd923c34aaad98">MoveDelayBufferSize</a>&#160;&#160;&#160;8</td></tr>
 <tr class="separator:acaab1078095dc6582ccd923c34aaad98"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -98,56 +98,59 @@ $(function() {
 <tr class="memdesc:ad0350b26b1aee15e03a3517965f16d84"><td class="mdescLeft">&#160;</td><td class="mdescRight">蓝牙HID数据包上报 <br  />
   <a href="_winyunq_mouse_8c.html#ad0350b26b1aee15e03a3517965f16d84">更多...</a><br /></td></tr>
 <tr class="separator:ad0350b26b1aee15e03a3517965f16d84"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a62bedef5d1cb4141f57f877f3f2dc8c8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a62bedef5d1cb4141f57f877f3f2dc8c8">MouseInit</a> ()</td></tr>
-<tr class="memdesc:a62bedef5d1cb4141f57f877f3f2dc8c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标系统初始化  <a href="_winyunq_mouse_8c.html#a62bedef5d1cb4141f57f877f3f2dc8c8">更多...</a><br /></td></tr>
-<tr class="separator:a62bedef5d1cb4141f57f877f3f2dc8c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5c799f70aa643d119eb09423c6cc6c7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#ae5c799f70aa643d119eb09423c6cc6c7">MouseInit</a> (void)</td></tr>
+<tr class="memdesc:ae5c799f70aa643d119eb09423c6cc6c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">加载 EEPROM 运行配置并初始化按键、传感器与 LED 外设。  <a href="_winyunq_mouse_8c.html#ae5c799f70aa643d119eb09423c6cc6c7">更多...</a><br /></td></tr>
+<tr class="separator:ae5c799f70aa643d119eb09423c6cc6c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3d51c1a795330c9d019012fecae278af"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a3d51c1a795330c9d019012fecae278af">GPIOA_IRQHandler</a> (void)</td></tr>
-<tr class="memdesc:a3d51c1a795330c9d019012fecae278af"><td class="mdescLeft">&#160;</td><td class="mdescRight">上下移动中断  <a href="_winyunq_mouse_8c.html#a3d51c1a795330c9d019012fecae278af">更多...</a><br /></td></tr>
+<tr class="memdesc:a3d51c1a795330c9d019012fecae278af"><td class="mdescLeft">&#160;</td><td class="mdescRight">霍尔路径 GPIOA 中断：累计上下方向脉冲并记录时间戳。  <a href="_winyunq_mouse_8c.html#a3d51c1a795330c9d019012fecae278af">更多...</a><br /></td></tr>
 <tr class="separator:a3d51c1a795330c9d019012fecae278af"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae6c09793b9e637d191bf4c6181fe4e2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#aae6c09793b9e637d191bf4c6181fe4e2">GPIOB_IRQHandler</a> (void)</td></tr>
-<tr class="memdesc:aae6c09793b9e637d191bf4c6181fe4e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">左右移动中断  <a href="_winyunq_mouse_8c.html#aae6c09793b9e637d191bf4c6181fe4e2">更多...</a><br /></td></tr>
+<tr class="memdesc:aae6c09793b9e637d191bf4c6181fe4e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">霍尔路径 GPIOB 中断：累计左右方向脉冲并记录时间戳。  <a href="_winyunq_mouse_8c.html#aae6c09793b9e637d191bf4c6181fe4e2">更多...</a><br /></td></tr>
 <tr class="separator:aae6c09793b9e637d191bf4c6181fe4e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5dc4e9f98d3b44736a52c22ab69da45f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a5dc4e9f98d3b44736a52c22ab69da45f">GoSleep</a> ()</td></tr>
-<tr class="memdesc:a5dc4e9f98d3b44736a52c22ab69da45f"><td class="mdescLeft">&#160;</td><td class="mdescRight">休眠  <a href="_winyunq_mouse_8c.html#a5dc4e9f98d3b44736a52c22ab69da45f">更多...</a><br /></td></tr>
-<tr class="separator:a5dc4e9f98d3b44736a52c22ab69da45f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4dc6446e3e05c07ee1f2284b3af9190d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a4dc6446e3e05c07ee1f2284b3af9190d">GetTouchSituation</a> ()</td></tr>
-<tr class="memdesc:a4dc6446e3e05c07ee1f2284b3af9190d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取按键状态  <a href="_winyunq_mouse_8c.html#a4dc6446e3e05c07ee1f2284b3af9190d">更多...</a><br /></td></tr>
-<tr class="separator:a4dc6446e3e05c07ee1f2284b3af9190d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad2d5384689c46aca20aefa28e61a8efe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#ad2d5384689c46aca20aefa28e61a8efe">MoveBySpeed</a> ()</td></tr>
-<tr class="memdesc:ad2d5384689c46aca20aefa28e61a8efe"><td class="mdescLeft">&#160;</td><td class="mdescRight">检测速度，上报移动量  <a href="_winyunq_mouse_8c.html#ad2d5384689c46aca20aefa28e61a8efe">更多...</a><br /></td></tr>
-<tr class="separator:ad2d5384689c46aca20aefa28e61a8efe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a8750101be0d19514691f11fdd941e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a6a8750101be0d19514691f11fdd941e0">GoSleep</a> (void)</td></tr>
+<tr class="memdesc:a6a8750101be0d19514691f11fdd941e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">霍尔路径关机休眠：上报电量、关闭霍尔供电并等待按键释放后进入 Shutdown。  <a href="_winyunq_mouse_8c.html#a6a8750101be0d19514691f11fdd941e0">更多...</a><br /></td></tr>
+<tr class="separator:a6a8750101be0d19514691f11fdd941e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0154fc2581ad9a61882cc3b5ab6c5ece"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a0154fc2581ad9a61882cc3b5ab6c5ece">GetTouchSituation</a> (void)</td></tr>
+<tr class="memdesc:a0154fc2581ad9a61882cc3b5ab6c5ece"><td class="mdescLeft">&#160;</td><td class="mdescRight">采样低电平有效的 LeftTouch 引脚，并按 right 配置位映射为左键或右键。  <a href="_winyunq_mouse_8c.html#a0154fc2581ad9a61882cc3b5ab6c5ece">更多...</a><br /></td></tr>
+<tr class="separator:a0154fc2581ad9a61882cc3b5ab6c5ece"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38df3bdebd703bcda29f9a5ac0a561fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a38df3bdebd703bcda29f9a5ac0a561fe">MoveBySpeed</a> (void)</td></tr>
+<tr class="memdesc:a38df3bdebd703bcda29f9a5ac0a561fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">霍尔速度放大算法：脉冲间隔小于阈值时按 speed 倍率放大位移。  <a href="_winyunq_mouse_8c.html#a38df3bdebd703bcda29f9a5ac0a561fe">更多...</a><br /></td></tr>
+<tr class="separator:a38df3bdebd703bcda29f9a5ac0a561fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af7c9e13c91a17c8ac14cec8ff3055f12"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#af7c9e13c91a17c8ac14cec8ff3055f12">MoveBySpeedUPAndDown</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> Forward)</td></tr>
-<tr class="memdesc:af7c9e13c91a17c8ac14cec8ff3055f12"><td class="mdescLeft">&#160;</td><td class="mdescRight">轨迹球上下移动中断 <br  />
-  <a href="_winyunq_mouse_8c.html#af7c9e13c91a17c8ac14cec8ff3055f12">更多...</a><br /></td></tr>
+<tr class="memdesc:af7c9e13c91a17c8ac14cec8ff3055f12"><td class="mdescLeft">&#160;</td><td class="mdescRight">将垂直方向霍尔脉冲写入时域滑动窗口。  <a href="_winyunq_mouse_8c.html#af7c9e13c91a17c8ac14cec8ff3055f12">更多...</a><br /></td></tr>
 <tr class="separator:af7c9e13c91a17c8ac14cec8ff3055f12"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad4b22239823cc2ee3859dd0bc51e149d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#ad4b22239823cc2ee3859dd0bc51e149d">MoveBySpeedLeftAndRight</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> Forward)</td></tr>
+<tr class="memdesc:ad4b22239823cc2ee3859dd0bc51e149d"><td class="mdescLeft">&#160;</td><td class="mdescRight">将水平方向霍尔脉冲写入时域滑动窗口。  <a href="_winyunq_mouse_8c.html#ad4b22239823cc2ee3859dd0bc51e149d">更多...</a><br /></td></tr>
 <tr class="separator:ad4b22239823cc2ee3859dd0bc51e149d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a38ee42a1281b60d494893a34d585e95e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a38ee42a1281b60d494893a34d585e95e">MoveBySpeedDelay</a> ()</td></tr>
-<tr class="memdesc:a38ee42a1281b60d494893a34d585e95e"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动距离时域展开移动 <br  />
-  <a href="_winyunq_mouse_8c.html#a38ee42a1281b60d494893a34d585e95e">更多...</a><br /></td></tr>
-<tr class="separator:a38ee42a1281b60d494893a34d585e95e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a47de671f3415285b3a35205a99f0e1f3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a47de671f3415285b3a35205a99f0e1f3">MoveByLocation</a> ()</td></tr>
-<tr class="memdesc:a47de671f3415285b3a35205a99f0e1f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">检测位移，上报位移  <a href="_winyunq_mouse_8c.html#a47de671f3415285b3a35205a99f0e1f3">更多...</a><br /></td></tr>
-<tr class="separator:a47de671f3415285b3a35205a99f0e1f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79145b2428363e67ae9e3d85ea04d515"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a79145b2428363e67ae9e3d85ea04d515">MoveBySpeedDelay</a> (void)</td></tr>
+<tr class="memdesc:a79145b2428363e67ae9e3d85ea04d515"><td class="mdescLeft">&#160;</td><td class="mdescRight">霍尔时域平滑算法：通过 8 槽滑动平均抑制单脉冲抖动并放大连续高速转动。  <a href="_winyunq_mouse_8c.html#a79145b2428363e67ae9e3d85ea04d515">更多...</a><br /></td></tr>
+<tr class="separator:a79145b2428363e67ae9e3d85ea04d515"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad562d41ecf2bf554872e335f3b559bc1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#ad562d41ecf2bf554872e335f3b559bc1">MoveByLocation</a> (void)</td></tr>
+<tr class="memdesc:ad562d41ecf2bf554872e335f3b559bc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">霍尔直接计数算法：将脉冲差值直接乘以 speed 倍率写入报告。  <a href="_winyunq_mouse_8c.html#ad562d41ecf2bf554872e335f3b559bc1">更多...</a><br /></td></tr>
+<tr class="separator:ad562d41ecf2bf554872e335f3b559bc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8a163ad1cf2992ae6ac3abc4d57afed3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a8a163ad1cf2992ae6ac3abc4d57afed3">MouseResetMotion</a> (void)</td></tr>
-<tr class="memdesc:a8a163ad1cf2992ae6ac3abc4d57afed3"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除连接切换前的光学待发数据，不改变 BLE 服务或 EEPROM。  <a href="_winyunq_mouse_8c.html#a8a163ad1cf2992ae6ac3abc4d57afed3">更多...</a><br /></td></tr>
+<tr class="memdesc:a8a163ad1cf2992ae6ac3abc4d57afed3"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空链路切换前的待发位移，并通过状态转移矩阵切入 MOUSE_STATE_SYNC_DROP。  <a href="_winyunq_mouse_8c.html#a8a163ad1cf2992ae6ac3abc4d57afed3">更多...</a><br /></td></tr>
 <tr class="separator:a8a163ad1cf2992ae6ac3abc4d57afed3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab01ceb03a35bbcf2a3c960604bcd431e"><td class="memItemLeft" align="right" valign="top">unsigned short&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#ab01ceb03a35bbcf2a3c960604bcd431e">MouseReportInterval</a> (void)</td></tr>
-<tr class="memdesc:ab01ceb03a35bbcf2a3c960604bcd431e"><td class="mdescLeft">&#160;</td><td class="mdescRight">空闲 100 ms 维护；MOT 有效或有余量时 1 tick；无线拥塞按原周期重试。  <a href="_winyunq_mouse_8c.html#ab01ceb03a35bbcf2a3c960604bcd431e">更多...</a><br /></td></tr>
+<tr class="memdesc:ab01ceb03a35bbcf2a3c960604bcd431e"><td class="mdescLeft">&#160;</td><td class="mdescRight">按当前状态直接返回下一次 TMOS 上报调度周期。  <a href="_winyunq_mouse_8c.html#ab01ceb03a35bbcf2a3c960604bcd431e">更多...</a><br /></td></tr>
 <tr class="separator:ab01ceb03a35bbcf2a3c960604bcd431e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a68e12278358b32e2649ee46653525480"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a68e12278358b32e2649ee46653525480">MouseEvent</a> ()</td></tr>
-<tr class="memdesc:a68e12278358b32e2649ee46653525480"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标上报事件  <a href="_winyunq_mouse_8c.html#a68e12278358b32e2649ee46653525480">更多...</a><br /></td></tr>
-<tr class="separator:a68e12278358b32e2649ee46653525480"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae675947c8adfe7995716bc1017317e3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_winyunq_mouse_8h.html#afe77f9a845c07b0927ebae25b54c073d">MouseState_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#aae675947c8adfe7995716bc1017317e3">MouseGetState</a> (void)</td></tr>
+<tr class="memdesc:aae675947c8adfe7995716bc1017317e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前光学鼠标状态机状态。  <a href="_winyunq_mouse_8c.html#aae675947c8adfe7995716bc1017317e3">更多...</a><br /></td></tr>
+<tr class="separator:aae675947c8adfe7995716bc1017317e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad939cfce213e2dc69fd39d68d76b685c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#ad939cfce213e2dc69fd39d68d76b685c">MouseEvent</a> (void)</td></tr>
+<tr class="memdesc:ad939cfce213e2dc69fd39d68d76b685c"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标主上报周期：采样按键与位移，发送 HID 帧并按状态转移矩阵推进下一状态。  <a href="_winyunq_mouse_8c.html#ad939cfce213e2dc69fd39d68d76b685c">更多...</a><br /></td></tr>
+<tr class="separator:ad939cfce213e2dc69fd39d68d76b685c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
 <tr class="memitem:a182160dcb9755d9a6522c4513a48b990"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a182160dcb9755d9a6522c4513a48b990">Sleep</a></td></tr>
 <tr class="separator:a182160dcb9755d9a6522c4513a48b990"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a27db78f23a72817a644a4ef8e12fb5e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a27db78f23a72817a644a4ef8e12fb5e1">LastClick</a></td></tr>
-<tr class="memdesc:a27db78f23a72817a644a4ef8e12fb5e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">上一次成功上报的按键状态。  <a href="_winyunq_mouse_8c.html#a27db78f23a72817a644a4ef8e12fb5e1">更多...</a><br /></td></tr>
+<tr class="memdesc:a27db78f23a72817a644a4ef8e12fb5e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">上一次已被传输层接受的按键字节；重连哨兵 0xFF 迫使首次通信必同步按键状态。  <a href="_winyunq_mouse_8c.html#a27db78f23a72817a644a4ef8e12fb5e1">更多...</a><br /></td></tr>
 <tr class="separator:a27db78f23a72817a644a4ef8e12fb5e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8058b7e6ea90de0623b8b8f2d55b2fff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a4b435a49c74bb91f284f075e63416cb6">uint32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a8058b7e6ea90de0623b8b8f2d55b2fff">UsingSleepTime</a> = 0</td></tr>
+<tr class="separator:a8058b7e6ea90de0623b8b8f2d55b2fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9a3fa9e13173af6ab0b8c6d4a6617abc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a9a3fa9e13173af6ab0b8c6d4a6617abc">LastMoveUPDownTime</a></td></tr>
-<tr class="memdesc:a9a3fa9e13173af6ab0b8c6d4a6617abc"><td class="mdescLeft">&#160;</td><td class="mdescRight">上次上，下，左，右的霍尔触发时间  <a href="_winyunq_mouse_8c.html#a9a3fa9e13173af6ab0b8c6d4a6617abc">更多...</a><br /></td></tr>
 <tr class="separator:a9a3fa9e13173af6ab0b8c6d4a6617abc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39e90009a557610f44d6fecb09b5ca70"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a39e90009a557610f44d6fecb09b5ca70">NowMoveUPDownTime</a></td></tr>
 <tr class="separator:a39e90009a557610f44d6fecb09b5ca70"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -156,20 +159,13 @@ $(function() {
 <tr class="memitem:a89199d22038c3c97dbc24f4b55c29a65"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a89199d22038c3c97dbc24f4b55c29a65">NowMoveLeftRightTime</a></td></tr>
 <tr class="separator:a89199d22038c3c97dbc24f4b55c29a65"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a81adfaa235d96c2a0f37413f160098e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#ac44d0188f4f50fd9b03031c1a06bd0a9">int32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a81adfaa235d96c2a0f37413f160098e2">UPTime</a></td></tr>
-<tr class="memdesc:a81adfaa235d96c2a0f37413f160098e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">上的霍尔触发次数  <a href="_winyunq_mouse_8c.html#a81adfaa235d96c2a0f37413f160098e2">更多...</a><br /></td></tr>
 <tr class="separator:a81adfaa235d96c2a0f37413f160098e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9ddc3094d8ebd8c23bf0e151ed23bec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#ac44d0188f4f50fd9b03031c1a06bd0a9">int32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#aa9ddc3094d8ebd8c23bf0e151ed23bec">DownTime</a></td></tr>
-<tr class="memdesc:aa9ddc3094d8ebd8c23bf0e151ed23bec"><td class="mdescLeft">&#160;</td><td class="mdescRight">下的霍尔触发次数  <a href="_winyunq_mouse_8c.html#aa9ddc3094d8ebd8c23bf0e151ed23bec">更多...</a><br /></td></tr>
 <tr class="separator:aa9ddc3094d8ebd8c23bf0e151ed23bec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a15e2b1cea0080df21df75b2402e95c7b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#ac44d0188f4f50fd9b03031c1a06bd0a9">int32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a15e2b1cea0080df21df75b2402e95c7b">LeftTime</a></td></tr>
-<tr class="memdesc:a15e2b1cea0080df21df75b2402e95c7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">左的霍尔触发次数  <a href="_winyunq_mouse_8c.html#a15e2b1cea0080df21df75b2402e95c7b">更多...</a><br /></td></tr>
 <tr class="separator:a15e2b1cea0080df21df75b2402e95c7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae3193730a52a96f4a72269fc9d4180eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#ac44d0188f4f50fd9b03031c1a06bd0a9">int32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#ae3193730a52a96f4a72269fc9d4180eb">RightTime</a></td></tr>
-<tr class="memdesc:ae3193730a52a96f4a72269fc9d4180eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">右的霍尔触发次数  <a href="_winyunq_mouse_8c.html#ae3193730a52a96f4a72269fc9d4180eb">更多...</a><br /></td></tr>
 <tr class="separator:ae3193730a52a96f4a72269fc9d4180eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8058b7e6ea90de0623b8b8f2d55b2fff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a4b435a49c74bb91f284f075e63416cb6">uint32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a8058b7e6ea90de0623b8b8f2d55b2fff">UsingSleepTime</a> = 0</td></tr>
-<tr class="memdesc:a8058b7e6ea90de0623b8b8f2d55b2fff"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取按键状态  <a href="_winyunq_mouse_8c.html#a8058b7e6ea90de0623b8b8f2d55b2fff">更多...</a><br /></td></tr>
-<tr class="separator:a8058b7e6ea90de0623b8b8f2d55b2fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8676248879ed9a8f90d8217a0fce650c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#a8676248879ed9a8f90d8217a0fce650c">MoveDataBufferUPDOwn</a> [<a class="el" href="_winyunq_mouse_8c.html#acaab1078095dc6582ccd923c34aaad98">MoveDelayBufferSize</a>] = {0}</td></tr>
 <tr class="separator:a8676248879ed9a8f90d8217a0fce650c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aff8d7401d7789026634d74a56fcca750"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_winyunq_mouse_8c.html#aff8d7401d7789026634d74a56fcca750">MoveDataBufferLeftRight</a> [<a class="el" href="_winyunq_mouse_8c.html#acaab1078095dc6582ccd923c34aaad98">MoveDelayBufferSize</a>] = {0}</td></tr>
@@ -178,11 +174,8 @@ $(function() {
 <tr class="separator:a0f8966ec7427dd45cad05531eeb6d641"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p >按键、传感器位移、运行配置与 HID 上报之间的连接层。 </p>
-<p ><a class="el" href="_winyunq_mouse_8c.html#a62bedef5d1cb4141f57f877f3f2dc8c8" title="鼠标系统初始化">MouseInit()</a> 加载 EEPROM 配置并安排所选传感器初始化； <a class="el" href="_winyunq_mouse_8c.html#a68e12278358b32e2649ee46653525480" title="鼠标上报事件">MouseEvent()</a> 由 HID 的 TMOS 上报事件调用，组装并发送四字节报告。 更换 PAW3805EK 时应替换传感器初始化和位移采集入口，不改动 <a class="el" href="_winyunq_mouse_8c.html#ad0350b26b1aee15e03a3517965f16d84" title="蓝牙HID数据包上报">BLEHIDReport()</a>、Profile 目录或主循环架构。 </p><dl class="section note"><dt>注解</dt><dd>实际 BLE 描述符位于 <a class="el" href="hidmouseservice_8c.html">src/Profile/hidmouseservice.c</a>： 第 0 字节为按键，随后为 X、Y 和滚轮的 8 位相对位移（-127..127）。 MouseData 的旧符号/溢出位不能使 BLE 报告变成 9 位坐标。 </dd>
-<dd>
-此分支默认选择 PAW3805EK；引脚未配置时不访问传感器 GPIO。 UsingPAW3805EK = 0 保留原霍尔路径。 </dd></dl>
-<dl class="section see"><dt>参见</dt><dd><a class="el" href="index.html#WinyunqArchitecture">WinyunqArchitecture</a> </dd></dl>
+<div class="textblock"><p >按键采集、光学位移分帧与基于显式状态转移矩阵的 HID 上报调度。 </p>
+<p >光学路径下所有上报节奏与链路恢复均由 MouseTransitionTable[state][event] 唯一驱动， 不维护多组分散布尔标志，也不对内部调用做防御性回滚校验。 </p><dl class="section see"><dt>参见</dt><dd><a class="el" href="index.html#WinyunqArchitecture">WinyunqArchitecture</a> </dd></dl>
 </div><h2 class="groupheader">宏定义说明</h2>
 <a id="add3fd071245fe3dde98791354e39a602" name="add3fd071245fe3dde98791354e39a602"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#add3fd071245fe3dde98791354e39a602">&#9670;&nbsp;</a></span>__WINYUNQMOUSE_C</h2>
@@ -210,7 +203,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>该代码理应使用CH573枚举的Edge_ShortDelay，但由于CH579平台下没有该定义，只有short与long，故此重新定义 </p>
+<p>兼容 CH579 缺失 Edge_ShortDelay 定义的唤醒延时常量。 </p>
 
 </div>
 </div>
@@ -290,8 +283,8 @@ $(function() {
 
 </div>
 </div>
-<a id="a4dc6446e3e05c07ee1f2284b3af9190d" name="a4dc6446e3e05c07ee1f2284b3af9190d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4dc6446e3e05c07ee1f2284b3af9190d">&#9670;&nbsp;</a></span>GetTouchSituation()</h2>
+<a id="a0154fc2581ad9a61882cc3b5ab6c5ece" name="a0154fc2581ad9a61882cc3b5ab6c5ece"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0154fc2581ad9a61882cc3b5ab6c5ece">&#9670;&nbsp;</a></span>GetTouchSituation()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -299,19 +292,20 @@ $(function() {
         <tr>
           <td class="memname">void GetTouchSituation </td>
           <td>(</td>
+          <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>获取按键状态 </p>
-<p >获取按键状态，并且保存到MouseData中 </p>
+<p>采样低电平有效的 LeftTouch 引脚，并按 right 配置位映射为左键或右键。 </p>
+<dl class="section post"><dt>后置条件</dt><dd>若按键按下，MouseData.details.situation.left 或 right 置 1。 </dd></dl>
 
 </div>
 </div>
-<a id="a5dc4e9f98d3b44736a52c22ab69da45f" name="a5dc4e9f98d3b44736a52c22ab69da45f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5dc4e9f98d3b44736a52c22ab69da45f">&#9670;&nbsp;</a></span>GoSleep()</h2>
+<a id="a6a8750101be0d19514691f11fdd941e0" name="a6a8750101be0d19514691f11fdd941e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a8750101be0d19514691f11fdd941e0">&#9670;&nbsp;</a></span>GoSleep()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -319,14 +313,15 @@ $(function() {
         <tr>
           <td class="memname">void GoSleep </td>
           <td>(</td>
+          <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>休眠 </p>
-<p >仅在 UsingSleep == 1 时启用原有关机路径：上报电量，关闭 LED/霍尔供电，等待按键释放，配置 GPIO 唤醒后调用 LowPower_Shutdown()。 </p><dl class="section warning"><dt>警告</dt><dd>现有按键释放等待含阻塞循环；不得把它当作传感器初始化时序模板。 PAW3805EK 的供电和低功耗序列必须另按确切型号资料确认。 </dd></dl>
+<p>霍尔路径关机休眠：上报电量、关闭霍尔供电并等待按键释放后进入 Shutdown。 </p>
+<p >霍尔路径下的低功耗关机入口。 </p>
 
 </div>
 </div>
@@ -346,8 +341,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>上下移动中断 </p>
-<p >上下移动的霍尔元件连接在GPIOA组上，当发生GPIOA组的中断时，若中断源来自MoveUP，则表示鼠标向上移动了，否则中断源来自MoveDown并且鼠标向下移动了 </p>
+<p>霍尔路径 GPIOA 中断：累计上下方向脉冲并记录时间戳。 </p>
 
 </div>
 </div>
@@ -367,13 +361,12 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>左右移动中断 </p>
-<p >左右移动的霍尔元件连接在GPIOB组上，当发生GPIOB组的中断时，若中断源来自MoveLeft，则表示鼠标向左移动了，否则中断源来自MoveRight并且鼠标向右移动了 </p>
+<p>霍尔路径 GPIOB 中断：累计左右方向脉冲并记录时间戳。 </p>
 
 </div>
 </div>
-<a id="a68e12278358b32e2649ee46653525480" name="a68e12278358b32e2649ee46653525480"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68e12278358b32e2649ee46653525480">&#9670;&nbsp;</a></span>MouseEvent()</h2>
+<a id="ad939cfce213e2dc69fd39d68d76b685c" name="ad939cfce213e2dc69fd39d68d76b685c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad939cfce213e2dc69fd39d68d76b685c">&#9670;&nbsp;</a></span>MouseEvent()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -381,20 +374,42 @@ $(function() {
         <tr>
           <td class="memname">void MouseEvent </td>
           <td>(</td>
+          <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>鼠标上报事件 </p>
-<p >先读取按键，再调用所选传感器路径。光学路径读取一组 16 位 位移，按现有 8 位报告范围分帧；BLE 发送失败时保留位移与按键重试。 旧霍尔路径的算法和上报逻辑保留，可通过 UsingPAW3805EK 选择。 </p><dl class="section warning"><dt>警告</dt><dd>BLE 模式下本函数运行于 TMOS 回调，传感器初始化等待应拆成事件， 不能在这里等待硬件就绪或另启永久轮询。 </dd></dl>
-<p >只有使用蓝牙模式，即使用电池电源，才需要考虑休眠。事实上，该处逻辑应该还需要判断是否已连接USB。</p>
+<p>鼠标主上报周期：采样按键与位移，发送 HID 帧并按状态转移矩阵推进下一状态。 </p>
+<p >组装当前按键与位移并通过 USB 或 BLE 发送一帧 4 字节 HID 报告。</p>
+<p >传输成功时扣除已发位移并根据余量/MOT 进入 ACTIVE 或 IDLE； 传输队列暂满时进入 BACKPRESSURE 保留余量重试；BLE 返回 bleNotReady 时触发 LINK_RESET。 </p>
 
 </div>
 </div>
-<a id="a62bedef5d1cb4141f57f877f3f2dc8c8" name="a62bedef5d1cb4141f57f877f3f2dc8c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a62bedef5d1cb4141f57f877f3f2dc8c8">&#9670;&nbsp;</a></span>MouseInit()</h2>
+<a id="aae675947c8adfe7995716bc1017317e3" name="aae675947c8adfe7995716bc1017317e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae675947c8adfe7995716bc1017317e3">&#9670;&nbsp;</a></span>MouseGetState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_winyunq_mouse_8h.html#afe77f9a845c07b0927ebae25b54c073d">MouseState_t</a> MouseGetState </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回当前光学鼠标状态机状态。 </p>
+<p >读取当前鼠标状态机所处状态。 </p>
+
+</div>
+</div>
+<a id="ae5c799f70aa643d119eb09423c6cc6c7" name="ae5c799f70aa643d119eb09423c6cc6c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5c799f70aa643d119eb09423c6cc6c7">&#9670;&nbsp;</a></span>MouseInit()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -402,23 +417,15 @@ $(function() {
         <tr>
           <td class="memname">void MouseInit </td>
           <td>(</td>
+          <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>鼠标系统初始化 </p>
-<p >从 EEPROM 读取八字节运行配置；末字节标志无效时写入默认值。 随后初始化原按键、所选传感器和 LED。光学传感器初始化由 TMOS 分段完成。 </p><dl class="section note"><dt>注解</dt><dd>这是传感器硬件初始化的替换点，EEPROM 格式和 LED 行为保持独立。 </dd></dl>
-<p >初始化数据</p>
-<p >加载EEPROM中存储的配置数据</p>
-<p >检测鼠标是否初始化过，若MouseConfigureSize - 1处数据为17，则已经初始化过，否则需要执行下列代码初始化</p>
-<p >将初始化数据保存至EEPROM</p>
-<p >原按键引脚不变，按下为低电平。</p>
-<p >原霍尔 GPIO、中断和供电路径。</p>
-<p >初始化霍尔供电</p>
-<p >判断鼠标配置是否使用了轨迹球，如果是则打开霍尔供电，如果否则关闭霍尔供电</p>
-<p >鼠标外设初始化完成，初始化LED灯，LED灯将长亮三秒</p>
+<p>加载 EEPROM 运行配置并初始化按键、传感器与 LED 外设。 </p>
+<p >EEPROM 末字节不为 17 时写入出厂默认配置，确保首次烧录即可使用； 光学模式下将状态机初始化为 MOUSE_STATE_SYNC_DROP，避免上电瞬态位移触发误移动。 </p>
 
 </div>
 </div>
@@ -438,7 +445,9 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>空闲 100 ms 维护；MOT 有效或有余量时 1 tick；无线拥塞按原周期重试。 </p>
+<p>按当前状态直接返回下一次 TMOS 上报调度周期。 </p>
+<p >返回当前状态对应的下一次 TMOS 调度周期（tick）。</p>
+<dl class="section return"><dt>返回</dt><dd>ACTIVE=1 tick；BACKPRESSURE=report+7；IDLE/SYNC_DROP=160 ticks。 </dd></dl>
 
 </div>
 </div>
@@ -458,13 +467,13 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>清除连接切换前的光学待发数据，不改变 BLE 服务或 EEPROM。 </p>
-<p >下次传感器读取只用于丢弃设备侧的旧位移，按键仍正常处理。 </p>
+<p>清空链路切换前的待发位移，并通过状态转移矩阵切入 MOUSE_STATE_SYNC_DROP。 </p>
+<p >清空链路切换前积压的位移并将状态机切入 MOUSE_STATE_SYNC_DROP。 </p>
 
 </div>
 </div>
-<a id="a47de671f3415285b3a35205a99f0e1f3" name="a47de671f3415285b3a35205a99f0e1f3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a47de671f3415285b3a35205a99f0e1f3">&#9670;&nbsp;</a></span>MoveByLocation()</h2>
+<a id="ad562d41ecf2bf554872e335f3b559bc1" name="ad562d41ecf2bf554872e335f3b559bc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad562d41ecf2bf554872e335f3b559bc1">&#9670;&nbsp;</a></span>MoveByLocation()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -472,19 +481,19 @@ $(function() {
         <tr>
           <td class="memname">void MoveByLocation </td>
           <td>(</td>
+          <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>检测位移，上报位移 </p>
-<p >检测在此期间各方向霍尔元件触发次数，从而确定在各方向的移动距离。不使用任何算法。 </p>
+<p>霍尔直接计数算法：将脉冲差值直接乘以 speed 倍率写入报告。 </p>
 
 </div>
 </div>
-<a id="ad2d5384689c46aca20aefa28e61a8efe" name="ad2d5384689c46aca20aefa28e61a8efe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad2d5384689c46aca20aefa28e61a8efe">&#9670;&nbsp;</a></span>MoveBySpeed()</h2>
+<a id="a38df3bdebd703bcda29f9a5ac0a561fe" name="a38df3bdebd703bcda29f9a5ac0a561fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38df3bdebd703bcda29f9a5ac0a561fe">&#9670;&nbsp;</a></span>MoveBySpeed()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -492,19 +501,19 @@ $(function() {
         <tr>
           <td class="memname">void MoveBySpeed </td>
           <td>(</td>
+          <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>检测速度，上报移动量 </p>
-<p >与MoveByLocation()类似，但是修改移动逻辑为，当移动速度足够快（两次霍尔时间间距足够小）时，放大速度。而当移动速度足够慢时，则以1像素最低精度移动 </p>
+<p>霍尔速度放大算法：脉冲间隔小于阈值时按 speed 倍率放大位移。 </p>
 
 </div>
 </div>
-<a id="a38ee42a1281b60d494893a34d585e95e" name="a38ee42a1281b60d494893a34d585e95e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a38ee42a1281b60d494893a34d585e95e">&#9670;&nbsp;</a></span>MoveBySpeedDelay()</h2>
+<a id="a79145b2428363e67ae9e3d85ea04d515" name="a79145b2428363e67ae9e3d85ea04d515"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79145b2428363e67ae9e3d85ea04d515">&#9670;&nbsp;</a></span>MoveBySpeedDelay()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -512,26 +521,14 @@ $(function() {
         <tr>
           <td class="memname">void MoveBySpeedDelay </td>
           <td>(</td>
+          <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>移动距离时域展开移动 <br  />
- </p>
-<p >将一个移动数据平摊为多个移动数据，随后检测时域上有无过近的上报数据。若存在，则由此叠加数据，增加移动速度。 </p>
-<p >关Y方向中断</p>
-<p >PFIC_DisableIRQ(GPIO_A_IRQn);</p>
-<p >对时域移动求和</p>
-<p >当前时刻值过期</p>
-<p >Y轴数据访问完毕，开中断（注意这种用法有可能导致数据丢失，建议想办法屏蔽中断）</p>
-<p >PFIC_EnableIRQ(GPIO_A_IRQn);</p>
-<p >当轨迹球移动的非常缓慢时，由于其插入的值为MoveDelayBufferSize个1，因此，当且仅当刚刚触发轨迹球，全部为1时，移动1，其他时候舍弃</p>
-<p >关X方向中断</p>
-<p >PFIC_DisableIRQ(GPIO_B_IRQn);</p>
-<p >此过程将为当前时刻插入的值进行加权。即对于队列第一个值，其权为2，其它值权为1。</p>
-<p >PFIC_EnableIRQ(GPIO_B_IRQn);</p>
+<p>霍尔时域平滑算法：通过 8 槽滑动平均抑制单脉冲抖动并放大连续高速转动。 </p>
 
 </div>
 </div>
@@ -559,6 +556,14 @@ $(function() {
 </table>
 </div><div class="memdoc">
 
+<p>将水平方向霍尔脉冲写入时域滑动窗口。 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Forward</td><td>本次水平脉冲差值。 </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 <a id="af7c9e13c91a17c8ac14cec8ff3055f12" name="af7c9e13c91a17c8ac14cec8ff3055f12"></a>
@@ -585,12 +590,10 @@ $(function() {
 </table>
 </div><div class="memdoc">
 
-<p>轨迹球上下移动中断 <br  />
- </p>
-<p >当发生上下移动中断时，调用该函数处理中断信息</p>
+<p>将垂直方向霍尔脉冲写入时域滑动窗口。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">参数名称:【Forward】</td><td>数据类型:uint8 代表本次移动方向，值为1或-1。使用其它值不合理但不会导致BUG。 </td></tr>
+    <tr><td class="paramname">Forward</td><td>本次垂直脉冲差值。 </td></tr>
   </table>
   </dd>
 </dl>
@@ -610,8 +613,6 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>下的霍尔触发次数 </p>
-
 </div>
 </div>
 <a id="a27db78f23a72817a644a4ef8e12fb5e1" name="a27db78f23a72817a644a4ef8e12fb5e1"></a>
@@ -626,7 +627,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>上一次成功上报的按键状态。 </p>
+<p>上一次已被传输层接受的按键字节；重连哨兵 0xFF 迫使首次通信必同步按键状态。 </p>
 
 </div>
 </div>
@@ -656,8 +657,6 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>上次上，下，左，右的霍尔触发时间 </p>
-
 </div>
 </div>
 <a id="a15e2b1cea0080df21df75b2402e95c7b" name="a15e2b1cea0080df21df75b2402e95c7b"></a>
@@ -671,8 +670,6 @@ $(function() {
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>左的霍尔触发次数 </p>
 
 </div>
 </div>
@@ -758,8 +755,6 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>右的霍尔触发次数 </p>
-
 </div>
 </div>
 <a id="a182160dcb9755d9a6522c4513a48b990" name="a182160dcb9755d9a6522c4513a48b990"></a>
@@ -788,8 +783,6 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>上的霍尔触发次数 </p>
-
 </div>
 </div>
 <a id="a8058b7e6ea90de0623b8b8f2d55b2fff" name="a8058b7e6ea90de0623b8b8f2d55b2fff"></a>
@@ -803,9 +796,6 @@ $(function() {
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>获取按键状态 </p>
-<p >获取按键状态，并将其保存在MouseData中 </p>
 
 </div>
 </div>

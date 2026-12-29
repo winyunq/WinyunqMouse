@@ -6,8 +6,8 @@ var indexSectionsWithContent =
   3: "abcdfghilmoprsuw",
   4: "abcdefhilmnoprstuvwxyz",
   5: "bhiopsu",
-  6: "p",
-  7: "hps",
+  6: "mp",
+  7: "hmps",
   8: "_abcdefhilmnoprstuw",
   9: "p云"
 };

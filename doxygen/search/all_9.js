@@ -19,7 +19,7 @@ var searchData=
   ['imageflag_16',['ImageFlag',['../struct_o_t_a_data_flash_info__t.html#a9fa6a13bf453a67444f3b627e8df2e8c',1,'OTADataFlashInfo_t']]],
   ['info_17',['info',['../union_o_t_a___i_a_p___c_m_d__t.html#a12e525fd37f6cf1a71104b359ebdf8cb',1,'OTA_IAP_CMD_t']]],
   ['initconfiguredata_18',['InitConfigureData',['../_winyunq_configure_8h.html#a93ad4d196a56df97f5e6c20b8604bc85',1,'WinyunqConfigure.h']]],
-  ['initled_19',['InitLED',['../_winyunq_l_e_d_8h.html#ad96ce9b2b16104d8dbe048e66d54ba4d',1,'InitLED():&#160;WinyunqLED.c'],['../_winyunq_l_e_d_8c.html#adb6e2c74e76352a7ff06beb60f5d4458',1,'InitLED():&#160;WinyunqLED.c']]],
+  ['initled_19',['InitLED',['../_winyunq_l_e_d_8h.html#ad96ce9b2b16104d8dbe048e66d54ba4d',1,'InitLED():&#160;WinyunqLED.c'],['../_winyunq_l_e_d_8c.html#a340536f7832f608361869049f329b350',1,'InitLED(void):&#160;WinyunqLED.c']]],
   ['int16_20',['int16',['../_configure_8h.html#a4355d16fcf9f644c9ac84293f0b1801f',1,'Configure.h']]],
   ['int16_5ft_21',['int16_t',['../_configure_8h.html#aa343fa3b3d06292b959ffdd4c4703b06',1,'Configure.h']]],
   ['int32_22',['int32',['../_configure_8h.html#ac44d0188f4f50fd9b03031c1a06bd0a9',1,'Configure.h']]],
