@@ -1,0 +1,403 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.4"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>云指鼠标: src/hidmouse.c 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">云指鼠标
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.4 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search",'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#define-members">宏定义</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">hidmouse.c 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;CONFIG.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="_winyunq_battery_service_8h_source.html">WinyunqBatteryService.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="devinfoservice_8h_source.html">devinfoservice.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="hiddev_8h_source.html">hiddev.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="hidmouse_8h_source.html">hidmouse.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="hidmouseservice_8h_source.html">hidmouseservice.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_winyunq_l_e_d_8h_source.html">WinyunqLED.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_winyunq_mouse_8h_source.html">WinyunqMouse.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_winyunq_configure_8h_source.html">WinyunqConfigure.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+宏定义</h2></td></tr>
+<tr class="memitem:a72dee9313fe425a6dc9ca7de579df6d7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a72dee9313fe425a6dc9ca7de579df6d7">MOUSE_BUTTON_NONE</a>&#160;&#160;&#160;0x00</td></tr>
+<tr class="separator:a72dee9313fe425a6dc9ca7de579df6d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac67c29729cabfabb297eb4f3fe7e00dc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#ac67c29729cabfabb297eb4f3fe7e00dc">HID_MOUSE_IN_RPT_LEN</a>&#160;&#160;&#160;4</td></tr>
+<tr class="separator:ac67c29729cabfabb297eb4f3fe7e00dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a900374943bfddfc1c3335746bf704d98"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a900374943bfddfc1c3335746bf704d98">START_PARAM_UPDATE_EVT_DELAY</a>&#160;&#160;&#160;12800</td></tr>
+<tr class="separator:a900374943bfddfc1c3335746bf704d98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13244426c6bc66737739237db4081ab5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a13244426c6bc66737739237db4081ab5">DEFAULT_HID_IDLE_TIMEOUT</a>&#160;&#160;&#160;60000</td></tr>
+<tr class="separator:a13244426c6bc66737739237db4081ab5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ac97c4fab20172aa100def2d9dfc60c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a0ac97c4fab20172aa100def2d9dfc60c">DEFAULT_DESIRED_MIN_CONN_INTERVAL</a>&#160;&#160;&#160;8</td></tr>
+<tr class="separator:a0ac97c4fab20172aa100def2d9dfc60c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a0eb10434e8efae41961611a5ffaafc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a7a0eb10434e8efae41961611a5ffaafc">DEFAULT_DESIRED_MAX_CONN_INTERVAL</a>&#160;&#160;&#160;8</td></tr>
+<tr class="separator:a7a0eb10434e8efae41961611a5ffaafc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f856b86f2244ad972b775a7fefddcb7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a5f856b86f2244ad972b775a7fefddcb7">DEFAULT_DESIRED_SLAVE_LATENCY</a>&#160;&#160;&#160;0</td></tr>
+<tr class="separator:a5f856b86f2244ad972b775a7fefddcb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f9af1186ac2bef83384b81fb29cda68"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a3f9af1186ac2bef83384b81fb29cda68">DEFAULT_DESIRED_CONN_TIMEOUT</a>&#160;&#160;&#160;500</td></tr>
+<tr class="separator:a3f9af1186ac2bef83384b81fb29cda68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1e63bb29703c2f4bda0bc4519dee173"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#ae1e63bb29703c2f4bda0bc4519dee173">DEFAULT_PASSCODE</a>&#160;&#160;&#160;0</td></tr>
+<tr class="separator:ae1e63bb29703c2f4bda0bc4519dee173"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd72a5ce31b4d3265c44d4ea3709c71a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#afd72a5ce31b4d3265c44d4ea3709c71a">DEFAULT_PAIRING_MODE</a>&#160;&#160;&#160;GAPBOND_PAIRING_MODE_WAIT_FOR_REQ</td></tr>
+<tr class="separator:afd72a5ce31b4d3265c44d4ea3709c71a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ca457294e47e81797e61da6a5f07a40"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a6ca457294e47e81797e61da6a5f07a40">DEFAULT_MITM_MODE</a>&#160;&#160;&#160;FALSE</td></tr>
+<tr class="separator:a6ca457294e47e81797e61da6a5f07a40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af47aee41bc3199a564690cdcec2fb663"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#af47aee41bc3199a564690cdcec2fb663">DEFAULT_BONDING_MODE</a>&#160;&#160;&#160;TRUE</td></tr>
+<tr class="separator:af47aee41bc3199a564690cdcec2fb663"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fadbe6dc7229b541ea15e7e49b77035"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a1fadbe6dc7229b541ea15e7e49b77035">DEFAULT_IO_CAPABILITIES</a>&#160;&#160;&#160;GAPBOND_IO_CAP_NO_INPUT_NO_OUTPUT</td></tr>
+<tr class="separator:a1fadbe6dc7229b541ea15e7e49b77035"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9841f70719a6e2a0aae6213f093a48ac"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a9841f70719a6e2a0aae6213f093a48ac">DEFAULT_BATT_CRITICAL_LEVEL</a>&#160;&#160;&#160;6</td></tr>
+<tr class="separator:a9841f70719a6e2a0aae6213f093a48ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a5c0dc309342821b63915ac759fc7f25a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a5c0dc309342821b63915ac759fc7f25a">HidEmu_Init</a> ()</td></tr>
+<tr class="separator:a5c0dc309342821b63915ac759fc7f25a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc73314cab2cb29aa74f4b5ecc14ebdf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#afc73314cab2cb29aa74f4b5ecc14ebdf">HidEmu_ProcessEvent</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> task_id, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> events)</td></tr>
+<tr class="separator:afc73314cab2cb29aa74f4b5ecc14ebdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ba5171676f65f5ac413372c213a6714"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hidmouse_8c.html#a4ba5171676f65f5ac413372c213a6714">PowerTask</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> task_id, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> events)</td></tr>
+<tr class="separator:a4ba5171676f65f5ac413372c213a6714"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">宏定义说明</h2>
+<a id="a9841f70719a6e2a0aae6213f093a48ac" name="a9841f70719a6e2a0aae6213f093a48ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9841f70719a6e2a0aae6213f093a48ac">&#9670;&nbsp;</a></span>DEFAULT_BATT_CRITICAL_LEVEL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_BATT_CRITICAL_LEVEL&#160;&#160;&#160;6</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af47aee41bc3199a564690cdcec2fb663" name="af47aee41bc3199a564690cdcec2fb663"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af47aee41bc3199a564690cdcec2fb663">&#9670;&nbsp;</a></span>DEFAULT_BONDING_MODE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_BONDING_MODE&#160;&#160;&#160;TRUE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3f9af1186ac2bef83384b81fb29cda68" name="a3f9af1186ac2bef83384b81fb29cda68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f9af1186ac2bef83384b81fb29cda68">&#9670;&nbsp;</a></span>DEFAULT_DESIRED_CONN_TIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_DESIRED_CONN_TIMEOUT&#160;&#160;&#160;500</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7a0eb10434e8efae41961611a5ffaafc" name="a7a0eb10434e8efae41961611a5ffaafc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a0eb10434e8efae41961611a5ffaafc">&#9670;&nbsp;</a></span>DEFAULT_DESIRED_MAX_CONN_INTERVAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_DESIRED_MAX_CONN_INTERVAL&#160;&#160;&#160;8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0ac97c4fab20172aa100def2d9dfc60c" name="a0ac97c4fab20172aa100def2d9dfc60c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ac97c4fab20172aa100def2d9dfc60c">&#9670;&nbsp;</a></span>DEFAULT_DESIRED_MIN_CONN_INTERVAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_DESIRED_MIN_CONN_INTERVAL&#160;&#160;&#160;8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5f856b86f2244ad972b775a7fefddcb7" name="a5f856b86f2244ad972b775a7fefddcb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f856b86f2244ad972b775a7fefddcb7">&#9670;&nbsp;</a></span>DEFAULT_DESIRED_SLAVE_LATENCY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_DESIRED_SLAVE_LATENCY&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a13244426c6bc66737739237db4081ab5" name="a13244426c6bc66737739237db4081ab5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13244426c6bc66737739237db4081ab5">&#9670;&nbsp;</a></span>DEFAULT_HID_IDLE_TIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_HID_IDLE_TIMEOUT&#160;&#160;&#160;60000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1fadbe6dc7229b541ea15e7e49b77035" name="a1fadbe6dc7229b541ea15e7e49b77035"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fadbe6dc7229b541ea15e7e49b77035">&#9670;&nbsp;</a></span>DEFAULT_IO_CAPABILITIES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_IO_CAPABILITIES&#160;&#160;&#160;GAPBOND_IO_CAP_NO_INPUT_NO_OUTPUT</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6ca457294e47e81797e61da6a5f07a40" name="a6ca457294e47e81797e61da6a5f07a40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ca457294e47e81797e61da6a5f07a40">&#9670;&nbsp;</a></span>DEFAULT_MITM_MODE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_MITM_MODE&#160;&#160;&#160;FALSE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afd72a5ce31b4d3265c44d4ea3709c71a" name="afd72a5ce31b4d3265c44d4ea3709c71a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd72a5ce31b4d3265c44d4ea3709c71a">&#9670;&nbsp;</a></span>DEFAULT_PAIRING_MODE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_PAIRING_MODE&#160;&#160;&#160;GAPBOND_PAIRING_MODE_WAIT_FOR_REQ</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae1e63bb29703c2f4bda0bc4519dee173" name="ae1e63bb29703c2f4bda0bc4519dee173"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1e63bb29703c2f4bda0bc4519dee173">&#9670;&nbsp;</a></span>DEFAULT_PASSCODE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_PASSCODE&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac67c29729cabfabb297eb4f3fe7e00dc" name="ac67c29729cabfabb297eb4f3fe7e00dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac67c29729cabfabb297eb4f3fe7e00dc">&#9670;&nbsp;</a></span>HID_MOUSE_IN_RPT_LEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_MOUSE_IN_RPT_LEN&#160;&#160;&#160;4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a72dee9313fe425a6dc9ca7de579df6d7" name="a72dee9313fe425a6dc9ca7de579df6d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72dee9313fe425a6dc9ca7de579df6d7">&#9670;&nbsp;</a></span>MOUSE_BUTTON_NONE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOUSE_BUTTON_NONE&#160;&#160;&#160;0x00</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a900374943bfddfc1c3335746bf704d98" name="a900374943bfddfc1c3335746bf704d98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a900374943bfddfc1c3335746bf704d98">&#9670;&nbsp;</a></span>START_PARAM_UPDATE_EVT_DELAY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define START_PARAM_UPDATE_EVT_DELAY&#160;&#160;&#160;12800</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="a5c0dc309342821b63915ac759fc7f25a" name="a5c0dc309342821b63915ac759fc7f25a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c0dc309342821b63915ac759fc7f25a">&#9670;&nbsp;</a></span>HidEmu_Init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HidEmu_Init </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afc73314cab2cb29aa74f4b5ecc14ebdf" name="afc73314cab2cb29aa74f4b5ecc14ebdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc73314cab2cb29aa74f4b5ecc14ebdf">&#9670;&nbsp;</a></span>HidEmu_ProcessEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> HidEmu_ProcessEvent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>task_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td>
+          <td class="paramname"><em>events</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4ba5171676f65f5ac413372c213a6714" name="a4ba5171676f65f5ac413372c213a6714"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ba5171676f65f5ac413372c213a6714">&#9670;&nbsp;</a></span>PowerTask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> PowerTask </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>task_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td>
+          <td class="paramname"><em>events</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+</small></address>
+</body>
+</html>

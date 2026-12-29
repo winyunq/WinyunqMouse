@@ -1,0 +1,373 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.4"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>云指鼠标: src/include/PAW3805EK.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">云指鼠标
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.4 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search",'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_b0856f6b0d80ccb263b2f415c91f9e17.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#enum-members">枚举</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">PAW3805EK.h 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>裸芯片 PAW3805EK-CJV1 的最小三线 SPI/TMOS 驱动接口。  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="_p_a_w3805_e_k_config_8h_source.html">PAW3805EKConfig.h</a>&quot;</code><br />
+</div>
+<p><a href="_p_a_w3805_e_k_8h_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:a8a3070abcc09cbcfccd8cd0748765030"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030">PAW3805EK_State</a> { <br />
+&#160;&#160;<a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030af772edd429a96992d89552a9d3ba2143">PAW3805EK_UNCONFIGURED</a>
+, <a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030a5d83b8acc67de5c71d32093b9a3cbe40">PAW3805EK_STARTING</a>
+, <a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030aaddcd022ab924036efaca3a3aacbaedc">PAW3805EK_READY</a>
+, <a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030ac18a1e6db7cf68a385ea7ef77d2d1179">PAW3805EK_NOT_FOUND</a>
+, <br />
+&#160;&#160;<a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030ac8d1c98d47795e4a31685832d3edcde8">PAW3805EK_POWERED_DOWN</a>
+, <a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030a9433aecd75320a68b15a392d792e6446">PAW3805EK_ERROR</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a8a3070abcc09cbcfccd8cd0748765030"><td class="mdescLeft">&#160;</td><td class="mdescRight">驱动状态；未配置或未识别时不产生有效位移。  <a href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030">更多...</a><br /></td></tr>
+<tr class="separator:a8a3070abcc09cbcfccd8cd0748765030"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a7440521ee06004de2630b4ec81e7216c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3805_e_k_8h.html#a7440521ee06004de2630b4ec81e7216c">PAW3805EK_Init</a> (void)</td></tr>
+<tr class="memdesc:a7440521ee06004de2630b4ec81e7216c"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化或重新探测传感器，不等待传感器就绪。  <a href="_p_a_w3805_e_k_8h.html#a7440521ee06004de2630b4ec81e7216c">更多...</a><br /></td></tr>
+<tr class="separator:a7440521ee06004de2630b4ec81e7216c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbfffd5145d5ecb4dcdd28d094268883"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030">PAW3805EK_State</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3805_e_k_8h.html#adbfffd5145d5ecb4dcdd28d094268883">PAW3805EK_GetState</a> (void)</td></tr>
+<tr class="memdesc:adbfffd5145d5ecb4dcdd28d094268883"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前初始化/识别状态，不进行总线访问。  <a href="_p_a_w3805_e_k_8h.html#adbfffd5145d5ecb4dcdd28d094268883">更多...</a><br /></td></tr>
+<tr class="separator:adbfffd5145d5ecb4dcdd28d094268883"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabeff880986543f046f5368bb5ed7fe0"><td class="memItemLeft" align="right" valign="top">unsigned short&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3805_e_k_8h.html#aabeff880986543f046f5368bb5ed7fe0">PAW3805EK_GetProductID</a> (void)</td></tr>
+<tr class="memdesc:aabeff880986543f046f5368bb5ed7fe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回最后一次实际探测值（高字节 ID2、低字节 ID1），不进行总线访问。  <a href="_p_a_w3805_e_k_8h.html#aabeff880986543f046f5368bb5ed7fe0">更多...</a><br /></td></tr>
+<tr class="separator:aabeff880986543f046f5368bb5ed7fe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed4532e777685b792b69a5220665af41"><td class="memItemLeft" align="right" valign="top">unsigned char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3805_e_k_8h.html#aed4532e777685b792b69a5220665af41">PAW3805EK_ReadMotion</a> (signed short *dx, signed short *dy)</td></tr>
+<tr class="memdesc:aed4532e777685b792b69a5220665af41"><td class="mdescLeft">&#160;</td><td class="mdescRight">最多获取一组 16 位原始位移，运行时间有界。  <a href="_p_a_w3805_e_k_8h.html#aed4532e777685b792b69a5220665af41">更多...</a><br /></td></tr>
+<tr class="separator:aed4532e777685b792b69a5220665af41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7a843f47ae0c506f476e25fd355e4c6"><td class="memItemLeft" align="right" valign="top">unsigned char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3805_e_k_8h.html#aa7a843f47ae0c506f476e25fd355e4c6">PAW3805EK_PowerDown</a> (void)</td></tr>
+<tr class="memdesc:aa7a843f47ae0c506f476e25fd355e4c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">已识别且就绪时请求传感器掉电，不控制电源 GPIO。  <a href="_p_a_w3805_e_k_8h.html#aa7a843f47ae0c506f476e25fd355e4c6">更多...</a><br /></td></tr>
+<tr class="separator:aa7a843f47ae0c506f476e25fd355e4c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6852ca6270d14dee9311fd620e5c4ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3805_e_k_8h.html#aa6852ca6270d14dee9311fd620e5c4ac">PAW3805EK_HardPowerOff</a> (void)</td></tr>
+<tr class="separator:aa6852ca6270d14dee9311fd620e5c4ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a495e93dad6e565307b09e2eb2a35379f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3805_e_k_8h.html#a495e93dad6e565307b09e2eb2a35379f">PAW3805EK_BleDiag</a> (unsigned char out[20])</td></tr>
+<tr class="memdesc:a495e93dad6e565307b09e2eb2a35379f"><td class="mdescLeft">&#160;</td><td class="mdescRight">通过 BLE OTA 通道返回 20 字节硬件探针报告（ID、偏置对照、短路/桥接、可选断电ESD虚焊检测）。  <a href="_p_a_w3805_e_k_8h.html#a495e93dad6e565307b09e2eb2a35379f">更多...</a><br /></td></tr>
+<tr class="separator:a495e93dad6e565307b09e2eb2a35379f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5775fe9380d45a033466d2776a62fc0a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_p_a_w3805_e_k_8h.html#a5775fe9380d45a033466d2776a62fc0a">PAW3805EK_Tune</a> (unsigned char op, unsigned char arg1, unsigned char arg2, unsigned char out[20])</td></tr>
+<tr class="memdesc:a5775fe9380d45a033466d2776a62fc0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">实时读取 IQ/Shutter/Frame_Avg 或在线修改 LED 电流与 CPI。  <a href="_p_a_w3805_e_k_8h.html#a5775fe9380d45a033466d2776a62fc0a">更多...</a><br /></td></tr>
+<tr class="separator:a5775fe9380d45a033466d2776a62fc0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p >裸芯片 PAW3805EK-CJV1 的最小三线 SPI/TMOS 驱动接口。 </p>
+<p >初始化、复位等待和有限重试交给 TMOS；每次采样最多读取 一组位移。MOT 下降沿通知 TMOS 立即读取；可选 MFIO 控制输入连接后保持低电平。 不使用 Quick Burst 或未核实的 CPI 写入。 本接口不管理外部供电，也不代表完成了硬件时序或功耗验证。 </p>
+</div><h2 class="groupheader">枚举类型说明</h2>
+<a id="a8a3070abcc09cbcfccd8cd0748765030" name="a8a3070abcc09cbcfccd8cd0748765030"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a3070abcc09cbcfccd8cd0748765030">&#9670;&nbsp;</a></span>PAW3805EK_State</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030">PAW3805EK_State</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>驱动状态；未配置或未识别时不产生有效位移。 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a8a3070abcc09cbcfccd8cd0748765030af772edd429a96992d89552a9d3ba2143" name="a8a3070abcc09cbcfccd8cd0748765030af772edd429a96992d89552a9d3ba2143"></a>PAW3805EK_UNCONFIGURED&#160;</td><td class="fielddoc"><p >尚未确认 GPIO 连线，完全不访问 GPIO。 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a8a3070abcc09cbcfccd8cd0748765030a5d83b8acc67de5c71d32093b9a3cbe40" name="a8a3070abcc09cbcfccd8cd0748765030a5d83b8acc67de5c71d32093b9a3cbe40"></a>PAW3805EK_STARTING&#160;</td><td class="fielddoc"><p >等待 TMOS 探测或复位后复查。 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a8a3070abcc09cbcfccd8cd0748765030aaddcd022ab924036efaca3a3aacbaedc" name="a8a3070abcc09cbcfccd8cd0748765030aaddcd022ab924036efaca3a3aacbaedc"></a>PAW3805EK_READY&#160;</td><td class="fielddoc"><p >双 ID、16 位模式和休眠配置回读通过，可以采样。 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a8a3070abcc09cbcfccd8cd0748765030ac18a1e6db7cf68a385ea7ef77d2d1179" name="a8a3070abcc09cbcfccd8cd0748765030ac18a1e6db7cf68a385ea7ef77d2d1179"></a>PAW3805EK_NOT_FOUND&#160;</td><td class="fielddoc"><p >产品 ID 不匹配，有限重试已结束。 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a8a3070abcc09cbcfccd8cd0748765030ac8d1c98d47795e4a31685832d3edcde8" name="a8a3070abcc09cbcfccd8cd0748765030ac8d1c98d47795e4a31685832d3edcde8"></a>PAW3805EK_POWERED_DOWN&#160;</td><td class="fielddoc"><p >已发送有依据的传感器掉电命令。 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a8a3070abcc09cbcfccd8cd0748765030a9433aecd75320a68b15a392d792e6446" name="a8a3070abcc09cbcfccd8cd0748765030a9433aecd75320a68b15a392d792e6446"></a>PAW3805EK_ERROR&#160;</td><td class="fielddoc"><p >TMOS 分配失败或初始化寄存器回读不匹配。 </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="a495e93dad6e565307b09e2eb2a35379f" name="a495e93dad6e565307b09e2eb2a35379f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a495e93dad6e565307b09e2eb2a35379f">&#9670;&nbsp;</a></span>PAW3805EK_BleDiag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PAW3805EK_BleDiag </td>
+          <td>(</td>
+          <td class="paramtype">unsigned char&#160;</td>
+          <td class="paramname"><em>out</em>[20]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>通过 BLE OTA 通道返回 20 字节硬件探针报告（ID、偏置对照、短路/桥接、可选断电ESD虚焊检测）。 </p>
+
+</div>
+</div>
+<a id="aabeff880986543f046f5368bb5ed7fe0" name="aabeff880986543f046f5368bb5ed7fe0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabeff880986543f046f5368bb5ed7fe0">&#9670;&nbsp;</a></span>PAW3805EK_GetProductID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned short PAW3805EK_GetProductID </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回最后一次实际探测值（高字节 ID2、低字节 ID1），不进行总线访问。 </p>
+
+</div>
+</div>
+<a id="adbfffd5145d5ecb4dcdd28d094268883" name="adbfffd5145d5ecb4dcdd28d094268883"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbfffd5145d5ecb4dcdd28d094268883">&#9670;&nbsp;</a></span>PAW3805EK_GetState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_p_a_w3805_e_k_8h.html#a8a3070abcc09cbcfccd8cd0748765030">PAW3805EK_State</a> PAW3805EK_GetState </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回当前初始化/识别状态，不进行总线访问。 </p>
+
+</div>
+</div>
+<a id="aa6852ca6270d14dee9311fd620e5c4ac" name="aa6852ca6270d14dee9311fd620e5c4ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6852ca6270d14dee9311fd620e5c4ac">&#9670;&nbsp;</a></span>PAW3805EK_HardPowerOff()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PAW3805EK_HardPowerOff </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p >Cuts PAW3805EK power cleanly with zero back-powering through ESD diodes.</p>
+<dl class="section pre"><dt>前置条件</dt><dd>Called from cooperative TMOS task context on a configured CH591D board. </dd></dl>
+<dl class="section post"><dt>后置条件</dt><dd>Active probe/verify timers are stopped, SPI0 is cleared, PA8/11/13/14/15 are driven to input pull-down (0V), PB4 is driven low (0uA), and paw_state equals PAW3805EK_POWERED_DOWN.</dd></dl>
+<p>Cuts PAW3805EK power cleanly with zero back-powering through ESD diodes.</p>
+<p >Stops active TMOS sensor timers, clears SPI0, pulls PA8/11/13/14/15 low via internal pull-downs, and drives PB4 low to drop sensor current to 0uA.</p>
+<dl class="section pre"><dt>前置条件</dt><dd><a class="el" href="_p_a_w3805_e_k_8c.html#a7440521ee06004de2630b4ec81e7216c" title="初始化或重新探测传感器，不等待传感器就绪。">PAW3805EK_Init()</a> has registered paw_task on a CH591D board. </dd></dl>
+<dl class="section post"><dt>后置条件</dt><dd>Sensor rail is 0V and paw_state equals PAW3805EK_POWERED_DOWN. </dd></dl>
+
+</div>
+</div>
+<a id="a7440521ee06004de2630b4ec81e7216c" name="a7440521ee06004de2630b4ec81e7216c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7440521ee06004de2630b4ec81e7216c">&#9670;&nbsp;</a></span>PAW3805EK_Init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PAW3805EK_Init </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>初始化或重新探测传感器，不等待传感器就绪。 </p>
+<p >必须在 BLE/TMOS 初始化后、协作式任务上下文调用。 重复调用重用同一个 TMOS 任务。未配置时不注册任务、不操作 GPIO。 </p>
+
+</div>
+</div>
+<a id="aa7a843f47ae0c506f476e25fd355e4c6" name="aa7a843f47ae0c506f476e25fd355e4c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7a843f47ae0c506f476e25fd355e4c6">&#9670;&nbsp;</a></span>PAW3805EK_PowerDown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned char PAW3805EK_PowerDown </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>已识别且就绪时请求传感器掉电，不控制电源 GPIO。 </p>
+<dl class="section return"><dt>返回</dt><dd>1 表示命令已发出，0 表示当前状态不允许发送。 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>SPI 无应答位，返回值不是芯片已进入低功耗状态的测量证明。 恢复采样时调用 <a class="el" href="_p_a_w3805_e_k_8h.html#a7440521ee06004de2630b4ec81e7216c" title="初始化或重新探测传感器，不等待传感器就绪。">PAW3805EK_Init()</a> 重新识别/复位。 </dd></dl>
+
+</div>
+</div>
+<a id="aed4532e777685b792b69a5220665af41" name="aed4532e777685b792b69a5220665af41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed4532e777685b792b69a5220665af41">&#9670;&nbsp;</a></span>PAW3805EK_ReadMotion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned char PAW3805EK_ReadMotion </td>
+          <td>(</td>
+          <td class="paramtype">signed short *&#160;</td>
+          <td class="paramname"><em>dx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">signed short *&#160;</td>
+          <td class="paramname"><em>dy</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>最多获取一组 16 位原始位移，运行时间有界。 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">dx</td><td>X 轴二补码位移；无数据或失败时为 0。 </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">dy</td><td>Y 轴二补码位移；无数据或失败时为 0。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>1 表示读取到一组有效数据，0 表示无数据、未就绪或参数无效。 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>不应用轴旋转/翻转或 HID 截断；这些属于鼠标应用层。 不可从中断调用，也不可与其他总线访问并发使用。 </dd></dl>
+
+</div>
+</div>
+<a id="a5775fe9380d45a033466d2776a62fc0a" name="a5775fe9380d45a033466d2776a62fc0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5775fe9380d45a033466d2776a62fc0a">&#9670;&nbsp;</a></span>PAW3805EK_Tune()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PAW3805EK_Tune </td>
+          <td>(</td>
+          <td class="paramtype">unsigned char&#160;</td>
+          <td class="paramname"><em>op</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned char&#160;</td>
+          <td class="paramname"><em>arg1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned char&#160;</td>
+          <td class="paramname"><em>arg2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned char&#160;</td>
+          <td class="paramname"><em>out</em>[20]&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>实时读取 IQ/Shutter/Frame_Avg 或在线修改 LED 电流与 CPI。 </p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+</small></address>
+</body>
+</html>
