@@ -1,0 +1,35 @@
+{
+  "audience": "developer",
+  "developer_declarations": 0,
+  "developer_files": [
+    "src/Profile/include/OTA.h",
+    "src/Profile/include/WinyunqBatteryService.h",
+    "src/Profile/include/WinyunqConfigure.h",
+    "src/Profile/include/devinfoservice.h",
+    "src/Profile/include/hiddev.h",
+    "src/Profile/include/hidmouseservice.h",
+    "src/Profile/include/scanparamservice.h",
+    "src/include/BoardConfig_CH591D.h",
+    "src/include/Configure.h",
+    "src/include/OpticalSensor.h",
+    "src/include/PAW3212DB.h",
+    "src/include/PAW3805EK.h",
+    "src/include/PAW3805EKConfig.h",
+    "src/include/USBMouse.h",
+    "src/include/WinyunqLED.h",
+    "src/include/WinyunqMouse.h",
+    "src/include/WinyunqMouseHallDriver.h",
+    "src/include/hidmouse.h"
+  ],
+  "index": "/tmp/winyunq_mcp_repo/Saved/Documentation/Website/index.html",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "output": "/tmp/winyunq_mcp_repo/Saved/Documentation/Website",
+  "path": "/tmp/winyunq_mcp_repo/Saved/Documentation/Website/index.html",
+  "publication": "local",
+  "source_only": true,
+  "status": "generated",
+  "version": ""
+}
