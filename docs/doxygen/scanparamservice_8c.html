@@ -1,0 +1,361 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.4"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>云指鼠标: src/Profile/scanparamservice.c 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">云指鼠标
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.4 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search",'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_faf348fa7d8e9c306e22647c38530714.html">Profile</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#enum-members">枚举</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">scanparamservice.c 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;CONFIG.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="scanparamservice_8h_source.html">scanparamservice.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ac36f475ca5b446f4fde4c9b90bec77c8"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <br />
+&#160;&#160;<a class="el" href="scanparamservice_8c.html#ac36f475ca5b446f4fde4c9b90bec77c8a218d20c3e0cb97e4ec5aa19e99968ef1">SCAN_PARAM_SERVICE_IDX</a>
+, <a class="el" href="scanparamservice_8c.html#ac36f475ca5b446f4fde4c9b90bec77c8af53c8f3adf26730f50e671ceb61450af">SCAN_PARAM_INTERVAL_DECL_IDX</a>
+, <a class="el" href="scanparamservice_8c.html#ac36f475ca5b446f4fde4c9b90bec77c8af870f197a84bc116e690db8281eb2665">SCAN_PARAM_INTERVAL_IDX</a>
+, <a class="el" href="scanparamservice_8c.html#ac36f475ca5b446f4fde4c9b90bec77c8a8a6d209e7b32cc76af64f13e4bee11ee">SCAN_PARAM_REFRESH_DECL_IDX</a>
+, <br />
+&#160;&#160;<a class="el" href="scanparamservice_8c.html#ac36f475ca5b446f4fde4c9b90bec77c8abb0317377ff3724cc170c36b972a94c3">SCAN_PARAM_REFRESH_IDX</a>
+, <a class="el" href="scanparamservice_8c.html#ac36f475ca5b446f4fde4c9b90bec77c8a9d4a90d8dd077351b64488cd82ebcacd">SCAN_PARAM_REFRESH_CCCD_IDX</a>
+<br />
+ }</td></tr>
+<tr class="separator:ac36f475ca5b446f4fde4c9b90bec77c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ab1515f578daa011acb6eec747b968477"><td class="memItemLeft" align="right" valign="top">bStatus_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#ab1515f578daa011acb6eec747b968477">ScanParam_AddService</a> (void)</td></tr>
+<tr class="separator:ab1515f578daa011acb6eec747b968477"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7bdf8ebeffc79a13db60d9da3d059fde"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#a7bdf8ebeffc79a13db60d9da3d059fde">ScanParam_Register</a> (<a class="el" href="scanparamservice_8h.html#ade81b65608fba1ec03c1af2d2bfe8c0d">scanParamServiceCB_t</a> pfnServiceCB)</td></tr>
+<tr class="separator:a7bdf8ebeffc79a13db60d9da3d059fde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae439c2d890bcc9f8472180b2a5e3e3e2"><td class="memItemLeft" align="right" valign="top">bStatus_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#ae439c2d890bcc9f8472180b2a5e3e3e2">ScanParam_SetParameter</a> (<a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> param, <a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> len, void *value)</td></tr>
+<tr class="separator:ae439c2d890bcc9f8472180b2a5e3e3e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a624806cacece122018dd28f361e8ea9a"><td class="memItemLeft" align="right" valign="top">bStatus_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#a624806cacece122018dd28f361e8ea9a">ScanParam_GetParameter</a> (<a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> param, void *value)</td></tr>
+<tr class="separator:a624806cacece122018dd28f361e8ea9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabc46a732ac59b5adf81905cdbf4c7f0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#aabc46a732ac59b5adf81905cdbf4c7f0">ScanParam_RefreshNotify</a> (<a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a> connHandle)</td></tr>
+<tr class="separator:aabc46a732ac59b5adf81905cdbf4c7f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41d3f422d7fc7bebd675e2d3b1bab17f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#a41d3f422d7fc7bebd675e2d3b1bab17f">ScanParam_HandleConnStatusCB</a> (<a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a> connHandle, <a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> changeType)</td></tr>
+<tr class="separator:a41d3f422d7fc7bebd675e2d3b1bab17f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:abdcad221f959f8fc6bf221e9a650c795"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#abdcad221f959f8fc6bf221e9a650c795">scanParamServUUID</a> [ATT_BT_UUID_SIZE]</td></tr>
+<tr class="separator:abdcad221f959f8fc6bf221e9a650c795"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af66e2f4c543425c401f7851b83a85587"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#af66e2f4c543425c401f7851b83a85587">scanIntervalWindowUUID</a> [ATT_BT_UUID_SIZE]</td></tr>
+<tr class="separator:af66e2f4c543425c401f7851b83a85587"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fb7b6c78e02df4a1fb68d7d869afac2"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#a0fb7b6c78e02df4a1fb68d7d869afac2">scanParamRefreshUUID</a> [ATT_BT_UUID_SIZE]</td></tr>
+<tr class="separator:a0fb7b6c78e02df4a1fb68d7d869afac2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73385f99086a1e7d1d476a1fe1378b79"><td class="memItemLeft" align="right" valign="top">gattServiceCBs_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scanparamservice_8c.html#a73385f99086a1e7d1d476a1fe1378b79">scanParamCBs</a></td></tr>
+<tr class="separator:a73385f99086a1e7d1d476a1fe1378b79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">枚举类型说明</h2>
+<a id="ac36f475ca5b446f4fde4c9b90bec77c8" name="ac36f475ca5b446f4fde4c9b90bec77c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac36f475ca5b446f4fde4c9b90bec77c8">&#9670;&nbsp;</a></span>anonymous enum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ac36f475ca5b446f4fde4c9b90bec77c8a218d20c3e0cb97e4ec5aa19e99968ef1" name="ac36f475ca5b446f4fde4c9b90bec77c8a218d20c3e0cb97e4ec5aa19e99968ef1"></a>SCAN_PARAM_SERVICE_IDX&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac36f475ca5b446f4fde4c9b90bec77c8af53c8f3adf26730f50e671ceb61450af" name="ac36f475ca5b446f4fde4c9b90bec77c8af53c8f3adf26730f50e671ceb61450af"></a>SCAN_PARAM_INTERVAL_DECL_IDX&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac36f475ca5b446f4fde4c9b90bec77c8af870f197a84bc116e690db8281eb2665" name="ac36f475ca5b446f4fde4c9b90bec77c8af870f197a84bc116e690db8281eb2665"></a>SCAN_PARAM_INTERVAL_IDX&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac36f475ca5b446f4fde4c9b90bec77c8a8a6d209e7b32cc76af64f13e4bee11ee" name="ac36f475ca5b446f4fde4c9b90bec77c8a8a6d209e7b32cc76af64f13e4bee11ee"></a>SCAN_PARAM_REFRESH_DECL_IDX&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac36f475ca5b446f4fde4c9b90bec77c8abb0317377ff3724cc170c36b972a94c3" name="ac36f475ca5b446f4fde4c9b90bec77c8abb0317377ff3724cc170c36b972a94c3"></a>SCAN_PARAM_REFRESH_IDX&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac36f475ca5b446f4fde4c9b90bec77c8a9d4a90d8dd077351b64488cd82ebcacd" name="ac36f475ca5b446f4fde4c9b90bec77c8a9d4a90d8dd077351b64488cd82ebcacd"></a>SCAN_PARAM_REFRESH_CCCD_IDX&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="ab1515f578daa011acb6eec747b968477" name="ab1515f578daa011acb6eec747b968477"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1515f578daa011acb6eec747b968477">&#9670;&nbsp;</a></span>ScanParam_AddService()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bStatus_t ScanParam_AddService </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a624806cacece122018dd28f361e8ea9a" name="a624806cacece122018dd28f361e8ea9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a624806cacece122018dd28f361e8ea9a">&#9670;&nbsp;</a></span>ScanParam_GetParameter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bStatus_t ScanParam_GetParameter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>param</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a41d3f422d7fc7bebd675e2d3b1bab17f" name="a41d3f422d7fc7bebd675e2d3b1bab17f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41d3f422d7fc7bebd675e2d3b1bab17f">&#9670;&nbsp;</a></span>ScanParam_HandleConnStatusCB()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ScanParam_HandleConnStatusCB </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a>&#160;</td>
+          <td class="paramname"><em>connHandle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>changeType</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aabc46a732ac59b5adf81905cdbf4c7f0" name="aabc46a732ac59b5adf81905cdbf4c7f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabc46a732ac59b5adf81905cdbf4c7f0">&#9670;&nbsp;</a></span>ScanParam_RefreshNotify()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ScanParam_RefreshNotify </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a>&#160;</td>
+          <td class="paramname"><em>connHandle</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7bdf8ebeffc79a13db60d9da3d059fde" name="a7bdf8ebeffc79a13db60d9da3d059fde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bdf8ebeffc79a13db60d9da3d059fde">&#9670;&nbsp;</a></span>ScanParam_Register()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ScanParam_Register </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="scanparamservice_8h.html#ade81b65608fba1ec03c1af2d2bfe8c0d">scanParamServiceCB_t</a>&#160;</td>
+          <td class="paramname"><em>pfnServiceCB</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae439c2d890bcc9f8472180b2a5e3e3e2" name="ae439c2d890bcc9f8472180b2a5e3e3e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae439c2d890bcc9f8472180b2a5e3e3e2">&#9670;&nbsp;</a></span>ScanParam_SetParameter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bStatus_t ScanParam_SetParameter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>param</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>len</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="af66e2f4c543425c401f7851b83a85587" name="af66e2f4c543425c401f7851b83a85587"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af66e2f4c543425c401f7851b83a85587">&#9670;&nbsp;</a></span>scanIntervalWindowUUID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> scanIntervalWindowUUID[ATT_BT_UUID_SIZE]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>初始值:</b><div class="fragment"><div class="line">= {</div>
+<div class="line">    LO_UINT16(SCAN_INTERVAL_WINDOW_UUID), HI_UINT16(SCAN_INTERVAL_WINDOW_UUID)}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a73385f99086a1e7d1d476a1fe1378b79" name="a73385f99086a1e7d1d476a1fe1378b79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73385f99086a1e7d1d476a1fe1378b79">&#9670;&nbsp;</a></span>scanParamCBs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gattServiceCBs_t scanParamCBs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>初始值:</b><div class="fragment"><div class="line">= {</div>
+<div class="line">    scanParamReadAttrCB,  </div>
+<div class="line">    scanParamWriteAttrCB, </div>
+<div class="line">    NULL                  </div>
+<div class="line">}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a0fb7b6c78e02df4a1fb68d7d869afac2" name="a0fb7b6c78e02df4a1fb68d7d869afac2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fb7b6c78e02df4a1fb68d7d869afac2">&#9670;&nbsp;</a></span>scanParamRefreshUUID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> scanParamRefreshUUID[ATT_BT_UUID_SIZE]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>初始值:</b><div class="fragment"><div class="line">= {</div>
+<div class="line">    LO_UINT16(SCAN_REFRESH_UUID), HI_UINT16(SCAN_REFRESH_UUID)}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="abdcad221f959f8fc6bf221e9a650c795" name="abdcad221f959f8fc6bf221e9a650c795"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdcad221f959f8fc6bf221e9a650c795">&#9670;&nbsp;</a></span>scanParamServUUID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> scanParamServUUID[ATT_BT_UUID_SIZE]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>初始值:</b><div class="fragment"><div class="line">= {</div>
+<div class="line">    LO_UINT16(SCAN_PARAM_SERV_UUID), HI_UINT16(SCAN_PARAM_SERV_UUID)}</div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+</small></address>
+</body>
+</html>

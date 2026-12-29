@@ -1,34 +1,81 @@
-/*BYTE1 –
-|–bit7: 1 表示 Y 坐标的变化量超出－256 ~ 255的范围,0表示没有溢出
-|–bit6: 1 表示 X 坐标的变化量超出－256 ~ 255的范围，0表示没有溢出
-|–bit5: Y 坐标变化的符号位，1表示负数，即鼠标fdown移动?????WTF
-|–bit4: X 坐标变化的符号位，1表示负数，即鼠标fleft移动?????WTF
-|–bit3: 恒为1
-|–bit2: 1表示mid按下
-|–bit1: 1表示右键按下
-|–bit0: 1表示left按下
-BYTE2 – X坐标变化量，与byte的bit4组成9位符号数,负数表示fleft移，正数表右移。用补码表示变化量
-BYTE3 – Y坐标变化量，与byte的bit5组成9位符号数，负数表示fdown移，正数表上移。用补码表示变化量
-BYTE4 – 滚轮变化*/
+/**
+ * @file WinyunqMouse.c
+ * @brief 按键、传感器位移、运行配置与 HID 上报之间的连接层。
+ * @details MouseInit() 加载 EEPROM 配置并安排所选传感器初始化；
+ * MouseEvent() 由 HID 的 TMOS 上报事件调用，组装并发送四字节报告。
+ * 更换 PAW3805EK 时应替换传感器初始化和位移采集入口，不改动
+ * BLEHIDReport()、Profile 目录或主循环架构。
+ * @note 实际 BLE 描述符位于 src/Profile/hidmouseservice.c：
+ * 第 0 字节为按键，随后为 X、Y 和滚轮的 8 位相对位移（-127..127）。
+ * MouseData 的旧符号/溢出位不能使 BLE 报告变成 9 位坐标。
+ * @note 此分支默认选择 PAW3805EK；引脚未配置时不访问传感器 GPIO。
+ * UsingPAW3805EK = 0 保留原霍尔路径。
+ * @see @ref WinyunqArchitecture
+ */
 #define __WINYUNQMOUSE_C
 
 #include "WinyunqMouse.h"
 #include "WinyunqConfigure.h"
+#if UsingPAW3805EK
+#include "OpticalSensor.h"
+#include "PAW3805EKConfig.h"
+#include "hidmouse.h"
+static unsigned char OpticalReportBlocked;
+static unsigned char OpticalReadActive;
+#if PAW3805EK_CONFIGURED
+#define OPTICAL_MOT_MASK (1UL << PAW3805EK_MOT_PIN)
+#endif
+#else
 #include "WinyunqMouseHallDriver.h"
+#endif
 #include "WinyunqLED.h"
 #include "WinyunqBatteryService.h"
-//#include "USBMouse.h"
+#ifdef UsingUSB
+#include "USBMouse.h"
+#endif
     
 /// 该代码理应使用CH573枚举的Edge_ShortDelay，但由于CH579平台下没有该定义，只有short与long，故此重新定义
 #define Edge_ShortDelay 1
 
 extern uint8 BLEHIDReport(uint8 id, uint8 type, uint8 len, uint8 *pData); // 上报函数
+uint8 Sleep;
+/// 上一次成功上报的按键状态。
+uint8 LastClick;
+#if UsingPAW3805EK
+/// 光学位移余量，避免 16 位传感器数据被 8 位 HID 报告直接截断。
+static signed long OpticalPendingX, OpticalPendingY;
+static signed short OpticalReportX, OpticalReportY;
+/** @brief 最多保留八个 HID 最大帧/轴，避免断链或拥塞后长时间重放。 */
+#define OPTICAL_MAX_PENDING (127L * 8)
+/** @brief 队列饱和的轴次数，可在调试器观察；饱和表示主动丢弃超量位移。 */
+static unsigned long OpticalClippedAxes;
+static unsigned char OpticalDrainEligible, OpticalDiscardNextRead;
+#ifdef BOARD_CH591D
+static uint32_t OpticalLastActivityTick;
+/**
+ * Transitions the CH591D mouse into Shutdown (<1uA MCU + 0uA sensor) until PB7 press.
+ *
+ * @pre Battery mode is active (USBMouseReady() == 0) and idle ticks reached CH591D_DEEP_SLEEP_TICKS.
+ * @post Sensor rail is hard-cut, PB7 falling-edge wakeup is armed, and execution halts
+ *       in LowPower_Shutdown(0) until the next left click resets and reconnects.
+ */
+static void CH591D_EnterDeepSleep(void)
+{
+  OpticalSensor_HardPowerOff();
+  while (!GPIOB_ReadPortPin(LeftTouch)) { DelayMs(10); }
+
+  GPIOB_ModeCfg(LeftTouch, GPIO_ModeIN_PU);
+  GPIOB_ITModeCfg(LeftTouch, GPIO_ITMode_FallEdge);
+  GPIOB_ClearITFlagBit(LeftTouch);
+  PFIC_EnableIRQ(GPIO_B_IRQn);
+  PWR_PeriphWakeUpCfg(ENABLE, RB_SLP_GPIO_WAKE, Long_Delay);
+  LowPower_Shutdown(0);
+}
+#endif
+#else
 /// 上次上，下，左，右的霍尔触发时间
 uint32_t LastMoveUPDownTime, NowMoveUPDownTime, LastMoveLeftRightTime, NowMoveLeftRightTime;
 
-uint8 Sleep;
-/// 上一次上报数据包时上报的按键状态
-uint8 LastClick;
 /// 上的霍尔触发次数
 #ifdef UsingUPDowmHallEdge
 /// @brief 触发上下移动中断的GPIO来源
@@ -53,16 +100,28 @@ int32 UPTime,
     /// 右的霍尔触发次数
     RightTime;
 
+#endif
+
 /**
  * @brief           鼠标系统初始化
- *  @details        包括配置文件的读取，鼠标传感器的初始化，LED指示灯初始化
+ * @details 从 EEPROM 读取八字节运行配置；末字节标志无效时写入默认值。
+ * 随后初始化原按键、所选传感器和 LED。光学传感器初始化由 TMOS 分段完成。
+ * @note 这是传感器硬件初始化的替换点，EEPROM 格式和 LED 行为保持独立。
  * 
  */
 void MouseInit()
 {
   /// 初始化数据
   MouseData.data = 0;
+#if UsingPAW3805EK
+  OpticalPendingX = OpticalPendingY = 0;
+  OpticalReportX = OpticalReportY = 0;
+  OpticalClippedAxes = 0;
+  OpticalDrainEligible = OpticalDiscardNextRead = 0;
+  OpticalReadActive = 0;
+#else
   UPTime = DownTime = LeftTime = RightTime = 0;
+#endif
   /// 加载EEPROM中存储的配置数据
   EEPROM_READ(0, MouseConfigure.data, MouseConfigureSize); // 读取保存的状态位
   /// 检测鼠标是否初始化过，若MouseConfigureSize - 1处数据为17，则已经初始化过，否则需要执行下列代码初始化
@@ -79,8 +138,30 @@ void MouseInit()
     /// 将初始化数据保存至EEPROM
     EEPROM_WRITE(0, MouseConfigure.data, MouseConfigureSize);
   }
-  /// 轨迹球移动中断初始化
-  GPIOB_ModeCfg(LeftTouch, GPIO_ModeIN_PU); // left按下,默认高电平,按钮按下低电平
+  /// 原按键引脚不变，按下为低电平。
+  GPIOB_ModeCfg(LeftTouch, GPIO_ModeIN_PU);
+#if UsingPAW3805EK
+  /// 只安排传感器探测/复位事件，等待时间由 TMOS 处理。
+  OpticalSensor_Init();
+#if PAW3805EK_CONFIGURED
+#if PAW3805EK_MOT_PORT == 0
+  GPIOA_ModeCfg(OPTICAL_MOT_MASK, GPIO_ModeIN_PU);
+  GPIOA_ITModeCfg(OPTICAL_MOT_MASK, GPIO_ITMode_FallEdge);
+  PFIC_EnableIRQ(GPIO_A_IRQn);
+#else
+  GPIOB_ModeCfg(OPTICAL_MOT_MASK, GPIO_ModeIN_PU);
+  GPIOB_ITModeCfg(OPTICAL_MOT_MASK, GPIO_ITMode_FallEdge);
+#endif
+#endif
+  /* 低频维护期间，按下和松开也通过中断立即通知 TMOS。 */
+  GPIOB_ITModeCfg(LeftTouch, GPIOB_ReadPortPin(LeftTouch) ? GPIO_ITMode_FallEdge : GPIO_ITMode_RiseEdge);
+  PFIC_EnableIRQ(GPIO_B_IRQn);
+#if defined(HAL_SLEEP) && (HAL_SLEEP == TRUE)
+  /* TMOS 保留睡眠期间，MOT 和按键边沿也必须能唤醒 MCU。 */
+  PWR_PeriphWakeUpCfg(ENABLE, RB_SLP_GPIO_WAKE, Long_Delay);
+#endif
+#else
+  /// 原霍尔 GPIO、中断和供电路径。
   GPIOA_ModeCfg(MoveUPDown, GPIO_ModeIN_Floating);
   {
     R16_PA_INT_MODE |= MoveUPDown;
@@ -110,10 +191,43 @@ void MouseInit()
     GPIOA_ResetBits(trackballpower);
   else // 向霍尔供电
     GPIOA_SetBits(trackballpower);
+#endif
   /// 鼠标外设初始化完成，初始化LED灯，LED灯将长亮三秒
   InitLED();
 }
-#ifndef UsingUPDowmHallEdge
+#if UsingPAW3805EK
+#if PAW3805EK_CONFIGURED && PAW3805EK_MOT_PORT == 0
+__attribute__((interrupt("WCH-Interrupt-fast")))
+__attribute__((section(".highcode"))) void GPIOA_IRQHandler(void)
+{
+  if (GPIOA_ReadITFlagBit(OPTICAL_MOT_MASK))
+  {
+    GPIOA_ClearITFlagBit(OPTICAL_MOT_MASK);
+    HidEmu_MotionInterrupt();
+  }
+}
+#endif
+__attribute__((interrupt("WCH-Interrupt-fast")))
+__attribute__((section(".highcode"))) void GPIOB_IRQHandler(void)
+{
+  unsigned char update = 0;
+#if PAW3805EK_CONFIGURED && PAW3805EK_MOT_PORT == 1
+  if (GPIOB_ReadITFlagBit(OPTICAL_MOT_MASK))
+  {
+    GPIOB_ClearITFlagBit(OPTICAL_MOT_MASK);
+    update = 1;
+  }
+#endif
+  if (GPIOB_ReadITFlagBit(LeftTouch))
+  {
+    GPIOB_ClearITFlagBit(LeftTouch);
+    GPIOB_ITModeCfg(LeftTouch, GPIOB_ReadPortPin(LeftTouch) ? GPIO_ITMode_FallEdge : GPIO_ITMode_RiseEdge);
+    update = 1;
+  }
+  if (update) HidEmu_MotionInterrupt();
+}
+#endif
+#if !UsingPAW3805EK && !defined(UsingUPDowmHallEdge)
 /**
  * @brief           上下移动中断
  *  @details        上下移动的霍尔元件连接在GPIOA组上，当发生GPIOA组的中断时，若中断源来自MoveUP，则表示鼠标向上移动了，否则中断源来自MoveDown并且鼠标向下移动了
@@ -154,14 +268,16 @@ GPIOB_IRQHandler(void)
 #endif
 /**
  * @brief           休眠
- *  @details        进入休眠状态，该过程将关闭LED，关闭霍尔电源，只保留轨迹球按键的终端唤醒。当按下轨迹球时，鼠标重启
+ * @details 仅在 UsingSleep == 1 时启用原有关机路径：上报电量，关闭
+ * LED/霍尔供电，等待按键释放，配置 GPIO 唤醒后调用 LowPower_Shutdown()。
+ * @warning 现有按键释放等待含阻塞循环；不得把它当作传感器初始化时序模板。
+ * PAW3805EK 的供电和低功耗序列必须另按确切型号资料确认。
  * 
  */
+#if !UsingPAW3805EK
 void GoSleep()
 { 
-  #if(UsingSleep != 1)
-    return;
-  #endif
+  #if defined(UsingSleep) && (UsingSleep == 1)
   /// 在休眠之前先上报一次电量
   battNotifyLevel();
   /// 判断鼠标是否允许休眠，为0表示禁止睡眠
@@ -170,7 +286,6 @@ void GoSleep()
     /// 关掉LED灯
     CloseLED();
     PFIC_DisableIRQ(GPIO_A_IRQn);
-    /// 关掉霍尔供电
     GPIOA_ResetBits(trackballpower);
     PWR_PeriphWakeUpCfg(ENABLE, RB_SLP_GPIO_WAKE, Edge_ShortDelay);
     // SetSysClock( CLK_SOURCE_HSE_6_4MHz );
@@ -191,7 +306,9 @@ void GoSleep()
     /// 系统掉电了,转动轨迹球重启唤醒
     LowPower_Shutdown(0); 
   }
+  #endif
 }
+#endif
 /**
  * @brief           获取按键状态
  *  @details        获取按键状态，并将其保存在MouseData中
@@ -220,6 +337,7 @@ void GetTouchSituation()
   }
     //CloseLED();
 }
+#if !UsingPAW3805EK
 /**
  * @brief           检测速度，上报移动量
  *  @details        与MoveByLocation()类似，但是修改移动逻辑为，当移动速度足够快（两次霍尔时间间距足够小）时，放大速度。而当移动速度足够慢时，则以1像素最低精度移动
@@ -369,13 +487,162 @@ void MoveByLocation()
   MouseData.details.z = 0; // 计算需要上报的数据
 }
 #endif
+#endif /* legacy Hall movement algorithms */
+
+#if UsingPAW3805EK
+/**
+ * @brief 将待发位移限制为八帧/轴，避免无线拥塞后的长时间重放。
+ * @param pending 尚未成功上报的位移。
+ * @param delta 本次位移，已提升为 long，反转 -32768 时不会溢出。
+ * @return 饱和后的待发送位移。
+ */
+static signed long OpticalAccumulate(signed long pending, signed long delta)
+{
+  const signed long limit = OPTICAL_MAX_PENDING;
+  if (delta > 0 && pending > limit - delta)
+  {
+    if (OpticalClippedAxes < 0xffffffffUL) ++OpticalClippedAxes;
+    return limit;
+  }
+  if (delta < 0 && pending < -limit - delta)
+  {
+    if (OpticalClippedAxes < 0xffffffffUL) ++OpticalClippedAxes;
+    return -limit;
+  }
+  return pending + delta;
+}
+
+/** @brief 按现有 HID 描述符限制单帧位移，剩余量留给后续上报。 */
+static signed short OpticalReportPart(signed long pending)
+{
+  if (pending > 127) return 127;
+  if (pending < -127) return -127;
+  return (signed short)pending;
+}
+
+/**
+ * @brief 最多读取一组光学位移，并准备当前四字节 HID 报告。
+ * @details SPI 事务有界，不循环等待 MOTION 清除。物理安装方向来自
+ * PAW3805EKConfig.h；原 trackball 选项仍表示逆时针旋转 90 度。
+ * help 模式持续读取并丢弃位移，避免退出该模式时产生积压跳动。
+ * 旧 speed 字段不冒充 CPI；本实现不写未经核实的 CPI 设置。
+ */
+static void MoveByOptical(void)
+{
+  signed short sampleX = 0, sampleY = 0;
+  signed long x, y, temporary;
+  unsigned char valid = 0;
+  unsigned char readMotion = OpticalDiscardNextRead;
+#if PAW3805EK_CONFIGURED
+#if PAW3805EK_MOT_PORT == 0
+  readMotion |= !GPIOA_ReadPortPin(OPTICAL_MOT_MASK);
+#else
+  readMotion |= !GPIOB_ReadPortPin(OPTICAL_MOT_MASK);
+#endif
+#endif
+  if (readMotion)
+    valid = OpticalSensor_ReadMotion(&sampleX, &sampleY);
+
+  if (OpticalDiscardNextRead)
+  {
+    /* 连接/通知切换后的第一次读取只清掉设备侧可能积存的旧位移。 */
+    valid = 0;
+    OpticalDiscardNextRead = 0;
+  }
+  OpticalReadActive = valid;
+
+  if (MouseConfigure.details.help)
+  {
+    OpticalPendingX = OpticalPendingY = 0;
+  }
+  else if (valid)
+  {
+    x = sampleX;
+    y = sampleY;
+#if PAW3805EK_SWAP_XY
+    temporary = x; x = y; y = temporary;
+#endif
+#if PAW3805EK_INVERT_X
+    x = -x;
+#endif
+#if PAW3805EK_INVERT_Y
+    y = -y;
+#endif
+    if (MouseConfigure.details.trackball)
+    {
+      temporary = x; x = y; y = -temporary;
+    }
+    OpticalPendingX = OpticalAccumulate(OpticalPendingX, x);
+    OpticalPendingY = OpticalAccumulate(OpticalPendingY, y);
+  }
+  OpticalReportX = OpticalReportPart(OpticalPendingX);
+  OpticalReportY = OpticalReportPart(OpticalPendingY);
+  MouseData.details.x = (uint8)(signed char)OpticalReportX;
+  MouseData.details.y = (uint8)(signed char)OpticalReportY;
+  MouseData.details.z = 0;
+}
+
+/** @brief 仅在传输层接受本帧后扣除位移，发送失败时保留余量。 */
+static void OpticalReportAccepted(void)
+{
+  OpticalPendingX -= OpticalReportX;
+  OpticalPendingY -= OpticalReportY;
+  OpticalDrainEligible = (OpticalPendingX != 0 || OpticalPendingY != 0);
+}
+#endif
+
+/**
+ * @brief 清除连接切换前的光学待发数据，不改变 BLE 服务或 EEPROM。
+ * @details 下次传感器读取只用于丢弃设备侧的旧位移，按键仍正常处理。
+ */
+void MouseResetMotion(void)
+{
+#if UsingPAW3805EK
+  OpticalPendingX = OpticalPendingY = 0;
+  OpticalReportX = OpticalReportY = 0;
+  OpticalDrainEligible = 0;
+  OpticalDiscardNextRead = 1;
+  OpticalReportBlocked = 0;
+  OpticalReadActive = 0;
+#endif
+  LastClick = 0xff; /* 比较哨兵，不进入报告；重新启用后必须同步一次按键松/按状态。 */
+}
+
+/** @brief 空闲 100 ms 维护；MOT 有效或有余量时 1 tick；无线拥塞按原周期重试。 */
+unsigned short MouseReportInterval(void)
+{
+#if UsingPAW3805EK
+  if (OpticalReportBlocked) return MouseConfigure.details.report + 7;
+  if (OpticalDrainEligible) return 1;
+#if PAW3805EK_CONFIGURED
+#if PAW3805EK_MOT_PORT == 0
+  if (OpticalReadActive && !GPIOA_ReadPortPin(OPTICAL_MOT_MASK)) return 1;
+#else
+  if (OpticalReadActive && !GPIOB_ReadPortPin(OPTICAL_MOT_MASK)) return 1;
+#endif
+#endif
+  return 160;
+#else
+  return MouseConfigure.details.report + 7;
+#endif
+}
+
 /**
  * @brief           鼠标上报事件
- *  @details        鼠标上报事件，立刻获取按键状态，移动数据，并判断是否形成了有效数据包。若数据包无效则无视且休眠计数。若数据包有效则提交数据报且清空休眠时间。
+ * @details 先读取按键，再调用所选传感器路径。光学路径读取一组 16 位
+ * 位移，按现有 8 位报告范围分帧；BLE 发送失败时保留位移与按键重试。
+ * 旧霍尔路径的算法和上报逻辑保留，可通过 UsingPAW3805EK 选择。
+ * @warning BLE 模式下本函数运行于 TMOS 回调，传感器初始化等待应拆成事件，
+ * 不能在这里等待硬件就绪或另启永久轮询。
  * 
  */
 void MouseEvent()
 {
+#if UsingPAW3805EK
+  unsigned char reportAccepted = 1;
+  unsigned char reportStatus;
+  OpticalDrainEligible = 0;
+#endif
   GetTouchSituation();/*
   if (MouseConfigure.details.MoveTypeBySpeed)
   {
@@ -385,7 +652,9 @@ void MouseEvent()
   {
     MoveByLocation();
   }*/
-  #ifdef UsingUSB
+  #if UsingPAW3805EK
+  MoveByOptical();
+  #elif defined(UsingUSB)
    MoveByHallSpeedHalf();
   #else
   MoveBySpeedDelay();
@@ -394,6 +663,14 @@ void MouseEvent()
       && (MouseData.buffer[1] == 0)      // 确认是否有x轴位移
       && (MouseData.buffer[2] == 0))     // 确认是否有y轴位移
   {
+#if defined(BOARD_CH591D) && UsingPAW3805EK && defined(UsingBLE)
+    if (OpticalLastActivityTick == 0) OpticalLastActivityTick = TMOS_GetSystemClock();
+    if (!USBMouseReady() && (uint32_t)(TMOS_GetSystemClock() - OpticalLastActivityTick) >= CH591D_DEEP_SLEEP_TICKS)
+    {
+      CH591D_EnterDeepSleep();
+    }
+#endif
+#if !UsingPAW3805EK
     UsingSleepTime++;                                                           // 无操作时间计时
     if (UsingSleepTime * MouseConfigure.details.report > WinyunqMouseSleepTime) // 长时间处于无操作状态，进入睡眠模式
     {
@@ -402,18 +679,52 @@ void MouseEvent()
        GoSleep();
        #endif
     }
+#endif
   }
   else
   {
+#if UsingPAW3805EK
+    reportAccepted = 0;
+#endif
+#ifdef BOARD_CH591D
+    OpticalLastActivityTick = TMOS_GetSystemClock();
+#endif
+    #ifdef UsingUSB
+    if (USBMouseReady())
+    {
+    #if UsingPAW3805EK
+      reportAccepted = (USBHIDReport(MouseData.buffer,4) == 0);
+    #else
+      USBHIDReport(MouseData.buffer,4);
+    #endif
+    }
+    else
+    #endif
+    {
     #ifdef UsingBLE
+    #if UsingPAW3805EK
+    reportStatus = BLEHIDReport(0, 1, 4, MouseData.buffer);
+    reportAccepted = (reportStatus == 0);
+    if (reportStatus == bleNotReady)
+      MouseResetMotion(); /* 断连/未就绪不是短暂队列拥塞，禁止重连后回放。 */
+    #else
     BLEHIDReport(0, 1, 4, MouseData.buffer); // 上报数据
     #endif
-    #ifdef UsingUSB
-    USBHIDReport(MouseData.buffer,4);
     #endif
+    }
+#if UsingPAW3805EK
+    if (reportAccepted)
+      OpticalReportAccepted();
+#endif
     UsingSleepTime = 0;
   }
+#if UsingPAW3805EK
+  OpticalReportBlocked = !reportAccepted;
+  if (reportAccepted)
+    LastClick = MouseData.buffer[0];
+#else
   LastClick = MouseData.buffer[0]; // 记录上次上报的按键
+#endif
   MouseData.data = 0;              // 清空,X,Y,Z会在上次上报数据前必定被更新
 
   return;

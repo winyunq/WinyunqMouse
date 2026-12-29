@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinyunqMouse · 云指鼠标蓝牙调参台</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #f4f6f8;
+      color: #0f172a;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; }
+    input[type="range"] { accent-color: #0d9488; }
+    .dpi-btn.active {
+      background-color: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Toast notification container -->
+  <div id="toast-box" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <div class="max-w-5xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Top Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-200">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-teal-700">
+          <span class="inline-block w-2 h-2 rounded-full bg-teal-500"></span>
+          WINYUNQMOUSE · CH591D + PAW3805EK
+        </div>
+        <h1 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">云指鼠标 · 蓝牙调参台</h1>
+        <p class="mt-1 text-sm text-slate-500">基于 Web Bluetooth 直连标准电池服务 (<span class="mono">0x180F</span>) 与传感器调优通道 (<span class="mono">0xFEE0/0xFEE1</span>)</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="btn-connect" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition">
+          <i data-lucide="bluetooth" class="w-4 h-4"></i>
+          <span id="btn-connect-text">连接蓝牙鼠标</span>
+        </button>
+        <button id="btn-demo" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-medium transition">
+          <i data-lucide="cpu" class="w-4 h-4 text-teal-600"></i>
+          <span id="btn-demo-text">体验模拟模式</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+      <!-- Connection Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">连接状态</p>
+          <p id="status-conn" class="mt-1 text-lg font-bold text-slate-800">未连接</p>
+          <p id="status-dev" class="text-xs text-slate-400 mt-0.5 mono">等待 Chrome/Edge BLE 配对</p>
+        </div>
+        <div id="status-dot-wrap" class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400">
+          <i data-lucide="bluetooth-off" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <!-- Battery Service Card (0x180F) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+        <div class="flex-1 min-w-0 pr-3">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">电池电量 (0x180F)</p>
+            <button id="btn-read-batt" type="button" disabled
+              class="text-xs text-teal-600 hover:text-teal-700 disabled:text-slate-300 font-medium">刷新</button>
+          </div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <p id="batt-pct" class="text-lg font-bold text-slate-800 mono">--%</p>
+            <span id="batt-volt" class="text-xs text-slate-400 mono">-- V</span>
+          </div>
+          <div class="mt-2 w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="batt-bar" class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div id="batt-icon-wrap" class="w-11 h-11 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600 shrink-0">
+          <i data-lucide="battery-charging" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <!-- Current CPI / Power Summary Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">当前灵敏度 / 红外电流</p>
+          <p id="summary-dpi" class="mt-1 text-lg font-bold text-slate-800 mono">-- CPI</p>
+          <p id="summary-led" class="text-xs text-slate-400 mt-0.5 mono">IR LED: -- mA</p>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
+          <i data-lucide="gauge" class="w-5 h-5"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Control Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+      <!-- Left: DPI & LED Current Controls -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+        <!-- DPI Selector -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">DPI 灵敏度切换</h2>
+              <p class="text-xs text-slate-500 mt-0.5">实时写入 PAW3805EK <span class="mono">CPI_X / CPI_Y</span> 寄存器 (指令 <span class="mono">0x88 op=2</span>)</p>
+            </div>
+            <span id="badge-cpi-hex" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs mono">0x70 / 0x7B</span>
+          </div>
+
+          <div id="dpi-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Fine-tune X/Y Register Sliders -->
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-slate-600">自定义 X / Y 寄存器微调</span>
+              <button id="btn-apply-custom-cpi" type="button" disabled
+                class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs font-medium transition">
+                下发自定义 CPI
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between text-xs text-slate-600 mb-1">
+                  <span>CPI_X 寄存器</span>
+                  <span id="custom-cpix-label" class="mono font-semibold text-teal-700">0x70 (~3024)</span>
+                </div>
+                <input id="slider-cpix" type="range" min="16" max="112" value="112" class="w-full cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-slate-600 mb-1">
+                  <span>CPI_Y 寄存器</span>
+                  <span id="custom-cpiy-label" class="mono font-semibold text-teal-700">0x7B (~3014)</span>
+                </div>
+                <input id="slider-cpiy" type="range" min="18" max="123" value="123" class="w-full cursor-pointer">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IR LED Current & Power Control -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">传感器红外 LED 电流</h2>
+              <p class="text-xs text-slate-500 mt-0.5">每档 <span class="mono">1.2 mA</span>，低档位更省电且贴近桌面不易过曝 (指令 <span class="mono">0x88 op=1</span>)</p>
+            </div>
+            <span id="led-val-badge" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-semibold mono">档位 4 · 4.8 mA</span>
+          </div>
+
+          <div class="mt-4">
+            <input id="slider-led" type="range" min="1" max="31" value="4" class="w-full cursor-pointer">
+            <div class="flex justify-between text-[11px] text-slate-400 mono mt-1">
+              <span>1 (1.2mA 最省电)</span>
+              <span>4 (4.8mA 推荐)</span>
+              <span>14 (16.8mA 出厂)</span>
+              <span>31 (37.2mA 最大)</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mt-4">
+            <button id="btn-apply-led" type="button" disabled
+              class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs font-semibold transition">
+              立即生效
+            </button>
+            <button type="button" data-led-preset="2" class="led-preset px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs text-slate-600">超省电 (2.4mA)</button>
+            <button type="button" data-led-preset="4" class="led-preset px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs text-slate-600">日常推荐 (4.8mA)</button>
+            <button type="button" data-led-preset="8" class="led-preset px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs text-slate-600">玻璃桌面 (9.6mA)</button>
+            <button type="button" data-led-preset="14" class="led-preset px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs text-slate-600">出厂默认 (16.8mA)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Sensor Telemetry & IQ Height Calibration -->
+      <section class="lg:col-span-5 flex flex-col gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">实时光学遥测 & 高度标定</h2>
+              <p class="text-xs text-slate-500 mt-0.5">读取 <span class="mono">IQ / 亮度 / 快门</span> 评估贴地距离</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-read-once" type="button" disabled
+                class="whitespace-nowrap shrink-0 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 text-xs font-medium text-slate-700">
+                单次读取
+              </button>
+              <button id="btn-watch" type="button" disabled
+                class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs font-semibold transition">
+                开始监控
+              </button>
+            </div>
+          </div>
+
+          <!-- IQ Meter -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs font-semibold text-slate-600">图像质量 (IQ)</span>
+              <span id="tele-iq-status" class="text-xs font-medium text-slate-400">待采样</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="tele-iq" class="text-3xl font-bold text-slate-900 mono">--</span>
+              <span class="text-xs text-slate-400 mono">/ 255</span>
+            </div>
+            <div class="mt-2.5 w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="tele-iq-bar" class="h-full bg-teal-500 rounded-full transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Brightness & Shutter -->
+          <div class="grid grid-cols-2 gap-3 mt-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <p class="text-xs text-slate-500">画面亮度 (Frame_Avg)</p>
+              <p id="tele-avg" class="mt-1 text-xl font-bold text-slate-800 mono">--</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <p class="text-xs text-slate-500">曝光快门 (Shutter)</p>
+              <p id="tele-shutter" class="mt-1 text-xl font-bold text-slate-800 mono">--</p>
+            </div>
+          </div>
+
+          <!-- Live IQ Trend Sparkline -->
+          <div class="mt-4 flex-1 flex flex-col">
+            <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+              <span>IQ 实时波形 (最近 40 帧)</span>
+              <span class="mono text-[11px]">250ms/帧</span>
+            </div>
+            <div class="relative h-32 w-full rounded-xl bg-slate-900 p-2 overflow-hidden">
+              <canvas id="iq-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom: Protocol Log -->
+    <section class="mt-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="terminal" class="w-4 h-4 text-slate-500"></i>
+          <h2 class="text-sm font-bold text-slate-900">GATT 通信日志</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-copy-log" type="button" class="text-xs text-slate-500 hover:text-slate-800 font-medium">复制日志</button>
+          <button id="btn-clear-log" type="button" class="text-xs text-slate-500 hover:text-rose-600 font-medium">清空</button>
+        </div>
+      </div>
+      <div id="log-box" class="h-36 overflow-y-auto rounded-xl bg-slate-950 text-emerald-300 p-3.5 text-xs mono leading-relaxed">
+        <div>[就绪] 请使用 Chrome / Edge 打开本页面点击「连接蓝牙鼠标」，或点击「体验模拟模式」预览调参交互。</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SERVICE_TUNE = 0xfee0;
+      const CHAR_TUNE = 0xfee1;
+      const SERVICE_BATTERY = 0x180f;
+      const CHAR_BATTERY_LEVEL = 0x2a19;
+
+      const DPI_PRESETS = [
+        { dpi: 800,  x: 0x1F, y: 0x22 },
+        { dpi: 1000, x: 0x26, y: 0x2A },
+        { dpi: 1200, x: 0x2E, y: 0x32 },
+        { dpi: 1600, x: 0x3C, y: 0x43 },
+        { dpi: 2000, x: 0x4C, y: 0x54 },
+        { dpi: 2400, x: 0x5B, y: 0x64 },
+        { dpi: 3000, x: 0x70, y: 0x7B },
+      ];
+
+      const state = {
+        connected: false,
+        demo: false,
+        watching: false,
+        watchTimer: null,
+        device: null,
+        tuneChar: null,
+        battChar: null,
+        busy: false,
+        iqHistory: [],
+        // Simulated sensor state for Demo Mode
+        sim: { batt: 86, cpiX: 0x70, cpiY: 0x7B, led: 4, iq: 176, avg: 118, shutter: 24 }
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function showToast(msg, type = 'info') {
+        const box = el('toast-box');
+        const div = document.createElement('div');
+        const colors = type === 'error'
+          ? 'bg-rose-600 text-white'
+          : type === 'success'
+            ? 'bg-teal-600 text-white'
+            : 'bg-slate-800 text-white';
+        div.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg transition-all ${colors}`;
+        div.textContent = msg;
+        box.appendChild(div);
+        setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 250); }, 2800);
+      }
+
+      function addLog(text, isErr = false) {
+        const box = el('log-box');
+        const line = document.createElement('div');
+        const ts = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+        line.className = isErr ? 'text-rose-400' : 'text-emerald-300';
+        line.textContent = `[${ts}] ${text}`;
+        box.appendChild(line);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function hexBytes(arr) {
+        return Array.from(arr).map((b) => b.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+      }
+
+      function estimateLipovolt(pct) {
+        const mv = 3300 + Math.round((pct / 100) * 900);
+        return (mv / 1000).toFixed(2) + ' V';
+      }
+
+      function updateBatteryUI(pct) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        el('batt-pct').textContent = `${clamped}%`;
+        el('batt-volt').textContent = `≈ ${estimateLipovolt(clamped)}`;
+        const bar = el('batt-bar');
+        bar.style.width = `${clamped}%`;
+        bar.className = 'h-full rounded-full transition-all duration-300 ' +
+          (clamped <= 15 ? 'bg-rose-500' : clamped <= 35 ? 'bg-amber-500' : 'bg-teal-500');
+      }
+
+      function drawSparkline() {
+        const canvas = el('iq-canvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const w = rect.width;
+        const h = rect.height;
+
+        ctx.clearRect(0, 0, w, h);
+        // Grid lines
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach((r) => {
+          ctx.beginPath();
+          ctx.moveTo(0, h * r);
+          ctx.lineTo(w, h * r);
+          ctx.stroke();
+        });
+
+        const pts = state.iqHistory;
+        if (pts.length < 2) return;
+
+        ctx.beginPath();
+        pts.forEach((v, idx) => {
+          const x = (idx / (40 - 1)) * w;
+          const y = h - (Math.min(255, Math.max(0, v)) / 255) * (h - 12) - 6;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#2dd4bf';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Fill under line
+        ctx.lineTo(((pts.length - 1) / (40 - 1)) * w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, 'rgba(45, 212, 191, 0.30)');
+        grad.addColorStop(1, 'rgba(45, 212, 191, 0.00)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      function applyTelemetry(buf) {
+        if (!buf || buf.length < 8 || buf[0] !== 0x88) {
+          addLog('收到未知应答或固件未开启 0x88 调参指令', true);
+          return;
+        }
+        const iq = buf[2];
+        const shutter = buf[3];
+        const avg = buf[4];
+        const cpiX = buf[5] & 0x7F;
+        const cpiY = buf[6] & 0x7F;
+        const led = buf[7] & 0x1F;
+
+        const estDpiX = Math.round(cpiX * 27);
+        const estDpiY = Math.round(cpiY * 24.5);
+        const avgDpi = Math.round((estDpiX + estDpiY) / 2);
+
+        el('tele-iq').textContent = iq;
+        el('tele-avg').textContent = avg;
+        el('tele-shutter').textContent = shutter;
+
+        const iqPct = Math.min(100, Math.round((iq / 255) * 100));
+        const iqBar = el('tele-iq-bar');
+        iqBar.style.width = `${iqPct}%`;
+        const iqStatus = el('tele-iq-status');
+        if (iq >= 120) {
+          iqStatus.textContent = '对焦极佳 (贴地稳定)';
+          iqStatus.className = 'text-xs font-semibold text-teal-600';
+          iqBar.className = 'h-full bg-teal-500 rounded-full transition-all duration-200';
+        } else if (iq >= 60) {
+          iqStatus.textContent = '追踪可用';
+          iqStatus.className = 'text-xs font-semibold text-amber-600';
+          iqBar.className = 'h-full bg-amber-500 rounded-full transition-all duration-200';
+        } else {
+          iqStatus.textContent = '信号弱 (请调整高度/表面)';
+          iqStatus.className = 'text-xs font-semibold text-rose-600';
+          iqBar.className = 'h-full bg-rose-500 rounded-full transition-all duration-200';
+        }
+
+        el('summary-dpi').textContent = `${avgDpi} CPI`;
+        el('summary-led').textContent = `IR LED: 档位 ${led} (${(led * 1.2).toFixed(1)} mA)`;
+        el('badge-cpi-hex').textContent = `0x${cpiX.toString(16).toUpperCase().padStart(2, '0')} / 0x${cpiY.toString(16).toUpperCase().padStart(2, '0')}`;
+
+        el('slider-cpix').value = Math.min(112, Math.max(16, cpiX));
+        el('slider-cpiy').value = Math.min(123, Math.max(18, cpiY));
+        syncCustomCpiLabels();
+
+        el('slider-led').value = Math.min(31, Math.max(1, led));
+        syncLedLabel();
+
+        // Highlight matching DPI preset
+        document.querySelectorAll('.dpi-btn').forEach((btn) => {
+          const match = Number(btn.dataset.x) === cpiX && Number(btn.dataset.y) === cpiY;
+          btn.classList.toggle('active', match);
+        });
+
+        state.iqHistory.push(iq);
+        if (state.iqHistory.length > 40) state.iqHistory.shift();
+        drawSparkline();
+      }
+
+      async function sendTune(op, a1 = 0, a2 = 0) {
+        if (!state.connected) return;
+        if (state.busy) return;
+        state.busy = true;
+        try {
+          const pkt = new Uint8Array([0x88, 0x03, op, a1, a2]);
+          if (state.demo) {
+            if (op === 1) state.sim.led = a1;
+            if (op === 2) { state.sim.cpiX = a1; state.sim.cpiY = a2; }
+            const jitter = Math.round((Math.random() - 0.5) * 14);
+            const ledBoost = Math.min(35, state.sim.led * 2);
+            const iq = Math.max(40, Math.min(245, 165 + ledBoost + jitter));
+            const avg = Math.max(30, Math.min(240, 80 + state.sim.led * 6 + Math.round(jitter / 2)));
+            const shutter = Math.max(8, Math.min(180, 48 - state.sim.led + Math.round(-jitter / 3)));
+            const res = new Uint8Array([0x88, 0x06, iq, shutter, avg, state.sim.cpiX, state.sim.cpiY, state.sim.led]);
+            if (op !== 0) addLog(`TX(模拟): ${hexBytes(pkt)} -> RX: ${hexBytes(res)}`);
+            applyTelemetry(res);
+            return;
+          }
+
+          await state.tuneChar.writeValueWithResponse(pkt);
+          const dv = await state.tuneChar.readValue();
+          const res = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+          if (op !== 0) addLog(`TX: ${hexBytes(pkt)} -> RX: ${hexBytes(res.slice(0, 8))}`);
+          applyTelemetry(res);
+        } catch (err) {
+          addLog(`GATT 通信异常: ${err.message}`, true);
+          showToast('指令发送失败: ' + err.message, 'error');
+        } finally {
+          state.busy = false;
+        }
+      }
+
+      function setControlsEnabled(enabled) {
+        ['btn-read-batt', 'btn-apply-custom-cpi', 'btn-apply-led', 'btn-read-once', 'btn-watch'].forEach((id) => {
+          el(id).disabled = !enabled;
+        });
+        document.querySelectorAll('.dpi-btn, .led-preset').forEach((btn) => {
+          btn.disabled = !enabled;
+        });
+      }
+
+      function stopWatch() {
+        if (state.watchTimer) {
+          clearInterval(state.watchTimer);
+          state.watchTimer = null;
+        }
+        state.watching = false;
+        el('btn-watch').textContent = '开始监控';
+      }
+
+      function setDisconnectedUI() {
+        stopWatch();
+        state.connected = false;
+        state.demo = false;
+        state.tuneChar = null;
+        state.battChar = null;
+        setControlsEnabled(false);
+        el('status-conn').textContent = '未连接';
+        el('status-dev').textContent = '等待 Chrome/Edge BLE 配对';
+        el('btn-connect-text').textContent = '连接蓝牙鼠标';
+        el('btn-demo-text').textContent = '体验模拟模式';
+        el('status-dot-wrap').className = 'w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400';
+      }
+
+      async function connectBLE() {
+        if (state.connected && !state.demo) {
+          if (state.device && state.device.gatt.connected) state.device.gatt.disconnect();
+          setDisconnectedUI();
+          addLog('已手动断开蓝牙连接');
+          return;
+        }
+        if (state.demo) setDisconnectedUI();
+
+        if (!navigator.bluetooth) {
+          showToast('当前浏览器不支持 Web Bluetooth，请使用桌面版 Chrome 或 Edge，或点击「体验模拟模式」', 'error');
+          addLog('navigator.bluetooth 不可用 (需 HTTPS 或 localhost + Chrome/Edge)', true);
+          return;
+        }
+        try {
+          addLog('正在请求系统蓝牙设备选择器...');
+          const device = await navigator.bluetooth.requestDevice({
+            filters: [{ services: [SERVICE_TUNE] }, { namePrefix: 'Winyunq' }, { namePrefix: '云指' }],
+            optionalServices: [SERVICE_TUNE, SERVICE_BATTERY]
+          });
+          state.device = device;
+          device.addEventListener('gattserverdisconnected', () => {
+            addLog('设备已断开连接', true);
+            setDisconnectedUI();
+          });
+
+          const server = await device.gatt.connect();
+          const tuneSvc = await server.getPrimaryService(SERVICE_TUNE);
+          state.tuneChar = await tuneSvc.getCharacteristic(CHAR_TUNE);
+
+          // Optional standard BLE Battery Service (0x180F)
+          try {
+            const battSvc = await server.getPrimaryService(SERVICE_BATTERY);
+            state.battChar = await battSvc.getCharacteristic(CHAR_BATTERY_LEVEL);
+            const bv = await state.battChar.readValue();
+            updateBatteryUI(bv.getUint8(0));
+            try {
+              await state.battChar.startNotifications();
+              state.battChar.addEventListener('characteristicvaluechanged', (e) => {
+                updateBatteryUI(e.target.value.getUint8(0));
+              });
+            } catch (_) { /* polling fallback */ }
+          } catch (_) {
+            addLog('未发现 0x180F 电池服务，仅启用 0xFEE0 传感器调参通道');
+          }
+
+          state.connected = true;
+          state.demo = false;
+          setControlsEnabled(true);
+          el('status-conn').textContent = '已连接 (BLE)';
+          el('status-dev').textContent = device.name || device.id;
+          el('btn-connect-text').textContent = '断开连接';
+          el('status-dot-wrap').className = 'w-11 h-11 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600';
+          addLog(`已连接到 ${device.name || 'WinyunqMouse'}`);
+          showToast('蓝牙连接成功', 'success');
+          await sendTune(0);
+        } catch (err) {
+          addLog(`连接取消或失败: ${err.message}`, true);
+        }
+      }
+
+      function toggleDemoMode() {
+        if (state.demo) {
+          setDisconnectedUI();
+          addLog('已退出模拟模式');
+          return;
+        }
+        if (state.connected && state.device && state.device.gatt.connected) {
+          state.device.gatt.disconnect();
+        }
+        state.connected = true;
+        state.demo = true;
+        state.iqHistory = [];
+        setControlsEnabled(true);
+        el('status-conn').textContent = '模拟模式运行中';
+        el('status-dev').textContent = 'WinyunqMouse CH591D (Virtual)';
+        el('btn-demo-text').textContent = '退出模拟模式';
+        el('status-dot-wrap').className = 'w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600';
+        updateBatteryUI(state.sim.batt);
+        addLog('已进入模拟模式：所有 DPI 档位、LED 电流与 IQ 实时监控均可直接交互测试');
+        showToast('已开启模拟预览模式', 'success');
+        sendTune(0);
+      }
+
+      function syncCustomCpiLabels() {
+        const x = Number(el('slider-cpix').value);
+        const y = Number(el('slider-cpiy').value);
+        el('custom-cpix-label').textContent = `0x${x.toString(16).toUpperCase().padStart(2, '0')} (~${Math.round(x * 27)})`;
+        el('custom-cpiy-label').textContent = `0x${y.toString(16).toUpperCase().padStart(2, '0')} (~${Math.round(y * 24.5)})`;
+      }
+
+      function syncLedLabel() {
+        const v = Number(el('slider-led').value);
+        el('led-val-badge').textContent = `档位 ${v} · ${(v * 1.2).toFixed(1)} mA`;
+      }
+
+      // Build DPI preset buttons
+      const dpiGrid = el('dpi-grid');
+      DPI_PRESETS.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = true;
+        btn.dataset.x = p.x;
+        btn.dataset.y = p.y;
+        btn.className = 'dpi-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-teal-500 text-slate-700 disabled:opacity-45 text-sm font-semibold mono transition';
+        btn.innerHTML = `${p.dpi}<span class="block text-[10px] font-normal opacity-75">CPI</span>`;
+        btn.addEventListener('click', async () => {
+          await sendTune(2, p.x, p.y);
+          showToast(`已切换至 ${p.dpi} CPI`, 'success');
+        });
+        dpiGrid.appendChild(btn);
+      });
+
+      // Wire events
+      el('btn-connect').addEventListener('click', connectBLE);
+      el('btn-demo').addEventListener('click', toggleDemoMode);
+      el('slider-cpix').addEventListener('input', syncCustomCpiLabels);
+      el('slider-cpiy').addEventListener('input', syncCustomCpiLabels);
+      el('slider-led').addEventListener('input', syncLedLabel);
+
+      el('btn-apply-custom-cpi').addEventListener('click', async () => {
+        const x = Number(el('slider-cpix').value);
+        const y = Number(el('slider-cpiy').value);
+        await sendTune(2, x, y);
+        showToast('自定义 CPI 已下发', 'success');
+      });
+
+      el('btn-apply-led').addEventListener('click', async () => {
+        const v = Number(el('slider-led').value);
+        await sendTune(1, v, 0);
+        showToast(`IR LED 电流已设为 ${(v * 1.2).toFixed(1)} mA`, 'success');
+      });
+
+      document.querySelectorAll('.led-preset').forEach((btn) => {
+        btn.disabled = true;
+        btn.addEventListener('click', async () => {
+          const v = Number(btn.dataset.ledPreset);
+          el('slider-led').value = v;
+          syncLedLabel();
+          await sendTune(1, v, 0);
+          showToast(`IR LED 已切换至 ${(v * 1.2).toFixed(1)} mA`, 'success');
+        });
+      });
+
+      el('btn-read-batt').addEventListener('click', async () => {
+        if (state.demo) {
+          state.sim.batt = Math.max(10, state.sim.batt - 1);
+          updateBatteryUI(state.sim.batt);
+          addLog(`读取电池电量 (模拟): ${state.sim.batt}%`);
+          return;
+        }
+        if (state.battChar) {
+          const dv = await state.battChar.readValue();
+          const pct = dv.getUint8(0);
+          updateBatteryUI(pct);
+          addLog(`读取电池电量 (0x180F): ${pct}%`);
+        }
+      });
+
+      el('btn-read-once').addEventListener('click', () => sendTune(0));
+
+      el('btn-watch').addEventListener('click', () => {
+        if (state.watching) {
+          stopWatch();
+          addLog('已停止实时光学监控');
+          return;
+        }
+        state.watching = true;
+        el('btn-watch').textContent = '停止监控';
+        addLog('开始 250ms 实时光学监控 (IQ / 亮度 / 快门)');
+        sendTune(0);
+        state.watchTimer = setInterval(() => sendTune(0), 250);
+      });
+
+      el('btn-clear-log').addEventListener('click', () => {
+        el('log-box').innerHTML = '';
+      });
+
+      el('btn-copy-log').addEventListener('click', () => {
+        const text = el('log-box').innerText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('日志已复制', 'success')).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('日志已复制', 'success');
+        }
+      });
+
+      window.addEventListener('resize', drawSparkline);
+      if (window.lucide) window.lucide.createIcons();
+      setControlsEnabled(false);
+    })();
+  </script>
+</body>
+</html>

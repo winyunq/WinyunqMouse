@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.4"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>云指鼠标: 云指鼠标代码架构</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">云指鼠标
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.4 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search",'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">云指鼠标代码架构 </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p ><a class="anchor" id="WinyunqArchitecture"></a> </p>
+<h1><a class="anchor" id="architecture_scope"></a>
+保持原有分层</h1>
+<p >本页记录原有分层及新增光学路径；目标编译通过不表示真实传感器已调试。</p><ul>
+<li><code>src/</code>：鼠标应用、板级配置和传感器接入。</li>
+<li><code>src/include/</code>：应用接口；<code><a class="el" href="_configure_8h.html" title="项目级编译配置：设备名称、GPIO、功能开关及公共类型。">Configure.h</a></code> 保存编译期名称、GPIO 和功能开关。</li>
+<li><code>src/Profile/</code>：BLE HID、运行参数、电池和 OTA 服务。</li>
+<li><code>libs/</code>：WCH HAL、外设驱动、BLE 库、启动文件及链接脚本。 传感器替换不要求重写这些库，也不改变上述目录。</li>
+</ul>
+<h1><a class="anchor" id="architecture_flow"></a>
+主循环与上报链路</h1>
+<p ><a class="el" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="系统函数入口">main()</a> 设置时钟，按编译开关初始化 BLE/HAL、HID 服务和应用任务， 再调用 <a class="el" href="_winyunq_mouse_8h.html#a62bedef5d1cb4141f57f877f3f2dc8c8" title="鼠标系统初始化">MouseInit()</a>，最后进入 <a class="el" href="main_8c.html#a67cbd95c2d9923d00da795dfec4e1e20" title="系统循环">Main_Circulation()</a>。 启用 <code>UsingBLE</code> 时，主循环持续调用 <code>TMOS_SystemProcess()</code>； 否则直接调用 <a class="el" href="_winyunq_mouse_8h.html#a68e12278358b32e2649ee46653525480" title="鼠标上报事件">MouseEvent()</a>。</p>
+<p >BLE 路径如下： </p><div class="fragment"><div class="line">HID 通知启用</div>
+<div class="line">  -&gt; hidEmuRptCB(): 安排首次 START_REPORT_EVT</div>
+<div class="line">  -&gt; HidEmu_ProcessEvent(): MouseEvent()</div>
+<div class="line">  -&gt; 按键状态 + 传感器位移 -&gt; MouseData.buffer[4]</div>
+<div class="line">  -&gt; 数据变化时 BLEHIDReport() -&gt; HID 服务</div>
+<div class="line">  -&gt; tmos_start_task(): 安排下一次 START_REPORT_EVT</div>
+</div><!-- fragment --><p >MOT/按键 GPIO 中断只清标志并用 <code>tmos_set_event()</code> 提交即时上报事件，SPI 在中断返回后处理。 空闲维护周期为 160 tick（100 ms）；MOT 有效或有待发余量时使用 1 tick， 发送拥塞按 <code>MouseConfigure.details.report + 7</code> 个 tick 重试。 仓库 CH59x BLE 头文件将一个 tick 定义为 625 us，不能直接当作毫秒。 上报仍为四字节：按键、X 位移、Y 位移、滚轮。 <a class="el" href="_winyunq_mouse_8h.html#a68e12278358b32e2649ee46653525480" title="鼠标上报事件">MouseEvent()</a> 比较按键变化与 X/Y 位移，维护空闲计数，并在处理后清空本帧数据。</p>
+<h1><a class="anchor" id="architecture_sensor"></a>
+传感器接入边界</h1>
+<p ><a class="el" href="_winyunq_mouse_8h.html#a62bedef5d1cb4141f57f877f3f2dc8c8" title="鼠标系统初始化">MouseInit()</a> 读取原运行配置、初始化按键和所选传感器，然后初始化 LED。 此分支默认选择 PAW3805EK；UsingPAW3805EK = 0 保留原霍尔路径。 <code><a class="el" href="_winyunq_mouse_hall_driver_8c.html">WinyunqMouseHallDriver.c</a></code> 负责双沿霍尔中断计数和相关位移处理； <code><a class="el" href="_winyunq_mouse_8c.html" title="按键、传感器位移、运行配置与 HID 上报之间的连接层。">WinyunqMouse.c</a></code> 负责把按键、位移、空闲策略与 HID 上报连接起来。 光学路径使用 <a class="el" href="_p_a_w3805_e_k_8h.html#aed4532e777685b792b69a5220665af41" title="最多获取一组 16 位原始位移，运行时间有界。">PAW3805EK_ReadMotion()</a>；旧霍尔路径在 <code>UsingUSB</code> 分支 调用 <a class="el" href="_winyunq_mouse_hall_driver_8h.html#ab34fea6a0a2a7d0a78894e02c8ee8a15">MoveByHallSpeedHalf()</a>，否则调用 <a class="el" href="_winyunq_mouse_8c.html#a38ee42a1281b60d494893a34d585e95e" title="移动距离时域展开移动">MoveBySpeedDelay()</a>。</p>
+<h2><a class="anchor" id="architecture_sensor_next"></a>
+PAW3805EK 的最小接入</h2>
+<p ><a class="el" href="_p_a_w3805_e_k_8c.html" title="PAW3805EK-CJV1 软件三线 SPI 驱动，无外部收发合并电路。">PAW3805EK.c</a> 在现有 src/ 内提供三线 GPIO SPI 和 TMOS 初始化状态机。 <a class="el" href="_winyunq_mouse_8h.html#a62bedef5d1cb4141f57f877f3f2dc8c8" title="鼠标系统初始化">MouseInit()</a> 启动探测，MouseEvent() 读取一组位移并保持原四字节 HID 上报。 原任务快速排空正常余量，拥塞时限制队列长度；断连/通知关闭清除旧数据。 <a class="el" href="_winyunq_mouse_8h.html#a5dc4e9f98d3b44736a52c22ab69da45f" title="休眠">GoSleep()</a> 的光学分支使用芯片掉电命令，不再操作旧霍尔供电 GPIO。 电源设计、物理接线和真实总线时序仍需上板核实。 </p><dl class="section see"><dt>参见</dt><dd><a class="el" href="_p_a_w3805_e_k_integration.html">PAW3805EK-CJV1 裸芯片驱动</a></dd></dl>
+<h1><a class="anchor" id="architecture_config"></a>
+参数、指示灯、电池与 OTA</h1>
+<ul>
+<li>编译期配置：<code><a class="el" href="_configure_8h.html" title="项目级编译配置：设备名称、GPIO、功能开关及公共类型。">src/include/Configure.h</a></code> 中的 GPIO、设备名和功能开关。</li>
+<li>运行期配置：<code>MouseConfigure</code> 保持原八字节布局。MouseInit() 从 EEPROM 地址 0 读取参数，使用末字节标志检测首次初始化；ConfigureMouse() 接收配置、应用许可位掩码并写回 EEPROM。</li>
+<li>LED：InitLED() 注册/安排 TMOS 事件；FindConnectPower() 表示等待连接， <a class="el" href="_winyunq_l_e_d_8h.html#a38eba69d0e3648568c107d2cc426ddbe" title="LED恢复默认状态">DefaultLED()</a> 恢复用户选择的状态。</li>
+<li>电池：<code><a class="el" href="_winyunq_battery_service_8c.html">WinyunqBatteryService.c</a></code> 保留原 ADC 采样、电量换算和 GATT 通知。 这些旧硬件参数不代表新传感器或新电源板已经验证。</li>
+<li>休眠：GoSleep() 按 <code>UsingSleep</code> 开关处理；现有默认配置未启用该开关。</li>
+<li>OTA：保留原构建选择；makefile 的 UsingOTA 变量默认选择 OTA 链接脚本， 不等同于 C 源码中的预处理宏。默认入口 0x1000，烧录需匹配既有引导布局。 <a class="el" href="_o_t_a_8c.html">src/Profile/OTA.c</a> 与 libs/OTA/ 不作功能重构。</li>
+</ul>
+<h1><a class="anchor" id="architecture_build"></a>
+构建与验证边界</h1>
+<p >原构建入口为根目录 <code>makefile</code>。先配置 <code>ToolPath</code> 为兼容 WCH RISC-V 工具链的 <code>bin</code> 路径，再使用 <code>make</code>（或 <code>make -jN</code>）；<code>make release</code> 使用发布优化，<code>make clean</code> 清理中间目录。默认目标为 <code>BoardVersion = CH59x</code>， 目标固件名为 <code>Winyunq.hex</code>；不得据此推断手头开发板的具体封装型号。</p>
+<dl class="section note"><dt>注解</dt><dd>makefile 保留原 Windows 默认工具路径，同时允许命令行覆盖 PREFIX。 已修正 CH59x/OTA 头文件、汇编和静态库的大小写，并读取 .d 头文件依赖， 使 GUI 替换配置后能够重新编译。WCH 库内容和 CPU 目标不作无关改动。 普通主机 GCC 不能代替目标 WCH 工具链。</dd></dl>
+<p>生成文档的命令为 <code>doxygen .Doxyfile</code>。现有配置递归读取 <code>src/</code>， 包含 <code>*.dox</code>，输出到 <code>bin/</code>；不需要把第三方 <code>libs/</code> 加入文档输入。 主机测试、静态检查、目标固件编译和真实硬件验证是不同阶段， 必须分别记录结果；未连接实际芯片时不能宣称通信、BLE 手感或功耗验证通过。 </p>
+</div></div><!-- PageDoc -->
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+</small></address>
+</body>
+</html>

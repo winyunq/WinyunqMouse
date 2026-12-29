@@ -1,0 +1,61 @@
+/**
+ * @page PAW3805EKIntegration PAW3805EK-CJV1 裸芯片驱动
+ *
+ * @section paw_status 当前实现
+ *
+ * PAW3805EK.c 直接操作裸芯片的 NCS、SCLK、双向 SDIO，不依赖传感器模块。
+ * 保留原 src/、libs/、BLE HID 和 TMOS 架构。未确认引脚时
+ * PAW3805EK_CONFIGURED 默认为 0，驱动不触碰 GPIO。
+ *
+ * 初始化状态机：上电等待 -> 软复位 -> TMOS 等待 8 ticks -> 检查双 ID。
+ * 8 ticks 名义为 5 ms，扣除一个 tick 相位仍超过参考实现的 4 ms。
+ * 错误 ID 最多探测三次；匹配后设置并回读 16 位模式、MFIO 和自动休眠。
+ * 配置回读不符进入 ERROR。PAW3805EK_GetState()
+ * 可查询 UNCONFIGURED、STARTING、READY、NOT_FOUND、POWERED_DOWN、ERROR。
+ *
+ * 每次 PAW3805EK_ReadMotion() 最多读取一组 16 位原始位移，无无限循环。
+ * 普通寄存器模式读取 Motion、X/Y 低字节、X/Y 高字节；不用 Quick Burst。
+ * PAW3805EK_PowerDown() 只发送已确认的芯片掉电命令，不操作电源 GPIO。
+ *
+ * @section paw_evidence 协议依据与实现边界
+ *
+ * 依据 PixArt PAW3805EK-CJV1 Product Datasheet v1.4 (03 July 2019)，
+ * 本地文件 D:/Download/df74766c5184f1df9371a12c3a45594c.pdf，第 6-9 节。
+ * 软件 Mode 3，MSB-first，下降沿换位、上升沿采样，SDIO 接收时为高阻输入。
+ * SCLK 半周期固定 1 us，NCS lead/lag 各至少 1 us，高电平间隔至少 2 us。
+ * GPIO 软件记录包含测量开销；不能替代模块端电气波形和运动实测。
+ *
+ * @section paw_board 接线与配置
+ *
+ * 离线打开 config/index.html，明确选择三根 GPIO，生成
+ * src/include/PAW3805EKConfig.h 后重新编译。工具禁止重复及当前已占用的
+ * PA9、PA12、PA13、PB22；GPIO 编号不是封装脚号，必须核对实物开发板。
+ * MOT 连接 GPIO 下降沿中断，ISR 提交即时 TMOS 事件；任务读取状态和位移寄存器。
+ * 无活动时每 100 ms 维护；MOT 有效或有待发余量时按 1 tick 处理。MFIO 保持低电平。
+ * 保留默认 CPI/LED 电流，启用芯片三级自动休眠，不更改 MCU 频率或 BLE 发射功率。
+ *
+ * @warning 裸芯片供电、去耦、镜片、焊接与电平匹配需按对应批次资料确认。
+ * 不能直接用原霍尔 GPIO 给传感器供电。旧 General Datasheet 与较新
+ * <a href="https://gzhls.at/blob/ldb/9/6/a/4/82637bf5dcc192637f1cb2322c6b34c36e02.pdf">
+ * Product Brief v1.4</a>的电压范围有差异；代码不能替代电源设计。
+ *
+ * @section paw_hid 现有 HID 报告与拥塞策略
+ *
+ * 应用层按原四字节报告发送 -127..127 的坐标，并保留正常的分帧余量。
+ * 成功发送后若仍有余量，原 START_REPORT_EVT 在一个 TMOS tick 后再运行；
+ * 临时发送失败则按原报告周期退避，不忙重试。
+ * 每轴最多保留 1016 counts，超量饱和丢弃并累计 OpticalClippedAxes，
+ * 避免大样本或无线拥塞后鼠标长时间自行移动。此策略不改变驱动返回的 16 位数据。
+ * 断连、关闭通知或 bleNotReady 清空余量；连接恢复后丢弃首个旧读取，
+ * 同时强制同步当前按键状态。绑定恢复 CCC 时也能重新启动原上报任务。
+ *
+ * @section paw_validation 验证
+ *
+ * tests/PAW3805EK 验证 GPIO 事务模型、识别/复位状态机、位移符号和配置门禁；
+ * tests/optical_integration 验证真实 MouseEvent 源码的八种方向组合、
+ * 拥塞上界、失败重试、断链余量清理与按键重同步；tests/config_gui.cjs
+ * 验证配置工具生成逻辑。主机测试不代替 BLE 重连、真实传感器或电气验证。
+ * WCH GCC 8.2 已完成 CH592 目标编译/链接；无实物烧录和手感/功耗结论。
+ *
+ * @see @ref WinyunqArchitecture
+ */

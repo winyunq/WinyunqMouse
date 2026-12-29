@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WinyunqMouse · 云指鼠标</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-2: #3fb950;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fa;
+        --surface: #ffffff;
+        --border: #d0d7de;
+        --text: #1f2328;
+        --muted: #656d76;
+        --accent: #0969da;
+        --accent-2: #1a7f37;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    main {
+      width: 100%;
+      max-width: 760px;
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot.blue { background: var(--accent); }
+    .dot.green { background: var(--accent-2); }
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .cta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">CH591D · PAW3805EK / PAW3220DB · BLE HID</span>
+      <h1>WinyunqMouse · 云指鼠标</h1>
+      <p class="subtitle">超薄指套无线蓝牙鼠标的在线 Web Bluetooth 调参工具与固件源码 Doxygen 文档入口。</p>
+    </header>
+    <section class="grid">
+      <a class="card" href="./tune/">
+        <div>
+          <h2><span class="dot green"></span>Web Bluetooth 在线调参</h2>
+          <p>通过 Chrome / Edge 浏览器直连蓝牙鼠标，在线配置 CPI、回报率、按键与电量状态（需 HTTPS 环境）。</p>
+        </div>
+        <span class="cta">打开调参页面 →</span>
+      </a>
+      <a class="card" href="./doxygen/">
+        <div>
+          <h2><span class="dot blue"></span>Doxygen 固件源码文档</h2>
+          <p>自动解析 <code>src/</code> 目录中的驱动接口、数据结构与函数调用关系图。</p>
+        </div>
+        <span class="cta">浏览 API 文档 →</span>
+      </a>
+    </section>
+    <footer>静态预生成版本 · GitHub Pages (/docs) 托管。</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/**
+ * @mainpage 云指鼠标代码架构
+ * @anchor WinyunqArchitecture
+ *
+ * @section architecture_scope 保持原有分层
+ *
+ * 本页记录原有分层及新增光学路径；目标编译通过不表示真实传感器已调试。
+ * - `src/`：鼠标应用、板级配置和传感器接入。
+ * - `src/include/`：应用接口；`Configure.h` 保存编译期名称、GPIO 和功能开关。
+ * - `src/Profile/`：BLE HID、运行参数、电池和 OTA 服务。
+ * - `libs/`：WCH HAL、外设驱动、BLE 库、启动文件及链接脚本。
+ *   传感器替换不要求重写这些库，也不改变上述目录。
+ *
+ * @section architecture_flow 主循环与上报链路
+ *
+ * main() 设置时钟，按编译开关初始化 BLE/HAL、HID 服务和应用任务，
+ * 再调用 MouseInit()，最后进入 Main_Circulation()。
+ * 启用 `UsingBLE` 时，主循环持续调用 `TMOS_SystemProcess()`；
+ * 否则直接调用 MouseEvent()。
+ *
+ * BLE 路径如下：
+ * @code{.text}
+ * HID 通知启用
+ *   -> hidEmuRptCB(): 安排首次 START_REPORT_EVT
+ *   -> HidEmu_ProcessEvent(): MouseEvent()
+ *   -> 按键状态 + 传感器位移 -> MouseData.buffer[4]
+ *   -> 数据变化时 BLEHIDReport() -> HID 服务
+ *   -> tmos_start_task(): 安排下一次 START_REPORT_EVT
+ * @endcode
+ *
+ * MOT/按键 GPIO 中断只清标志并用 `tmos_set_event()` 提交即时上报事件，SPI 在中断返回后处理。
+ * 空闲维护周期为 160 tick（100 ms）；MOT 有效或有待发余量时使用 1 tick，
+ * 发送拥塞按 `MouseConfigure.details.report + 7` 个 tick 重试。
+ * 仓库 CH59x BLE 头文件将一个 tick 定义为 625 us，不能直接当作毫秒。
+ * 上报仍为四字节：按键、X 位移、Y 位移、滚轮。
+ * MouseEvent() 比较按键变化与 X/Y 位移，维护空闲计数，并在处理后清空本帧数据。
+ *
+ * @section architecture_sensor 传感器接入边界
+ *
+ * MouseInit() 读取原运行配置、初始化按键和所选传感器，然后初始化 LED。
+ * 此分支默认选择 PAW3805EK；UsingPAW3805EK = 0 保留原霍尔路径。
+ * `WinyunqMouseHallDriver.c` 负责双沿霍尔中断计数和相关位移处理；
+ * `WinyunqMouse.c` 负责把按键、位移、空闲策略与 HID 上报连接起来。
+ * 光学路径使用 PAW3805EK_ReadMotion()；旧霍尔路径在 `UsingUSB` 分支
+ * 调用 MoveByHallSpeedHalf()，否则调用 MoveBySpeedDelay()。
+ *
+ * @subsection architecture_sensor_next PAW3805EK 的最小接入
+ *
+ * PAW3805EK.c 在现有 src/ 内提供三线 GPIO SPI 和 TMOS 初始化状态机。
+ * MouseInit() 启动探测，MouseEvent() 读取一组位移并保持原四字节 HID 上报。
+ * 原任务快速排空正常余量，拥塞时限制队列长度；断连/通知关闭清除旧数据。
+ * GoSleep() 的光学分支使用芯片掉电命令，不再操作旧霍尔供电 GPIO。
+ * 电源设计、物理接线和真实总线时序仍需上板核实。
+ * @see @ref PAW3805EKIntegration
+ *
+ * @section architecture_config 参数、指示灯、电池与 OTA
+ *
+ * - 编译期配置：`src/include/Configure.h` 中的 GPIO、设备名和功能开关。
+ * - 运行期配置：`MouseConfigure` 保持原八字节布局。MouseInit() 从 EEPROM
+ *   地址 0 读取参数，使用末字节标志检测首次初始化；ConfigureMouse()
+ *   接收配置、应用许可位掩码并写回 EEPROM。
+ * - LED：InitLED() 注册/安排 TMOS 事件；FindConnectPower() 表示等待连接，
+ *   DefaultLED() 恢复用户选择的状态。
+ * - 电池：`WinyunqBatteryService.c` 保留原 ADC 采样、电量换算和 GATT 通知。
+ *   这些旧硬件参数不代表新传感器或新电源板已经验证。
+ * - 休眠：GoSleep() 按 `UsingSleep` 开关处理；现有默认配置未启用该开关。
+ * - OTA：保留原构建选择；makefile 的 UsingOTA 变量默认选择 OTA 链接脚本，
+ *   不等同于 C 源码中的预处理宏。默认入口 0x1000，烧录需匹配既有引导布局。
+ *   src/Profile/OTA.c 与 libs/OTA/ 不作功能重构。
+ *
+ * @section architecture_build 构建与验证边界
+ *
+ * 原构建入口为根目录 `makefile`。先配置 `ToolPath` 为兼容 WCH RISC-V
+ * 工具链的 `bin` 路径，再使用 `make`（或 `make -jN`）；`make release`
+ * 使用发布优化，`make clean` 清理中间目录。默认目标为 `BoardVersion = CH59x`，
+ * 目标固件名为 `Winyunq.hex`；不得据此推断手头开发板的具体封装型号。
+ *
+ * @note makefile 保留原 Windows 默认工具路径，同时允许命令行覆盖 PREFIX。
+ * 已修正 CH59x/OTA 头文件、汇编和静态库的大小写，并读取 .d 头文件依赖，
+ * 使 GUI 替换配置后能够重新编译。WCH 库内容和 CPU 目标不作无关改动。
+ * 普通主机 GCC 不能代替目标 WCH 工具链。
+ *
+ * 生成文档的命令为 `doxygen .Doxyfile`。现有配置递归读取 `src/`，
+ * 包含 `*.dox`，输出到 `bin/`；不需要把第三方 `libs/` 加入文档输入。
+ * 主机测试、静态检查、目标固件编译和真实硬件验证是不同阶段，
+ * 必须分别记录结果；未连接实际芯片时不能宣称通信、BLE 手感或功耗验证通过。
+ */

@@ -30,6 +30,13 @@ tmosTaskID ConnectPower;
  *  @retval         【返回值分段则必选】值或范围      说明
  * 
  */
+#ifdef WINYUNQ_NO_LED
+uint16 DefaultLED( uint8 task_id, uint16 events ){ (void)task_id; (void)events; return 0; }
+uint16 WaitConnect( uint8 task_id, uint16 events ){ (void)task_id; (void)events; return 0; }
+void FindConnectPower(){}
+void LockLED(uint32 time){ (void)time; }
+void InitLED(){}
+#else
 uint16 DefaultLED( uint8 task_id, uint16 events ){
   noConnect&=~LEDLock;
   if(MouseConfigure.details.LEDOn)OpenLED();//高电压点亮
@@ -48,6 +55,13 @@ uint16 DefaultLED( uint8 task_id, uint16 events ){
  * 
  */
 uint16 WaitConnect( uint8 task_id, uint16 events ){
+#if UsingPAW3805EK
+  /* 光学鼠标由 TMOS 保留睡眠管理功耗；LED 关闭时不保留闪烁定时器。 */
+  if (!MouseConfigure.details.LEDOn) {
+    if (!(noConnect & LEDLock)) CloseLED();
+    return 0;
+  }
+#endif
   if(noConnect){
     if(!(noConnect&LEDLock)){
       #ifdef LEDPWMChannel
@@ -55,7 +69,9 @@ uint16 WaitConnect( uint8 task_id, uint16 events ){
         GPIOA_InverseBits(LEDIndicator);
       #endif
     }
+#if !UsingPAW3805EK
     SearchSleepTime++;if(SearchSleepTime*517>WinyunqMouseSleepTime)GoSleep();//搜索时间过长
+#endif
   tmos_start_task( ConnectPower,LEDEvent,WaitConnectIntervalLED);
   }//LED闪烁
   else {DefaultLED(0,0);
@@ -102,3 +118,5 @@ void InitLED(){
   LockLED(Second(3));//信号引脚默认为高,之后允许修改
   ConnectPower=TMOS_ProcessEventRegister( WaitConnect );
 }
+
+#endif /* WINYUNQ_NO_LED */

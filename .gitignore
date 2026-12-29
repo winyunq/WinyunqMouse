@@ -1,5 +1,13 @@
 *
-!libs/*
-!src/*
+!libs/
+!libs/**
+!src/
+!src/**
+!config/
+!config/**
+!docs/
+!docs/**
 !.Doxyfile
+!.gitignore
+!README.md
 !makefile

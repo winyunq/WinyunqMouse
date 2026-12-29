@@ -1,0 +1,826 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.4"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>云指鼠标: src/Profile/OTA.c 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">云指鼠标
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.4 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search",'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_faf348fa7d8e9c306e22647c38530714.html">Profile</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#define-members">宏定义</a> &#124;
+<a href="#typedef-members">类型定义</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">OTA.c 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;CONFIG.h&quot;</code><br />
+<code>#include &quot;HAL.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="_o_t_a_8h_source.html">OTA.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+宏定义</h2></td></tr>
+<tr class="memitem:aa3dc16c5b26bd1d177cded511a9c8e0c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#aa3dc16c5b26bd1d177cded511a9c8e0c">SBP_PERIODIC_EVT_PERIOD</a>&#160;&#160;&#160;1000</td></tr>
+<tr class="separator:aa3dc16c5b26bd1d177cded511a9c8e0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf5f6bcd3fcaeb6148476be7ea0efa67"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#acf5f6bcd3fcaeb6148476be7ea0efa67">DEFAULT_ADVERTISING_INTERVAL</a>&#160;&#160;&#160;160</td></tr>
+<tr class="separator:acf5f6bcd3fcaeb6148476be7ea0efa67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38be789c3aaf3b34fc6a5a0a9b2f96a0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a38be789c3aaf3b34fc6a5a0a9b2f96a0">DEFAULT_DISCOVERABLE_MODE</a>&#160;&#160;&#160;GAP_ADTYPE_FLAGS_GENERAL</td></tr>
+<tr class="separator:a38be789c3aaf3b34fc6a5a0a9b2f96a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ac97c4fab20172aa100def2d9dfc60c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a0ac97c4fab20172aa100def2d9dfc60c">DEFAULT_DESIRED_MIN_CONN_INTERVAL</a>&#160;&#160;&#160;6</td></tr>
+<tr class="separator:a0ac97c4fab20172aa100def2d9dfc60c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a0eb10434e8efae41961611a5ffaafc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a7a0eb10434e8efae41961611a5ffaafc">DEFAULT_DESIRED_MAX_CONN_INTERVAL</a>&#160;&#160;&#160;12</td></tr>
+<tr class="separator:a7a0eb10434e8efae41961611a5ffaafc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f856b86f2244ad972b775a7fefddcb7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a5f856b86f2244ad972b775a7fefddcb7">DEFAULT_DESIRED_SLAVE_LATENCY</a>&#160;&#160;&#160;0</td></tr>
+<tr class="separator:a5f856b86f2244ad972b775a7fefddcb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f9af1186ac2bef83384b81fb29cda68"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a3f9af1186ac2bef83384b81fb29cda68">DEFAULT_DESIRED_CONN_TIMEOUT</a>&#160;&#160;&#160;1000</td></tr>
+<tr class="separator:a3f9af1186ac2bef83384b81fb29cda68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bfdd82c09afe61bba762a24aa7e834b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a5bfdd82c09afe61bba762a24aa7e834b">DEFAULT_ENABLE_UPDATE_REQUEST</a>&#160;&#160;&#160;TRUE</td></tr>
+<tr class="separator:a5bfdd82c09afe61bba762a24aa7e834b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2315bf74792db9d471649b43f8485f7a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a2315bf74792db9d471649b43f8485f7a">DEFAULT_CONN_PAUSE_PERIPHERAL</a>&#160;&#160;&#160;6</td></tr>
+<tr class="separator:a2315bf74792db9d471649b43f8485f7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1665892373cbae8135f66d60fb839b1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#af1665892373cbae8135f66d60fb839b1">WCH_COMPANY_ID</a>&#160;&#160;&#160;0x07D7</td></tr>
+<tr class="separator:af1665892373cbae8135f66d60fb839b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4957cb1be5c3ce6d4d11f836676c2b2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#ad4957cb1be5c3ce6d4d11f836676c2b2">INVALID_CONNHANDLE</a>&#160;&#160;&#160;0xFFFF</td></tr>
+<tr class="separator:ad4957cb1be5c3ce6d4d11f836676c2b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa0f78ed174d212fb0e4d4a903dcf4e2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#aaa0f78ed174d212fb0e4d4a903dcf4e2">B_ADDR_STR_LEN</a>&#160;&#160;&#160;15</td></tr>
+<tr class="separator:aaa0f78ed174d212fb0e4d4a903dcf4e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:a6c9f32d0d3cbdc691fa49c1468140186"><td class="memItemLeft" align="right" valign="top">typedef int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a6c9f32d0d3cbdc691fa49c1468140186">pImageTaskFn</a>) (void)</td></tr>
+<tr class="separator:a6c9f32d0d3cbdc691fa49c1468140186"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a9944e66b35fb100a755d92560f98e055"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a9944e66b35fb100a755d92560f98e055">ReadImageFlag</a> (void)</td></tr>
+<tr class="separator:a9944e66b35fb100a755d92560f98e055"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3d6a21dbe44d26a1722dca690fb5d6b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#ac3d6a21dbe44d26a1722dca690fb5d6b">OTA_IAPReadDataComplete</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> index)</td></tr>
+<tr class="separator:ac3d6a21dbe44d26a1722dca690fb5d6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6dc94cda196d7da27292d8ba1aab20c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a6dc94cda196d7da27292d8ba1aab20c1">OTA_IAPWriteData</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> index, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> *p_data, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> w_len)</td></tr>
+<tr class="memdesc:a6dc94cda196d7da27292d8ba1aab20c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">OTA 通道数据接收写入 <br  />
+  <a href="_o_t_a_8c.html#a6dc94cda196d7da27292d8ba1aab20c1">更多...</a><br /></td></tr>
+<tr class="separator:a6dc94cda196d7da27292d8ba1aab20c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25be28f8ef6a22bca33a566afe904bfd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a25be28f8ef6a22bca33a566afe904bfd">Rec_OTA_IAP_DataDeal</a> (void)</td></tr>
+<tr class="separator:a25be28f8ef6a22bca33a566afe904bfd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c105db0f2a5e5a93fae11c370df9bca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a5c105db0f2a5e5a93fae11c370df9bca">OTA_IAP_SendCMDDealSta</a> (<a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> deal_status)</td></tr>
+<tr class="separator:a5c105db0f2a5e5a93fae11c370df9bca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae61131f5600b7b974fa28a72f90f5a14"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#ae61131f5600b7b974fa28a72f90f5a14">PeripheralParamUpdate</a> (<a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a> connInterval, <a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a> connSlaveLatency, <a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a> connTimeout)</td></tr>
+<tr class="separator:ae61131f5600b7b974fa28a72f90f5a14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af626512ce75fb0f034a18646e3a75ea9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#af626512ce75fb0f034a18646e3a75ea9">OTAPeripheralInit</a> ()</td></tr>
+<tr class="separator:af626512ce75fb0f034a18646e3a75ea9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3cabdecb97ad5ac0441766176d927c41"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a3cabdecb97ad5ac0441766176d927c41">Peripheral_ProcessEvent</a> (<a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> task_id, <a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a> events)</td></tr>
+<tr class="separator:a3cabdecb97ad5ac0441766176d927c41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ff42937085f09c0af12fb4c88ed57de"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a9ff42937085f09c0af12fb4c88ed57de">OTA_IAP_SendData</a> (<a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> *p_send_data, <a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> send_len)</td></tr>
+<tr class="separator:a9ff42937085f09c0af12fb4c88ed57de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e09d0231cae95cf5d8ab23a5d88f39c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a8e09d0231cae95cf5d8ab23a5d88f39c">OTA_IAP_CMDErrDeal</a> (void)</td></tr>
+<tr class="separator:a8e09d0231cae95cf5d8ab23a5d88f39c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9721258c3fef735a4d99dcf1177bd08"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#af9721258c3fef735a4d99dcf1177bd08">SwitchImageFlag</a> (<a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> new_flag)</td></tr>
+<tr class="separator:af9721258c3fef735a4d99dcf1177bd08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfb7e455b7d5a0f35930456aa4f3eab1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#adfb7e455b7d5a0f35930456aa4f3eab1">DisableAllIRQ</a> (void)</td></tr>
+<tr class="separator:adfb7e455b7d5a0f35930456aa4f3eab1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:a972ddb5cb636614a401cfd5c19ccd5c7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a972ddb5cb636614a401cfd5c19ccd5c7">CurrImageFlag</a> = 0xff</td></tr>
+<tr class="separator:a972ddb5cb636614a401cfd5c19ccd5c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0397adc661f1116f031f23d5fcb73e8d"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a0397adc661f1116f031f23d5fcb73e8d">Address</a> = 0xFFFFFFFF</td></tr>
+<tr class="separator:a0397adc661f1116f031f23d5fcb73e8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4f87a78bb77d9dc64951c8e0e0d7494"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#ae4f87a78bb77d9dc64951c8e0e0d7494">Image_Flag</a> = (<a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>)&amp;<a class="el" href="_o_t_a_8c.html#a0397adc661f1116f031f23d5fcb73e8d">Address</a></td></tr>
+<tr class="separator:ae4f87a78bb77d9dc64951c8e0e0d7494"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef0c6dbfeb03fd04ecde8cb0366ff123"><td class="memItemLeft" align="right" valign="top"><a class="el" href="union_o_t_a___i_a_p___c_m_d__t.html">OTA_IAP_CMD_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#aef0c6dbfeb03fd04ecde8cb0366ff123">iap_rec_data</a></td></tr>
+<tr class="separator:aef0c6dbfeb03fd04ecde8cb0366ff123"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a826081179afd9f1b69bd0545cd6769d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a826081179afd9f1b69bd0545cd6769d7">OpParaDataLen</a> = 0</td></tr>
+<tr class="separator:a826081179afd9f1b69bd0545cd6769d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46be7d0ad6b40d41d1b83c01f1497ba4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a46be7d0ad6b40d41d1b83c01f1497ba4">OpAdd</a> = 0</td></tr>
+<tr class="separator:a46be7d0ad6b40d41d1b83c01f1497ba4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40cb6a0c5dd094cfdac3e89790e5efac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a40cb6a0c5dd094cfdac3e89790e5efac">block_buf</a> [16]</td></tr>
+<tr class="separator:a40cb6a0c5dd094cfdac3e89790e5efac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6fa07fc6e261f3a44a490f96e25adce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_o_t_a_8c.html#a6c9f32d0d3cbdc691fa49c1468140186">pImageTaskFn</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#aa6fa07fc6e261f3a44a490f96e25adce">user_image_tasks</a></td></tr>
+<tr class="separator:aa6fa07fc6e261f3a44a490f96e25adce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a203058ea74454b671da724dd21108925"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a203058ea74454b671da724dd21108925">EraseAdd</a> = 0</td></tr>
+<tr class="separator:a203058ea74454b671da724dd21108925"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad01666c54bfcf36825f69b03b1f7ac17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#ad01666c54bfcf36825f69b03b1f7ac17">EraseBlockNum</a> = 0</td></tr>
+<tr class="separator:ad01666c54bfcf36825f69b03b1f7ac17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a984518a8ad0aa2ad1531568c1d252002"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a984518a8ad0aa2ad1531568c1d252002">EraseBlockCnt</a> = 0</td></tr>
+<tr class="separator:a984518a8ad0aa2ad1531568c1d252002"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c28ac69be861b4b73e2269ef068a003"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a5c28ac69be861b4b73e2269ef068a003">VerifyStatus</a> = 0</td></tr>
+<tr class="separator:a5c28ac69be861b4b73e2269ef068a003"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4869bf9c9fe19113ebf1c2799d40aa4e"><td class="memItemLeft" align="right" valign="top">gapRolesParamUpdateCB_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_o_t_a_8c.html#a4869bf9c9fe19113ebf1c2799d40aa4e">PeripheralParamUpdate_t</a> = NULL</td></tr>
+<tr class="separator:a4869bf9c9fe19113ebf1c2799d40aa4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">宏定义说明</h2>
+<a id="aaa0f78ed174d212fb0e4d4a903dcf4e2" name="aaa0f78ed174d212fb0e4d4a903dcf4e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa0f78ed174d212fb0e4d4a903dcf4e2">&#9670;&nbsp;</a></span>B_ADDR_STR_LEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define B_ADDR_STR_LEN&#160;&#160;&#160;15</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acf5f6bcd3fcaeb6148476be7ea0efa67" name="acf5f6bcd3fcaeb6148476be7ea0efa67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf5f6bcd3fcaeb6148476be7ea0efa67">&#9670;&nbsp;</a></span>DEFAULT_ADVERTISING_INTERVAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_ADVERTISING_INTERVAL&#160;&#160;&#160;160</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2315bf74792db9d471649b43f8485f7a" name="a2315bf74792db9d471649b43f8485f7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2315bf74792db9d471649b43f8485f7a">&#9670;&nbsp;</a></span>DEFAULT_CONN_PAUSE_PERIPHERAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_CONN_PAUSE_PERIPHERAL&#160;&#160;&#160;6</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3f9af1186ac2bef83384b81fb29cda68" name="a3f9af1186ac2bef83384b81fb29cda68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f9af1186ac2bef83384b81fb29cda68">&#9670;&nbsp;</a></span>DEFAULT_DESIRED_CONN_TIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_DESIRED_CONN_TIMEOUT&#160;&#160;&#160;1000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7a0eb10434e8efae41961611a5ffaafc" name="a7a0eb10434e8efae41961611a5ffaafc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a0eb10434e8efae41961611a5ffaafc">&#9670;&nbsp;</a></span>DEFAULT_DESIRED_MAX_CONN_INTERVAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_DESIRED_MAX_CONN_INTERVAL&#160;&#160;&#160;12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0ac97c4fab20172aa100def2d9dfc60c" name="a0ac97c4fab20172aa100def2d9dfc60c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ac97c4fab20172aa100def2d9dfc60c">&#9670;&nbsp;</a></span>DEFAULT_DESIRED_MIN_CONN_INTERVAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_DESIRED_MIN_CONN_INTERVAL&#160;&#160;&#160;6</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5f856b86f2244ad972b775a7fefddcb7" name="a5f856b86f2244ad972b775a7fefddcb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f856b86f2244ad972b775a7fefddcb7">&#9670;&nbsp;</a></span>DEFAULT_DESIRED_SLAVE_LATENCY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_DESIRED_SLAVE_LATENCY&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a38be789c3aaf3b34fc6a5a0a9b2f96a0" name="a38be789c3aaf3b34fc6a5a0a9b2f96a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38be789c3aaf3b34fc6a5a0a9b2f96a0">&#9670;&nbsp;</a></span>DEFAULT_DISCOVERABLE_MODE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_DISCOVERABLE_MODE&#160;&#160;&#160;GAP_ADTYPE_FLAGS_GENERAL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5bfdd82c09afe61bba762a24aa7e834b" name="a5bfdd82c09afe61bba762a24aa7e834b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bfdd82c09afe61bba762a24aa7e834b">&#9670;&nbsp;</a></span>DEFAULT_ENABLE_UPDATE_REQUEST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_ENABLE_UPDATE_REQUEST&#160;&#160;&#160;TRUE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad4957cb1be5c3ce6d4d11f836676c2b2" name="ad4957cb1be5c3ce6d4d11f836676c2b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4957cb1be5c3ce6d4d11f836676c2b2">&#9670;&nbsp;</a></span>INVALID_CONNHANDLE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INVALID_CONNHANDLE&#160;&#160;&#160;0xFFFF</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa3dc16c5b26bd1d177cded511a9c8e0c" name="aa3dc16c5b26bd1d177cded511a9c8e0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3dc16c5b26bd1d177cded511a9c8e0c">&#9670;&nbsp;</a></span>SBP_PERIODIC_EVT_PERIOD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SBP_PERIODIC_EVT_PERIOD&#160;&#160;&#160;1000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af1665892373cbae8135f66d60fb839b1" name="af1665892373cbae8135f66d60fb839b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1665892373cbae8135f66d60fb839b1">&#9670;&nbsp;</a></span>WCH_COMPANY_ID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WCH_COMPANY_ID&#160;&#160;&#160;0x07D7</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">类型定义说明</h2>
+<a id="a6c9f32d0d3cbdc691fa49c1468140186" name="a6c9f32d0d3cbdc691fa49c1468140186"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c9f32d0d3cbdc691fa49c1468140186">&#9670;&nbsp;</a></span>pImageTaskFn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef int(* pImageTaskFn) (void)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="adfb7e455b7d5a0f35930456aa4f3eab1" name="adfb7e455b7d5a0f35930456aa4f3eab1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfb7e455b7d5a0f35930456aa4f3eab1">&#9670;&nbsp;</a></span>DisableAllIRQ()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DisableAllIRQ </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8e09d0231cae95cf5d8ab23a5d88f39c" name="a8e09d0231cae95cf5d8ab23a5d88f39c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e09d0231cae95cf5d8ab23a5d88f39c">&#9670;&nbsp;</a></span>OTA_IAP_CMDErrDeal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OTA_IAP_CMDErrDeal </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5c105db0f2a5e5a93fae11c370df9bca" name="a5c105db0f2a5e5a93fae11c370df9bca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c105db0f2a5e5a93fae11c370df9bca">&#9670;&nbsp;</a></span>OTA_IAP_SendCMDDealSta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OTA_IAP_SendCMDDealSta </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>deal_status</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9ff42937085f09c0af12fb4c88ed57de" name="a9ff42937085f09c0af12fb4c88ed57de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ff42937085f09c0af12fb4c88ed57de">&#9670;&nbsp;</a></span>OTA_IAP_SendData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OTA_IAP_SendData </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> *&#160;</td>
+          <td class="paramname"><em>p_send_data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>send_len</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac3d6a21dbe44d26a1722dca690fb5d6b" name="ac3d6a21dbe44d26a1722dca690fb5d6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3d6a21dbe44d26a1722dca690fb5d6b">&#9670;&nbsp;</a></span>OTA_IAPReadDataComplete()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OTA_IAPReadDataComplete </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6dc94cda196d7da27292d8ba1aab20c1" name="a6dc94cda196d7da27292d8ba1aab20c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dc94cda196d7da27292d8ba1aab20c1">&#9670;&nbsp;</a></span>OTA_IAPWriteData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OTA_IAPWriteData </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> *&#160;</td>
+          <td class="paramname"><em>p_data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>w_len</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>OTA 通道数据接收写入 <br  />
+ </p>
+<p >OTA 蓝牙GATT通信接收到了数据，将其写入连续地址</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">参数名称:【index】</td><td>数据类型:uint8 OTA 通道序号 </td></tr>
+    <tr><td class="paramname">参数名称:【p_data】</td><td>数据类型:uint8 蓝牙接收到的数据地址 </td></tr>
+    <tr><td class="paramname">参数名称:【w_len】</td><td>数据类型:uint8 蓝牙接收到的数据长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<p >将OTA 蓝牙GATT接收到的数据复制到指定地址保存</p>
+<p >根据当前状态决定如何处理这一组数据</p>
+
+</div>
+</div>
+<a id="af626512ce75fb0f034a18646e3a75ea9" name="af626512ce75fb0f034a18646e3a75ea9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af626512ce75fb0f034a18646e3a75ea9">&#9670;&nbsp;</a></span>OTAPeripheralInit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void OTAPeripheralInit </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3cabdecb97ad5ac0441766176d927c41" name="a3cabdecb97ad5ac0441766176d927c41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cabdecb97ad5ac0441766176d927c41">&#9670;&nbsp;</a></span>Peripheral_ProcessEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a> Peripheral_ProcessEvent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>task_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a>&#160;</td>
+          <td class="paramname"><em>events</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae61131f5600b7b974fa28a72f90f5a14" name="ae61131f5600b7b974fa28a72f90f5a14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae61131f5600b7b974fa28a72f90f5a14">&#9670;&nbsp;</a></span>PeripheralParamUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PeripheralParamUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a>&#160;</td>
+          <td class="paramname"><em>connInterval</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a>&#160;</td>
+          <td class="paramname"><em>connSlaveLatency</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a273cf69d639a59973b6019625df33e30">uint16_t</a>&#160;</td>
+          <td class="paramname"><em>connTimeout</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9944e66b35fb100a755d92560f98e055" name="a9944e66b35fb100a755d92560f98e055"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9944e66b35fb100a755d92560f98e055">&#9670;&nbsp;</a></span>ReadImageFlag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ReadImageFlag </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a25be28f8ef6a22bca33a566afe904bfd" name="a25be28f8ef6a22bca33a566afe904bfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25be28f8ef6a22bca33a566afe904bfd">&#9670;&nbsp;</a></span>Rec_OTA_IAP_DataDeal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Rec_OTA_IAP_DataDeal </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af9721258c3fef735a4d99dcf1177bd08" name="af9721258c3fef735a4d99dcf1177bd08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9721258c3fef735a4d99dcf1177bd08">&#9670;&nbsp;</a></span>SwitchImageFlag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SwitchImageFlag </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>new_flag</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="a0397adc661f1116f031f23d5fcb73e8d" name="a0397adc661f1116f031f23d5fcb73e8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0397adc661f1116f031f23d5fcb73e8d">&#9670;&nbsp;</a></span>Address</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a> Address = 0xFFFFFFFF</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a40cb6a0c5dd094cfdac3e89790e5efac" name="a40cb6a0c5dd094cfdac3e89790e5efac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40cb6a0c5dd094cfdac3e89790e5efac">&#9670;&nbsp;</a></span>block_buf</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> block_buf[16]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a972ddb5cb636614a401cfd5c19ccd5c7" name="a972ddb5cb636614a401cfd5c19ccd5c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a972ddb5cb636614a401cfd5c19ccd5c7">&#9670;&nbsp;</a></span>CurrImageFlag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> CurrImageFlag = 0xff</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a203058ea74454b671da724dd21108925" name="a203058ea74454b671da724dd21108925"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a203058ea74454b671da724dd21108925">&#9670;&nbsp;</a></span>EraseAdd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a> EraseAdd = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a984518a8ad0aa2ad1531568c1d252002" name="a984518a8ad0aa2ad1531568c1d252002"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a984518a8ad0aa2ad1531568c1d252002">&#9670;&nbsp;</a></span>EraseBlockCnt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a> EraseBlockCnt = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad01666c54bfcf36825f69b03b1f7ac17" name="ad01666c54bfcf36825f69b03b1f7ac17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad01666c54bfcf36825f69b03b1f7ac17">&#9670;&nbsp;</a></span>EraseBlockNum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a> EraseBlockNum = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aef0c6dbfeb03fd04ecde8cb0366ff123" name="aef0c6dbfeb03fd04ecde8cb0366ff123"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef0c6dbfeb03fd04ecde8cb0366ff123">&#9670;&nbsp;</a></span>iap_rec_data</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="union_o_t_a___i_a_p___c_m_d__t.html">OTA_IAP_CMD_t</a> iap_rec_data</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae4f87a78bb77d9dc64951c8e0e0d7494" name="ae4f87a78bb77d9dc64951c8e0e0d7494"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4f87a78bb77d9dc64951c8e0e0d7494">&#9670;&nbsp;</a></span>Image_Flag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a> Image_Flag = (<a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a>)&amp;<a class="el" href="_o_t_a_8c.html#a0397adc661f1116f031f23d5fcb73e8d">Address</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a46be7d0ad6b40d41d1b83c01f1497ba4" name="a46be7d0ad6b40d41d1b83c01f1497ba4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46be7d0ad6b40d41d1b83c01f1497ba4">&#9670;&nbsp;</a></span>OpAdd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a> OpAdd = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a826081179afd9f1b69bd0545cd6769d7" name="a826081179afd9f1b69bd0545cd6769d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a826081179afd9f1b69bd0545cd6769d7">&#9670;&nbsp;</a></span>OpParaDataLen</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a06896e8c53f721507066c079052171f8">uint32_t</a> OpParaDataLen = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4869bf9c9fe19113ebf1c2799d40aa4e" name="a4869bf9c9fe19113ebf1c2799d40aa4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4869bf9c9fe19113ebf1c2799d40aa4e">&#9670;&nbsp;</a></span>PeripheralParamUpdate_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gapRolesParamUpdateCB_t PeripheralParamUpdate_t = NULL</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa6fa07fc6e261f3a44a490f96e25adce" name="aa6fa07fc6e261f3a44a490f96e25adce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6fa07fc6e261f3a44a490f96e25adce">&#9670;&nbsp;</a></span>user_image_tasks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_o_t_a_8c.html#a6c9f32d0d3cbdc691fa49c1468140186">pImageTaskFn</a> user_image_tasks</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5c28ac69be861b4b73e2269ef068a003" name="a5c28ac69be861b4b73e2269ef068a003"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c28ac69be861b4b73e2269ef068a003">&#9670;&nbsp;</a></span>VerifyStatus</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a> VerifyStatus = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+</small></address>
+</body>
+</html>

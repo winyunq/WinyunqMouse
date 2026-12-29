@@ -1,0 +1,751 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.4"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>云指鼠标: src/Profile/hiddev.c 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">云指鼠标
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.4 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search",'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_faf348fa7d8e9c306e22647c38530714.html">Profile</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#define-members">宏定义</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">hiddev.c 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;CONFIG.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="_winyunq_battery_service_8h_source.html">WinyunqBatteryService.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="scanparamservice_8h_source.html">scanparamservice.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="devinfoservice_8h_source.html">devinfoservice.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="hidmouse_8h_source.html">hidmouse.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="hiddev_8h_source.html">hiddev.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_winyunq_configure_8h_source.html">WinyunqConfigure.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+宏定义</h2></td></tr>
+<tr class="memitem:af93c8090a1657e98fc773da3d0a99140"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#af93c8090a1657e98fc773da3d0a99140">DEFAULT_BATT_PERIOD</a>&#160;&#160;&#160;15000</td></tr>
+<tr class="separator:af93c8090a1657e98fc773da3d0a99140"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96fe64f34e8f62125a117083a475bf5d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a96fe64f34e8f62125a117083a475bf5d">DEFAULT_SCAN_PARAM_NOTIFY_TEST</a>&#160;&#160;&#160;TRUE</td></tr>
+<tr class="separator:a96fe64f34e8f62125a117083a475bf5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0665b58fd4d574db4e81267fe53f42d2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a0665b58fd4d574db4e81267fe53f42d2">HID_INITIAL_ADV_INT_MIN</a>&#160;&#160;&#160;48</td></tr>
+<tr class="separator:a0665b58fd4d574db4e81267fe53f42d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a243e5f6268be87e7243c0e596a4e5819"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a243e5f6268be87e7243c0e596a4e5819">HID_INITIAL_ADV_INT_MAX</a>&#160;&#160;&#160;80</td></tr>
+<tr class="separator:a243e5f6268be87e7243c0e596a4e5819"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aecf67acbee64fe8ac8747722ccdd6306"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#aecf67acbee64fe8ac8747722ccdd6306">HID_HIGH_ADV_INT_MIN</a>&#160;&#160;&#160;32</td></tr>
+<tr class="separator:aecf67acbee64fe8ac8747722ccdd6306"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2798b5ab528bf9edde8241fb8ad63b7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#ae2798b5ab528bf9edde8241fb8ad63b7">HID_HIGH_ADV_INT_MAX</a>&#160;&#160;&#160;48</td></tr>
+<tr class="separator:ae2798b5ab528bf9edde8241fb8ad63b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b64733851e4ec0f5f05f5d2e64210e6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a2b64733851e4ec0f5f05f5d2e64210e6">HID_LOW_ADV_INT_MIN</a>&#160;&#160;&#160;160</td></tr>
+<tr class="separator:a2b64733851e4ec0f5f05f5d2e64210e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a275e2de690b9cb37b8c1b49daa37c815"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a275e2de690b9cb37b8c1b49daa37c815">HID_LOW_ADV_INT_MAX</a>&#160;&#160;&#160;160</td></tr>
+<tr class="separator:a275e2de690b9cb37b8c1b49daa37c815"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0fe8b5934d8727c245a605215a83085"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#ad0fe8b5934d8727c245a605215a83085">HID_INITIAL_ADV_TIMEOUT</a>&#160;&#160;&#160;60</td></tr>
+<tr class="separator:ad0fe8b5934d8727c245a605215a83085"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23168a4eb5b04ed6be67b69e7d130aff"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a23168a4eb5b04ed6be67b69e7d130aff">HID_HIGH_ADV_TIMEOUT</a>&#160;&#160;&#160;5</td></tr>
+<tr class="separator:a23168a4eb5b04ed6be67b69e7d130aff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cae3770604ebc157b4c847652e2c0a5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a4cae3770604ebc157b4c847652e2c0a5">HID_LOW_ADV_TIMEOUT</a>&#160;&#160;&#160;0</td></tr>
+<tr class="separator:a4cae3770604ebc157b4c847652e2c0a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64af70813ad84d05fc84e202f08f768c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a64af70813ad84d05fc84e202f08f768c">START_DEVICE_EVT</a>&#160;&#160;&#160;0x0001</td></tr>
+<tr class="separator:a64af70813ad84d05fc84e202f08f768c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad366ae5aa6d2f3aa9986268b10a0b33f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#ad366ae5aa6d2f3aa9986268b10a0b33f">BATT_PERIODIC_EVT</a>&#160;&#160;&#160;0x0002</td></tr>
+<tr class="separator:ad366ae5aa6d2f3aa9986268b10a0b33f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a128d5284190a101feff67aa841bcaa9e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a128d5284190a101feff67aa841bcaa9e">hidDevBattPeriodicTask</a> (void)</td></tr>
+<tr class="separator:a128d5284190a101feff67aa841bcaa9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa24f2ef3dea5c3494d4aba1e25284497"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#aa24f2ef3dea5c3494d4aba1e25284497">HidDev_Init</a> ()</td></tr>
+<tr class="separator:aa24f2ef3dea5c3494d4aba1e25284497"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85e00513c0d213b1583e7902d80319aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a85e00513c0d213b1583e7902d80319aa">HidDev_ProcessEvent</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> task_id, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> events)</td></tr>
+<tr class="separator:a85e00513c0d213b1583e7902d80319aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a924a1f3fef2adef08bd2481b04212af5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a924a1f3fef2adef08bd2481b04212af5">HidDev_Register</a> (<a class="el" href="structhid_dev_cfg__t.html">hidDevCfg_t</a> *pCfg, <a class="el" href="structhid_dev_c_b__t.html">hidDevCB_t</a> *pCBs)</td></tr>
+<tr class="separator:a924a1f3fef2adef08bd2481b04212af5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87012e3e6d662f7b01f5985bf4a2eff8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a87012e3e6d662f7b01f5985bf4a2eff8">HidDev_RegisterReports</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> numReports, <a class="el" href="structhid_rpt_map__t.html">hidRptMap_t</a> *pRpt)</td></tr>
+<tr class="separator:a87012e3e6d662f7b01f5985bf4a2eff8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0350b26b1aee15e03a3517965f16d84"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#ad0350b26b1aee15e03a3517965f16d84">BLEHIDReport</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> id, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> type, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> len, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> *pData)</td></tr>
+<tr class="memdesc:ad0350b26b1aee15e03a3517965f16d84"><td class="mdescLeft">&#160;</td><td class="mdescRight">蓝牙HID数据包上报 <br  />
+  <a href="hiddev_8c.html#ad0350b26b1aee15e03a3517965f16d84">更多...</a><br /></td></tr>
+<tr class="separator:ad0350b26b1aee15e03a3517965f16d84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18e0519d3b0a5e30af4a9727e8b67083"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a18e0519d3b0a5e30af4a9727e8b67083">HidDev_Close</a> (void)</td></tr>
+<tr class="separator:a18e0519d3b0a5e30af4a9727e8b67083"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a035ab88b75b185c25580762212dbc59c"><td class="memItemLeft" align="right" valign="top">bStatus_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a035ab88b75b185c25580762212dbc59c">HidDev_SetParameter</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> param, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> len, void *pValue)</td></tr>
+<tr class="separator:a035ab88b75b185c25580762212dbc59c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae750e44d8ccde013131bf82e825ed9d9"><td class="memItemLeft" align="right" valign="top">bStatus_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#ae750e44d8ccde013131bf82e825ed9d9">HidDev_GetParameter</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> param, void *pValue)</td></tr>
+<tr class="separator:ae750e44d8ccde013131bf82e825ed9d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a907100cc8f52da99f70f79cde0edd456"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a907100cc8f52da99f70f79cde0edd456">HidDev_PasscodeRsp</a> (<a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> status, <a class="el" href="_configure_8h.html#a4b435a49c74bb91f284f075e63416cb6">uint32</a> passcode)</td></tr>
+<tr class="separator:a907100cc8f52da99f70f79cde0edd456"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ac2ef012d37bcb619e4f3e211ea5afe"><td class="memItemLeft" align="right" valign="top">bStatus_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a9ac2ef012d37bcb619e4f3e211ea5afe">HidDev_ReadAttrCB</a> (<a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> connHandle, gattAttribute_t *pAttr, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> *pValue, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> *pLen, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> offset, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> maxLen, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> method)</td></tr>
+<tr class="separator:a9ac2ef012d37bcb619e4f3e211ea5afe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fa552b1ed0b902f5386effc0decad00"><td class="memItemLeft" align="right" valign="top">bStatus_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#a2fa552b1ed0b902f5386effc0decad00">HidDev_WriteAttrCB</a> (<a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> connHandle, gattAttribute_t *pAttr, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> *pValue, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> len, <a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> offset, <a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> method)</td></tr>
+<tr class="separator:a2fa552b1ed0b902f5386effc0decad00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:adb832986bca9e839dce36b8d5f1d790a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hiddev_8c.html#adb832986bca9e839dce36b8d5f1d790a">hidDevTaskId</a></td></tr>
+<tr class="separator:adb832986bca9e839dce36b8d5f1d790a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">宏定义说明</h2>
+<a id="ad366ae5aa6d2f3aa9986268b10a0b33f" name="ad366ae5aa6d2f3aa9986268b10a0b33f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad366ae5aa6d2f3aa9986268b10a0b33f">&#9670;&nbsp;</a></span>BATT_PERIODIC_EVT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BATT_PERIODIC_EVT&#160;&#160;&#160;0x0002</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af93c8090a1657e98fc773da3d0a99140" name="af93c8090a1657e98fc773da3d0a99140"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af93c8090a1657e98fc773da3d0a99140">&#9670;&nbsp;</a></span>DEFAULT_BATT_PERIOD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_BATT_PERIOD&#160;&#160;&#160;15000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a96fe64f34e8f62125a117083a475bf5d" name="a96fe64f34e8f62125a117083a475bf5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96fe64f34e8f62125a117083a475bf5d">&#9670;&nbsp;</a></span>DEFAULT_SCAN_PARAM_NOTIFY_TEST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_SCAN_PARAM_NOTIFY_TEST&#160;&#160;&#160;TRUE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae2798b5ab528bf9edde8241fb8ad63b7" name="ae2798b5ab528bf9edde8241fb8ad63b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2798b5ab528bf9edde8241fb8ad63b7">&#9670;&nbsp;</a></span>HID_HIGH_ADV_INT_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_HIGH_ADV_INT_MAX&#160;&#160;&#160;48</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aecf67acbee64fe8ac8747722ccdd6306" name="aecf67acbee64fe8ac8747722ccdd6306"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecf67acbee64fe8ac8747722ccdd6306">&#9670;&nbsp;</a></span>HID_HIGH_ADV_INT_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_HIGH_ADV_INT_MIN&#160;&#160;&#160;32</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a23168a4eb5b04ed6be67b69e7d130aff" name="a23168a4eb5b04ed6be67b69e7d130aff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23168a4eb5b04ed6be67b69e7d130aff">&#9670;&nbsp;</a></span>HID_HIGH_ADV_TIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_HIGH_ADV_TIMEOUT&#160;&#160;&#160;5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a243e5f6268be87e7243c0e596a4e5819" name="a243e5f6268be87e7243c0e596a4e5819"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a243e5f6268be87e7243c0e596a4e5819">&#9670;&nbsp;</a></span>HID_INITIAL_ADV_INT_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_INITIAL_ADV_INT_MAX&#160;&#160;&#160;80</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0665b58fd4d574db4e81267fe53f42d2" name="a0665b58fd4d574db4e81267fe53f42d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0665b58fd4d574db4e81267fe53f42d2">&#9670;&nbsp;</a></span>HID_INITIAL_ADV_INT_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_INITIAL_ADV_INT_MIN&#160;&#160;&#160;48</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad0fe8b5934d8727c245a605215a83085" name="ad0fe8b5934d8727c245a605215a83085"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0fe8b5934d8727c245a605215a83085">&#9670;&nbsp;</a></span>HID_INITIAL_ADV_TIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_INITIAL_ADV_TIMEOUT&#160;&#160;&#160;60</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a275e2de690b9cb37b8c1b49daa37c815" name="a275e2de690b9cb37b8c1b49daa37c815"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a275e2de690b9cb37b8c1b49daa37c815">&#9670;&nbsp;</a></span>HID_LOW_ADV_INT_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_LOW_ADV_INT_MAX&#160;&#160;&#160;160</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2b64733851e4ec0f5f05f5d2e64210e6" name="a2b64733851e4ec0f5f05f5d2e64210e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b64733851e4ec0f5f05f5d2e64210e6">&#9670;&nbsp;</a></span>HID_LOW_ADV_INT_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_LOW_ADV_INT_MIN&#160;&#160;&#160;160</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4cae3770604ebc157b4c847652e2c0a5" name="a4cae3770604ebc157b4c847652e2c0a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cae3770604ebc157b4c847652e2c0a5">&#9670;&nbsp;</a></span>HID_LOW_ADV_TIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HID_LOW_ADV_TIMEOUT&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a64af70813ad84d05fc84e202f08f768c" name="a64af70813ad84d05fc84e202f08f768c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64af70813ad84d05fc84e202f08f768c">&#9670;&nbsp;</a></span>START_DEVICE_EVT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define START_DEVICE_EVT&#160;&#160;&#160;0x0001</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="ad0350b26b1aee15e03a3517965f16d84" name="ad0350b26b1aee15e03a3517965f16d84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0350b26b1aee15e03a3517965f16d84">&#9670;&nbsp;</a></span>BLEHIDReport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> BLEHIDReport </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>len</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> *&#160;</td>
+          <td class="paramname"><em>pData</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>蓝牙HID数据包上报 <br  />
+ </p>
+<p >蓝牙HID数据包上报，在本项目中，该函数用于蓝牙通道发送数据</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">参数名称:【id】</td><td>数据类型:uint8 HID上报ID </td></tr>
+    <tr><td class="paramname">参数名称:【type】</td><td>数据类型:uint8 HID上报类型 </td></tr>
+    <tr><td class="paramname">参数名称:【len】</td><td>数据类型:uint8 HID数据包上报长度，对于鼠标为4 </td></tr>
+    <tr><td class="paramname">参数名称:【pData】</td><td>数据类型:uint8 HID数据包地址</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>uint8类型 TMOS常规返回 <br  />
+ </dd></dl>
+<dl class="retval"><dt>返回值</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">0</td><td>无 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a18e0519d3b0a5e30af4a9727e8b67083" name="a18e0519d3b0a5e30af4a9727e8b67083"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18e0519d3b0a5e30af4a9727e8b67083">&#9670;&nbsp;</a></span>HidDev_Close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HidDev_Close </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae750e44d8ccde013131bf82e825ed9d9" name="ae750e44d8ccde013131bf82e825ed9d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae750e44d8ccde013131bf82e825ed9d9">&#9670;&nbsp;</a></span>HidDev_GetParameter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bStatus_t HidDev_GetParameter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>param</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>pValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa24f2ef3dea5c3494d4aba1e25284497" name="aa24f2ef3dea5c3494d4aba1e25284497"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa24f2ef3dea5c3494d4aba1e25284497">&#9670;&nbsp;</a></span>HidDev_Init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HidDev_Init </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a907100cc8f52da99f70f79cde0edd456" name="a907100cc8f52da99f70f79cde0edd456"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a907100cc8f52da99f70f79cde0edd456">&#9670;&nbsp;</a></span>HidDev_PasscodeRsp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HidDev_PasscodeRsp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>status</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a4b435a49c74bb91f284f075e63416cb6">uint32</a>&#160;</td>
+          <td class="paramname"><em>passcode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a85e00513c0d213b1583e7902d80319aa" name="a85e00513c0d213b1583e7902d80319aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85e00513c0d213b1583e7902d80319aa">&#9670;&nbsp;</a></span>HidDev_ProcessEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> HidDev_ProcessEvent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>task_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td>
+          <td class="paramname"><em>events</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9ac2ef012d37bcb619e4f3e211ea5afe" name="a9ac2ef012d37bcb619e4f3e211ea5afe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ac2ef012d37bcb619e4f3e211ea5afe">&#9670;&nbsp;</a></span>HidDev_ReadAttrCB()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bStatus_t HidDev_ReadAttrCB </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td>
+          <td class="paramname"><em>connHandle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">gattAttribute_t *&#160;</td>
+          <td class="paramname"><em>pAttr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> *&#160;</td>
+          <td class="paramname"><em>pValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a> *&#160;</td>
+          <td class="paramname"><em>pLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td>
+          <td class="paramname"><em>maxLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>method</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a924a1f3fef2adef08bd2481b04212af5" name="a924a1f3fef2adef08bd2481b04212af5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a924a1f3fef2adef08bd2481b04212af5">&#9670;&nbsp;</a></span>HidDev_Register()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HidDev_Register </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structhid_dev_cfg__t.html">hidDevCfg_t</a> *&#160;</td>
+          <td class="paramname"><em>pCfg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structhid_dev_c_b__t.html">hidDevCB_t</a> *&#160;</td>
+          <td class="paramname"><em>pCBs</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a87012e3e6d662f7b01f5985bf4a2eff8" name="a87012e3e6d662f7b01f5985bf4a2eff8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87012e3e6d662f7b01f5985bf4a2eff8">&#9670;&nbsp;</a></span>HidDev_RegisterReports()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HidDev_RegisterReports </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>numReports</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structhid_rpt_map__t.html">hidRptMap_t</a> *&#160;</td>
+          <td class="paramname"><em>pRpt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a035ab88b75b185c25580762212dbc59c" name="a035ab88b75b185c25580762212dbc59c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a035ab88b75b185c25580762212dbc59c">&#9670;&nbsp;</a></span>HidDev_SetParameter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bStatus_t HidDev_SetParameter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>param</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>len</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>pValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2fa552b1ed0b902f5386effc0decad00" name="a2fa552b1ed0b902f5386effc0decad00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fa552b1ed0b902f5386effc0decad00">&#9670;&nbsp;</a></span>HidDev_WriteAttrCB()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bStatus_t HidDev_WriteAttrCB </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td>
+          <td class="paramname"><em>connHandle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">gattAttribute_t *&#160;</td>
+          <td class="paramname"><em>pAttr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> *&#160;</td>
+          <td class="paramname"><em>pValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td>
+          <td class="paramname"><em>len</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#a05f6b0ae8f6a6e135b0e290c25fe0e4e">uint16</a>&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a>&#160;</td>
+          <td class="paramname"><em>method</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a128d5284190a101feff67aa841bcaa9e" name="a128d5284190a101feff67aa841bcaa9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a128d5284190a101feff67aa841bcaa9e">&#9670;&nbsp;</a></span>hidDevBattPeriodicTask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void hidDevBattPeriodicTask </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="adb832986bca9e839dce36b8d5f1d790a" name="adb832986bca9e839dce36b8d5f1d790a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb832986bca9e839dce36b8d5f1d790a">&#9670;&nbsp;</a></span>hidDevTaskId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_configure_8h.html#adde6aaee8457bee49c2a92621fe22b79">uint8</a> hidDevTaskId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+</small></address>
+</body>
+</html>

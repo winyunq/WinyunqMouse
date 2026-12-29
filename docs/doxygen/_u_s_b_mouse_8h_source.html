@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.4"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>云指鼠标: src/include/USBMouse.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">云指鼠标
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.4 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search",'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_b0856f6b0d80ccb263b2f415c91f9e17.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">USBMouse.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_u_s_b_mouse_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef __USBMouse_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define __USBMouse_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">extern</span> <span class="keywordtype">void</span> <a class="code hl_function" href="_u_s_b_mouse_8h.html#a310d49212f0fc158527ff3b14df21151">USBModeInit</a>();</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">extern</span> <span class="keywordtype">void</span> <a class="code hl_function" href="_u_s_b_mouse_8h.html#a1f26d1ffd9c6bfa3b64b92bdd5ebeb17">USBHIDReport</a>(<a class="code hl_typedef" href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a>* <a class="code hl_variable" href="_winyunq_mouse_8h.html#af6e345c8cec5545a8e5b7fe9a6b9f190">buffer</a>,<span class="keywordtype">int</span> size);</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="a_configure_8h_html_aba7bc1797add20fe3efdf37ced1182c5"><div class="ttname"><a href="_configure_8h.html#aba7bc1797add20fe3efdf37ced1182c5">uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdef"><b>Definition:</b> Configure.h:174</div></div>
+<div class="ttc" id="a_u_s_b_mouse_8h_html_a1f26d1ffd9c6bfa3b64b92bdd5ebeb17"><div class="ttname"><a href="_u_s_b_mouse_8h.html#a1f26d1ffd9c6bfa3b64b92bdd5ebeb17">USBHIDReport</a></div><div class="ttdeci">void USBHIDReport(uint8_t *buffer, int size)</div><div class="ttdoc">USB发送数据包</div><div class="ttdef"><b>Definition:</b> USBMouse.c:402</div></div>
+<div class="ttc" id="a_u_s_b_mouse_8h_html_a310d49212f0fc158527ff3b14df21151"><div class="ttname"><a href="_u_s_b_mouse_8h.html#a310d49212f0fc158527ff3b14df21151">USBModeInit</a></div><div class="ttdeci">void USBModeInit()</div><div class="ttdoc">USB鼠标模式初始化函数</div><div class="ttdef"><b>Definition:</b> USBMouse.c:411</div></div>
+<div class="ttc" id="a_winyunq_mouse_8h_html_af6e345c8cec5545a8e5b7fe9a6b9f190"><div class="ttname"><a href="_winyunq_mouse_8h.html#af6e345c8cec5545a8e5b7fe9a6b9f190">buffer</a></div><div class="ttdeci">uint8 buffer[4]</div><div class="ttdoc">以缓冲区形式访问</div><div class="ttdef"><b>Definition:</b> WinyunqMouse.h:38</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+</small></address>
+</body>
+</html>

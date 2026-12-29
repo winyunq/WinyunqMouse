@@ -1,140 +1,194 @@
-#	生成hex文件目标 TARGET.hex
+# =============================================================================
+# WinyunqMouse 多芯片 Makefile (支持 CH591D 极简 Release / CH59x / CH58x / CH57x)
+# 用法:
+#   make ch591d-release                             -> CH591D + PAW3805EK 极简发布版 (默认)
+#   make SensorModel=PAW3212DB ch591d-release       -> CH591D + PAW3212DB/PAW3220DB 极简发布版
+#   make BoardVersion=CH58x                         -> CH58x 开发版 (保留原双区 OTA 配置)
+#   make clean                                      -> 清理构建目录
+# =============================================================================
+
 TARGET = Winyunq
-#	riscv编译链路径
 ToolPath = 'D:\WCH\RISC-V Embedded GCC\bin\'
-#临时文件路径
 BUILD_DIR = bin
-#	芯片型号
-BoardVersion = CH59x
-# 部分系统参数
-ConfigureFlag = -DDEBUG=0 -DCLK_OSC32K=2 -DDCDC_ENABLE=1 -DHAL_SLEEP=1 -DBLE_TX_POWER=0x25 -DBLE_BUFF_MAX_LEN=251 
-UsingOTA = -DUsingOTA=1
-#	C源文件，添加格式:
-#	C_SOURCES += $(wildcard <C文件路径>/*.c )
-C_SOURCES += $(wildcard src/*.c ) 
-C_SOURCES += $(wildcard src/Profile/*.c )
-C_SOURCES += $(wildcard libs/$(BoardVersion)/HAL/*.c )
-C_SOURCES += $(wildcard libs/$(BoardVersion)/StdPeriphDriver/*.c )
-#	头文件，添加格式:
-#	-I<头文件路径> \ 
-C_INCLUDES =  \
+
+# 默认目标芯片：CH591D (可命令行覆盖 BoardVersion=CH58x / CH59x / CH57x)
+BoardVersion ?= CH591D
+
+# 芯片系列映射 (CH591D 共用 CH59x SDK 与 BLE 协议栈；注意 QFN20 与 CH592D 引脚不同)
+ifeq ($(BoardVersion),CH591D)
+SDK_FAMILY = CH59x
+ENABLE_OTA ?= 0
+else
+SDK_FAMILY = $(BoardVersion)
+ENABLE_OTA ?= 1
+endif
+
+# 基础低功耗与射频配置 (不定义 DEBUG 即关闭 UART 日志)
+ConfigureFlag = -DCLK_OSC32K=2 -DHAL_SLEEP=1 -DBLE_TX_POWER=LL_TX_POWEER_0_DBM
+
+# CH591D 专属硬件外设与精简宏：硬件 SPI0 + 电池 ADC (PA12/AIN2) + DCDC + 无 LED
+ifeq ($(BoardVersion),CH591D)
+ConfigureFlag += -DBOARD_CH591D=1 -DDCDC_ENABLE=1 -DWINYUNQ_NO_LED=1 \
+                 -DPAW3805EK_USE_HW_SPI0=1 -DENABLE_BATTERY_SERVICE=1
+endif
+
+ifeq ($(UsbDebug),1)
+ConfigureFlag += -DWINYUNQ_USB_DEBUG=1 -UHAL_SLEEP -DHAL_SLEEP=0
+endif
+
+# 注意：main.c 使用 #ifdef UsingOTA，仅当 ENABLE_OTA=1 时才定义该宏
+ifeq ($(ENABLE_OTA),1)
+OTA_FLAG = -DUsingOTA=1
+else
+OTA_FLAG =
+endif
+
+# 模块化光学传感器选择: PAW3805EK (默认) | PAW3212DB | PAW3220DB
+SensorModel ?= PAW3805EK
+ifeq ($(SensorModel),PAW3212DB)
+ConfigureFlag += -DSENSOR_PAW3212DB=1
+EXCLUDED_SENSOR_SRC = src/PAW3805EK.c
+else ifeq ($(SensorModel),PAW3220DB)
+ConfigureFlag += -DSENSOR_PAW3212DB=1 -DSENSOR_PAW3220DB=1
+EXCLUDED_SENSOR_SRC = src/PAW3805EK.c
+else
+ConfigureFlag += -DSENSOR_PAW3805EK=1
+EXCLUDED_SENSOR_SRC = src/PAW3212DB.c
+endif
+
+# 源文件 (编译期剔除未选中的传感器驱动，保持 Flash 极简)
+C_SOURCES += $(filter-out $(EXCLUDED_SENSOR_SRC),$(wildcard src/*.c))
+C_SOURCES += $(wildcard src/Profile/*.c)
+C_SOURCES += $(wildcard libs/$(SDK_FAMILY)/HAL/*.c)
+C_SOURCES += $(wildcard libs/$(SDK_FAMILY)/StdPeriphDriver/*.c)
+
+# 头文件路径
+C_INCLUDES = \
 -Isrc/include \
 -Isrc/Profile/include \
--Ilibs/$(BoardVersion)/HAL/include \
--Ilibs/$(BoardVersion)/LIB \
--Ilibs/$(BoardVersion)/RVMSIS \
--Ilibs/$(BoardVersion)/StdPeriphDriver/inc \
-# 全局性质头文件
+-Ilibs/$(SDK_FAMILY)/HAL/include \
+-Ilibs/$(SDK_FAMILY)/LIB \
+-Ilibs/$(SDK_FAMILY)/RVMSIS \
+-Ilibs/$(SDK_FAMILY)/StdPeriphDriver/inc
+
+# 全局强制包含头文件 (CH591D 优先加载板级硬件映射，覆盖旧开发板引脚)
+ifeq ($(BoardVersion),CH591D)
+CONFIGURES = -include src/include/BoardConfig_CH591D.h -include src/include/Configure.h
+else
 CONFIGURES = -include src/include/Configure.h
-#	CH57x库文件
-ifeq ($(BoardVersion),CH57x)
-#	启动文件
-ASM_SOURCES =  \
-libs/$(BoardVersion)/Startup/startup_CH573.s
-#	链接文件
-LDSCRIPT = libs/$(BoardVersion)/Ld/Link.ld
-#	蓝牙库
-LIBS = -lISP573 -lCH57xBLE
-LIBDIR = \
--Llibs/$(BoardVersion)/LIB \
--Llibs/$(BoardVersion)/StdPeriphDriver
 endif
-ifeq ($(BoardVersion),CH58x)
-#	启动文件
-ASM_SOURCES =  \
-libs/$(BoardVersion)/Startup/startup_CH583.s
-#	链接文件
-LDSCRIPT = libs/$(BoardVersion)/Ld/Link.ld
-#	蓝牙库
-LIBS = -lISP583 -lCH58xBLE
-LIBDIR = \
--Llibs/$(BoardVersion)/LIB \
--Llibs/$(BoardVersion)/StdPeriphDriver
+
+# 按芯片系列选择启动文件、链接脚本与协议栈库
+ifeq ($(SDK_FAMILY),CH57x)
+ASM_SOURCES = libs/$(SDK_FAMILY)/Startup/startup_CH573.S
+LDSCRIPT    = libs/$(SDK_FAMILY)/Ld/Link.ld
+LIBS        = -lISP573 -l:LIBCH57xBLE.a
+LIBDIR      = -Llibs/$(SDK_FAMILY)/LIB -Llibs/$(SDK_FAMILY)/StdPeriphDriver
 endif
-#	CH59x库文件
-ifeq ($(BoardVersion),CH59x)
-#	启动文件
-ASM_SOURCES =  \
-libs/$(BoardVersion)/Startup/startup_CH592.s \
-libs/$(BoardVersion)/LIB/ble_task_scheduler.s
-#	链接文件
-LDSCRIPT = libs/$(BoardVersion)/Ld/Link.ld
-#	蓝牙库
-LIBS = -lISP592 -lCH59xBLE
-LIBDIR = \
--Llibs/$(BoardVersion)/LIB \
--Llibs/$(BoardVersion)/StdPeriphDriver
+
+ifeq ($(SDK_FAMILY),CH58x)
+ASM_SOURCES = libs/$(SDK_FAMILY)/Startup/startup_CH583.S
+LDSCRIPT    = libs/$(SDK_FAMILY)/Ld/Link.ld
+LIBS        = -lISP583 -l:LIBCH58xBLE.a
+LIBDIR      = -Llibs/$(SDK_FAMILY)/LIB -Llibs/$(SDK_FAMILY)/StdPeriphDriver
 endif
-#	OTA支持
-ifeq ($(UsingOTA),-DUsingOTA=1)
-C_SOURCES += $(wildcard libs/OTA/*.c )
-C_INCLUDES += -Ilibs/OTA/include \
-#	OTA重新链接
-LDSCRIPT = libs/OTA/OTALink/$(BoardVersion)OTA.ld
+
+ifeq ($(SDK_FAMILY),CH59x)
+ASM_SOURCES = \
+libs/$(SDK_FAMILY)/Startup/startup_CH592.S \
+libs/$(SDK_FAMILY)/LIB/ble_task_scheduler.S
+LDSCRIPT    = libs/$(SDK_FAMILY)/Ld/Link.ld
+LIBS        = -lISP592 -l:LIBCH59xBLE.a
+LIBDIR      = -Llibs/$(SDK_FAMILY)/LIB -Llibs/$(SDK_FAMILY)/StdPeriphDriver
 endif
-#	GCC编译链，可修改 ToolPath 的值指定GCC编译链路径，同时可修改 riscv-none-embed- 前缀，指定不同目标
-PREFIX = $(ToolPath)riscv-none-embed-
-CC = $(PREFIX)gcc
-CPP = $(PREFIX)g++
-CP = $(PREFIX)objcopy
-SZ = $(PREFIX)size
-LD = $(PREFIX)LD
-HEX = $(PREFIX)objcopy -O ihex 
-#	编译标志
-CFLAGS = -march=rv32imac -mabi=ilp32 -mcmodel=medany -msmall-data-limit=8 -mno-save-restore -Os -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-common $(ConfigureFlag) -g -Wall $(C_INCLUDES)
-ASFLAGS = -march=rv32imac -mabi=ilp32 -mcmodel=medany -msmall-data-limit=8 -mno-save-restore -Os -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-common  -g -x assembler
-CFLAGS += -MMD -MP -MF"$(@:%.o=%.d)" -MT"$(@)" -c -o "$@" "$<"
+
+# 仅在 ENABLE_OTA=1 时引入双区 OTA 源码与 OTA 链接脚本
+ifeq ($(ENABLE_OTA),1)
+C_SOURCES  += $(wildcard libs/OTA/*.c)
+C_INCLUDES += -Ilibs/OTA/include
+LDSCRIPT    = libs/OTA/OTALink/$(SDK_FAMILY)OTA.ld
+endif
+
+# 工具链
+PREFIX ?= $(ToolPath)riscv-none-embed-
+CC  = $(PREFIX)gcc
+CP  = $(PREFIX)objcopy
+SZ  = $(PREFIX)size
+
+COMMON_ARCH = -march=rv32imac -mabi=ilp32 -mcmodel=medany -msmall-data-limit=8 \
+              -mno-save-restore -fmessage-length=0 -fsigned-char \
+              -ffunction-sections -fdata-sections -fno-common
+
+# 默认构建标志 (开发期保留 -g 方便调试)
+OPT_FLAGS ?= -Os -g
+CFLAGS  = $(COMMON_ARCH) $(OPT_FLAGS) $(ConfigureFlag) $(OTA_FLAG) -Wall $(C_INCLUDES)
+ASFLAGS = $(COMMON_ARCH) $(OPT_FLAGS) -x assembler
+CFLAGS  += -MMD -MP -MF"$(@:%.o=%.d)" -MT"$(@)" -c -o "$@" "$<"
 ASFLAGS += -MMD -MP -MF"$(@:%.o=%.d)" -MT"$(@)" -c -o "$@" "$<"
-#	riscv32 imac架构
-LDFLAGS = -march=rv32imac -mabi=ilp32 -mcmodel=medany -msmall-data-limit=8 -mno-save-restore -Os -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-common -g -T
-LDFLAGS += $(LDSCRIPT) -nostartfiles -Xlinker --gc-sections $(LIBDIR) -Xlinker --print-memory-usage -Wl,-Map=$(BUILD_DIR)/$(TARGET).map --specs=nano.specs --specs=nosys.specs -o $(BUILD_DIR)/$(TARGET).elf
-LDFLAGS_Release = -march=rv32imac -mabi=ilp32 -mcmodel=medany -msmall-data-limit=8 -mno-save-restore -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-common -T $(LDSCRIPT) -nostartfiles -Xlinker --gc-sections $(LIBDIR) -Xlinker --print-memory-usage -Wl,-Map=$(BUILD_DIR)/$(TARGET).map --specs=nano.specs --specs=nosys.specs
-#	支持多线程编译，make -j<线程数>，支持增量式编译
+
+LDFLAGS = $(COMMON_ARCH) $(OPT_FLAGS) -T $(LDSCRIPT) -nostartfiles \
+          -Xlinker --gc-sections $(LIBDIR) -Xlinker --print-memory-usage \
+          -Wl,-Map=$(BUILD_DIR)/$(TARGET).map --specs=nano.specs --specs=nosys.specs \
+          -o $(BUILD_DIR)/$(TARGET).elf
+
+# 极简 Release 链接参数：-Os + LTO + 无调试符号 + 移除未使用段
+LDFLAGS_MINIMAL = $(COMMON_ARCH) -Os -flto -DNDEBUG -T $(LDSCRIPT) -nostartfiles \
+                  -Xlinker --gc-sections -Wl,--strip-all $(LIBDIR) \
+                  -Xlinker --print-memory-usage -Wl,-Map=$(BUILD_DIR)/$(TARGET)_CH591D.map \
+                  --specs=nano.specs --specs=nosys.specs
+
 all: $(TARGET).elf
 
 OBJECTS = $(addprefix $(BUILD_DIR)/,$(notdir $(C_SOURCES:.c=.o)))
 vpath %.c $(sort $(dir $(C_SOURCES)))
 
-OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(ASM_SOURCES:.s=.o)))
+OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(ASM_SOURCES:.S=.o)))
 vpath %.S $(sort $(dir $(ASM_SOURCES)))
 
 $(BUILD_DIR):
-	mkdir $@
+	mkdir -p $@
 
-$(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR) 
+$(BUILD_DIR)/%.o: %.c makefile | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $(CONFIGURES)
 
-$(BUILD_DIR)/%.o: %.S Makefile | $(BUILD_DIR)
+$(BUILD_DIR)/%.o: %.S makefile | $(BUILD_DIR)
 	$(CC) $(ASFLAGS)
 
-$(TARGET).elf: $(OBJECTS) Makefile
+$(TARGET).elf: $(OBJECTS) makefile
 	$(CC) $(LDFLAGS) $(OBJECTS) $(LIBS)
 	$(SZ) $(BUILD_DIR)/$(TARGET).elf
-	$(PREFIX)objcopy -O ihex $(BUILD_DIR)/$(TARGET).elf $(TARGET).hex
-#	发布编译，不支持增量编译
+	$(CP) -O ihex $(BUILD_DIR)/$(TARGET).elf $(TARGET).hex
+
+# CH591D 极简发布目标：单区 192KB 直刷 (按住左键 PB7 插 USB 即可 WCHISPTool 烧录)
+.PHONY: ch591d-release release debug clean
+ch591d-release:
+	$(MAKE) clean
+	mkdir -p $(BUILD_DIR)
+	$(CC) $(C_SOURCES) $(CONFIGURES) $(ASM_SOURCES) $(C_INCLUDES) $(LIBS) \
+		$(LDFLAGS_MINIMAL) $(ConfigureFlag) \
+		-o $(BUILD_DIR)/$(TARGET)_CH591D.elf
+	$(SZ) $(BUILD_DIR)/$(TARGET)_CH591D.elf
+	$(CP) -O ihex $(BUILD_DIR)/$(TARGET)_CH591D.elf $(TARGET)_CH591D_Release.hex
+	$(CP) -O binary $(BUILD_DIR)/$(TARGET)_CH591D.elf $(TARGET)_CH591D_Release.bin
+
 release:
-ifneq ($(wildcard $(BUILD_DIR)),)
-	rm -rf $(BUILD_DIR)
-endif
-	mkdir $(BUILD_DIR)	
-	$(CC) $(C_SOURCES) $(CONFIGURES) $(ASM_SOURCES) $(C_INCLUDES) $(LIBS) $(LDFLAGS_Release) $(ConfigureFlag) -O3 -o $(BUILD_DIR)/$(TARGET).elf
-	$(PREFIX)objcopy -O ihex $(BUILD_DIR)/$(TARGET).elf $(TARGET).hex
-#	调试命令，生成汇编用于分析性能
-asm:
-ifeq ($(wildcard $(BUILD_DIR)),)
-	mkdir $(BUILD_DIR)
-endif
-	cd $(BUILD_DIR) && $(CC) -O3 -S $(patsubst %,../%,$(C_SOURCES))  $(patsubst src%,../src%,$(CONFIGURES))  $(patsubst -I%,-I../%,$(C_INCLUDES))  $(LIBS) $(LDFLAGS_Release) $(ConfigureFlag)
-#	发布编译，不支持增量编译
+	$(MAKE) clean
+	mkdir -p $(BUILD_DIR)
+	$(CC) $(C_SOURCES) $(CONFIGURES) $(ASM_SOURCES) $(C_INCLUDES) $(LIBS) \
+		$(LDFLAGS_MINIMAL) $(ConfigureFlag) $(OTA_FLAG) -o $(BUILD_DIR)/$(TARGET).elf
+	$(SZ) $(BUILD_DIR)/$(TARGET).elf
+	$(CP) -O ihex $(BUILD_DIR)/$(TARGET).elf $(TARGET).hex
+
 debug:
-ifneq ($(wildcard $(BUILD_DIR)),)
-	rm -rf $(BUILD_DIR)
-endif
-	mkdir $(BUILD_DIR)	
-	$(CC) $(C_SOURCES) $(CONFIGURES) $(ASM_SOURCES) $(C_INCLUDES) $(LIBS) $(LDFLAGS_Release) -O1 -o $(BUILD_DIR)/$(TARGET).elf
-	$(PREFIX)objcopy -O ihex $(BUILD_DIR)/$(TARGET).elf $(TARGET).hex
-#	清除命令，清除生成的中间文件
+	$(MAKE) clean
+	mkdir -p $(BUILD_DIR)
+	$(CC) $(C_SOURCES) $(CONFIGURES) $(ASM_SOURCES) $(C_INCLUDES) $(LIBS) \
+		$(COMMON_ARCH) -O1 -g -T $(LDSCRIPT) -nostartfiles -Xlinker --gc-sections \
+		$(LIBDIR) --specs=nano.specs --specs=nosys.specs $(ConfigureFlag) $(OTA_FLAG) \
+		-o $(BUILD_DIR)/$(TARGET).elf
+	$(CP) -O ihex $(BUILD_DIR)/$(TARGET).elf $(TARGET).hex
+
 clean:
-ifneq ($(wildcard $(BUILD_DIR)),)
 	rm -rf $(BUILD_DIR)
-endif
+
+-include $(OBJECTS:.o=.d)
