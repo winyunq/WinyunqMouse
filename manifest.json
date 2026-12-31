@@ -1,7 +1,17 @@
 {
   "audience": "developer",
-  "developer_declarations": 0,
+  "developer_declarations": 428,
   "developer_files": [
+    "src/Architecture.dox",
+    "src/PAW3212DB.c",
+    "src/PAW3805EK.c",
+    "src/PAW3805EK.dox",
+    "src/Profile/OTA.c",
+    "src/Profile/WinyunqBatteryService.c",
+    "src/Profile/WinyunqConfigureMouse.c",
+    "src/Profile/devinfoservice.c",
+    "src/Profile/hiddev.c",
+    "src/Profile/hidmouseservice.c",
     "src/Profile/include/OTA.h",
     "src/Profile/include/WinyunqBatteryService.h",
     "src/Profile/include/WinyunqConfigure.h",
@@ -9,6 +19,12 @@
     "src/Profile/include/hiddev.h",
     "src/Profile/include/hidmouseservice.h",
     "src/Profile/include/scanparamservice.h",
+    "src/Profile/scanparamservice.c",
+    "src/USBMouse.c",
+    "src/WinyunqLED.c",
+    "src/WinyunqMouse.c",
+    "src/WinyunqMouseHallDriver.c",
+    "src/hidmouse.c",
     "src/include/BoardConfig_CH591D.h",
     "src/include/Configure.h",
     "src/include/OpticalSensor.h",
@@ -19,17 +35,19 @@
     "src/include/WinyunqLED.h",
     "src/include/WinyunqMouse.h",
     "src/include/WinyunqMouseHallDriver.h",
-    "src/include/hidmouse.h"
+    "src/include/hidmouse.h",
+    "src/main.c"
   ],
-  "index": "/tmp/winyunq_mcp_repo/Saved/Documentation/Website/index.html",
+  "index": "index.html",
   "languages": [
-    "en",
-    "zh-CN"
+    "zh-CN",
+    "en"
   ],
-  "output": "/tmp/winyunq_mcp_repo/Saved/Documentation/Website",
-  "path": "/tmp/winyunq_mcp_repo/Saved/Documentation/Website/index.html",
+  "output": ".",
+  "path": "index.html",
   "publication": "local",
   "source_only": true,
   "status": "generated",
-  "version": ""
+  "version": "",
+  "source_commit": "f4d6ad4268409bdc16d3f062ed97aa7b824ef727"
 }
